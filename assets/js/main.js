@@ -4,6 +4,7 @@ import { mountSyllabus } from "./components/syllabus.js";
 import { mountDeepDives } from "./components/deep-dives.js";
 import { mountWizardsAndMatrices } from "./components/wizards.js";
 import { mountCaseStudies } from "./components/cases.js";
+import { mountFlashcards } from "./components/flashcards.js";
 import { renderQuizList } from "./components/quiz.js";
 import { renderCheatSheet } from "./components/cheat-sheet.js";
 
@@ -17,10 +18,11 @@ const STUDY_STEPS = [
   { step: "deep-dives/sre", route: "deep-dives", subtopic: "sre", label: "7. SRE & Cloud Ops" },
   { step: "wizards", route: "wizards", subtopic: null, label: "8. Wizards & Matrices" },
   { step: "cases", route: "cases", subtopic: null, label: "9. Official Case Studies" },
-  { step: "practice", route: "practice", subtopic: null, label: "10. Practice Scenarios" }
+  { step: "flashcards", route: "flashcards", subtopic: null, label: "10. Contrast Flashcards" },
+  { step: "practice", route: "practice", subtopic: null, label: "11. Practice Scenarios" }
 ];
 
-const ROUTES = ["syllabus", "deep-dives", "wizards", "cases", "practice"];
+const ROUTES = ["syllabus", "deep-dives", "wizards", "cases", "flashcards", "practice"];
 
 function initThemeToggle() {
   const btn = document.getElementById("theme-toggle-btn");
@@ -146,6 +148,7 @@ function bootstrap() {
 
   mountWizardsAndMatrices(viewEls["wizards"]);
   mountCaseStudies(viewEls["cases"]);
+  mountFlashcards(viewEls["flashcards"]);
 
   // Practice Scenarios View
   const practiceView = viewEls["practice"];

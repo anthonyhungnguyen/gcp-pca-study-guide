@@ -60,6 +60,12 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   copyBtn.className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer";
   copyBtn.textContent = "Copy Markdown";
 
+  const recallBtn = document.createElement("button");
+  recallBtn.type = "button";
+  recallBtn.setAttribute("aria-pressed", "false");
+  recallBtn.className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer";
+  recallBtn.textContent = "Recall Mode (Blur)";
+
   copyBtn.addEventListener("click", async () => {
     const md = toMarkdown(sheet);
     let copied = false;
@@ -98,7 +104,7 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   printBtn.textContent = "Print";
   printBtn.addEventListener("click", () => window.print());
 
-  btnGroup.append(copyBtn, printBtn);
+  btnGroup.append(recallBtn, copyBtn, printBtn);
   actionRow.append(hint, btnGroup);
 
   const listWrap = document.createElement("div");
@@ -115,6 +121,7 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   headerRow.append(hLeft, hRight);
   listWrap.appendChild(headerRow);
 
+  const answerCells = [];
   for (const [left, right] of sheet.rows) {
     const rowEl = document.createElement("div");
     rowEl.className = "grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 py-2.5 text-sm";
@@ -126,10 +133,29 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
     const colRight = document.createElement("div");
     colRight.className = "sm:col-span-8 text-[var(--muted-foreground)]";
     colRight.textContent = right;
+    colRight.addEventListener("click", () => {
+      if (colRight.classList.contains("cheat-blurred")) {
+        colRight.classList.toggle("revealed");
+      }
+    });
+    answerCells.push(colRight);
 
     rowEl.append(colLeft, colRight);
     listWrap.appendChild(rowEl);
   }
+
+  recallBtn.addEventListener("click", () => {
+    const next = recallBtn.getAttribute("aria-pressed") !== "true";
+    recallBtn.setAttribute("aria-pressed", String(next));
+    recallBtn.style.backgroundColor = next ? "var(--primary)" : "var(--secondary)";
+    recallBtn.style.color = next ? "var(--primary-foreground)" : "var(--secondary-foreground)";
+    recallBtn.style.borderColor = next ? "var(--primary)" : "var(--border)";
+    recallBtn.textContent = next ? "Recall Mode: On (Click row)" : "Recall Mode (Blur)";
+    for (const cell of answerCells) {
+      cell.classList.remove("revealed");
+      cell.classList.toggle("cheat-blurred", next);
+    }
+  });
 
   const trapsWrap = document.createElement("div");
   trapsWrap.className = "space-y-1.5";

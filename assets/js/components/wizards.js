@@ -122,6 +122,17 @@ export function mountWizardsAndMatrices(container) {
         <div id="wizard-stage" class="space-y-3"></div>
       </section>
 
+      <!-- Visual Database & Storage Flowchart -->
+      <section class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-6 space-y-3">
+        <div class="space-y-1">
+          <h2 class="text-lg font-bold">At-a-Glance: Database &amp; Storage Decision Tree</h2>
+          <p class="prose-measure text-sm text-[var(--muted-foreground)]">Memorize this full branching map to pick among all 8 storage and database options in seconds.</p>
+        </div>
+        <div class="w-full overflow-x-auto bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3">
+          <svg id="db-flowchart-svg" viewBox="0 0 740 300" class="w-full min-w-[600px] h-auto" role="img" aria-label="Complete Google Cloud database and storage decision flowchart"></svg>
+        </div>
+      </section>
+
       <!-- Full Reference Comparison Matrices -->
       <section class="pt-8 border-t border-[var(--card-border)] space-y-8">
         <div class="space-y-1">
@@ -326,4 +337,71 @@ export function mountWizardsAndMatrices(container) {
   }
 
   renderWizard();
+
+  // Render At-a-Glance Database Flowchart SVG
+  const dbSvg = container.querySelector("#db-flowchart-svg");
+  const dNS = "http://www.w3.org/2000/svg";
+  const dAdd = (tag, attrs, text) => {
+    const el = document.createElementNS(dNS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    if (text !== undefined) el.textContent = text;
+    dbSvg.appendChild(el);
+    return el;
+  };
+  const dBox = (x, y, w, h, label, isLeaf = false, color = "var(--border)") => {
+    dAdd("rect", {
+      x, y, width: w, height: h, rx: 7,
+      fill: isLeaf ? "var(--sidebar)" : "var(--card)",
+      stroke: isLeaf ? color : "var(--border)",
+      "stroke-width": isLeaf ? 2 : 1.3
+    });
+    dAdd("text", {
+      x: x + w / 2, y: y + h / 2 + 4, "text-anchor": "middle",
+      "font-size": 12, "font-weight": isLeaf ? "700" : "600",
+      fill: isLeaf ? color : "var(--foreground)"
+    }, label);
+  };
+  const dLine = (x1, y1, x2, y2, lbl, lx, ly) => {
+    dAdd("line", { x1, y1, x2, y2, stroke: "var(--border)", "stroke-width": 1.5 });
+    if (lbl) dAdd("text", { x: lx, y: ly, "text-anchor": "middle", "font-size": 12, fill: "var(--muted-foreground)" }, lbl);
+  };
+
+  // Root
+  dBox(12, 128, 128, 36, "Data Workload?");
+  // Level 1 branches
+  dLine(140, 146, 200, 32, "Object", 168, 82);
+  dBox(200, 14, 146, 36, "Cloud Storage", true, "var(--chart-1)");
+
+  dLine(140, 146, 200, 82, "Cache", 174, 114);
+  dBox(200, 64, 146, 36, "Memorystore", true, "var(--chart-2)");
+
+  dLine(140, 146, 200, 132, "OLAP", 174, 136);
+  dBox(200, 114, 146, 36, "BigQuery", true, "var(--chart-4)");
+
+  dLine(140, 146, 200, 214, "OLTP", 168, 192);
+  dBox(200, 196, 130, 36, "Relational SQL?");
+
+  // SQL vs NoSQL
+  dLine(330, 214, 390, 152, "Yes", 358, 174);
+  dBox(390, 134, 130, 36, "Global Writes?");
+
+  dLine(330, 214, 390, 256, "No", 358, 246);
+  dBox(390, 238, 130, 36, "Access Pattern?");
+
+  // SQL leaves
+  dLine(520, 152, 578, 88, "Global", 548, 110);
+  dBox(578, 70, 150, 34, "Cloud Spanner", true, "var(--chart-1)");
+
+  dLine(520, 152, 578, 134, "Fast PG", 548, 138);
+  dBox(578, 116, 150, 34, "AlloyDB", true, "var(--chart-2)");
+
+  dLine(520, 152, 578, 180, "Reg. SQL", 548, 174);
+  dBox(578, 162, 150, 34, "Cloud SQL", true, "var(--chart-3)");
+
+  // NoSQL leaves
+  dLine(520, 256, 578, 228, "IoT QPS", 548, 234);
+  dBox(578, 212, 150, 34, "Cloud Bigtable", true, "var(--chart-4)");
+
+  dLine(520, 256, 578, 274, "Mobile", 548, 276);
+  dBox(578, 258, 150, 34, "Firestore", true, "var(--chart-6)");
 }

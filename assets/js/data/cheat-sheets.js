@@ -178,5 +178,22 @@ export const CHEAT_SHEETS = {
       "Check whether the prompt asks for encryption in transit over Interconnect (MACsec / HA VPN over Interconnect) vs. private routing alone.",
       "Read the last sentence of every question twice: 'MOST cost-effective', 'FASTEST', and 'LEAST operational effort' pick different answers."
     ]
+  },
+  flashcards: {
+    title: "Top 6 Contrast Anchors",
+    leftHeader: "Contrast Pair",
+    rightHeader: "1-Line Differentiator",
+    rows: [
+      ["Spanner vs. AlloyDB vs. Cloud SQL", "Spanner = global writes (99.999%); AlloyDB = high-speed regional PG + analytics; Cloud SQL = standard regional OLTP."],
+      ["Bigtable vs. BigQuery", "Bigtable = sub-10ms NoSQL telemetry writes; BigQuery = petabyte columnar SQL analytics."],
+      ["Flexible CUD vs. Resource CUD", "Flexible = $/hr across families/regions (and G2 without reservations); Resource = 1 region/family max discount (+ Discount Sharing)."],
+      ["VPC-SC vs. Cloud Armor vs. IAP", "VPC-SC = API data perimeter; Cloud Armor = edge WAF/DDoS; IAP = zero-trust SSH/apps without VPN."],
+      ["DMS vs. Datastream", "DMS = migrate OLTP DBs to Cloud SQL/AlloyDB; Datastream = live CDC streaming into BigQuery/GCS."],
+      ["Dedicated vs. Partner Interconnect", "Dedicated = fiber directly at Google colo (>=10G); Partner = via carrier when no Google colo presence exists."]
+    ],
+    traps: [
+      "Never memorize a service in isolation—always anchor it against the closest distractor it beats.",
+      "Use Recall Mode (Blur) on this sheet or drill the Needs Review queue until every pair takes under 3 seconds."
+    ]
   }
 };

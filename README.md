@@ -16,8 +16,9 @@ Interactive study guide covering the [Google Cloud Professional Cloud Architect 
   - **SRE & Well-Architected Operations (Section 6.1):** Interactive SLO & error budget burn calculator and Cloud Operations suite matrix.
 - **Wizards & Matrices (`#wizards`):** Interactive branching pickers for Databases & Storage, Compute, and Hybrid Networking & Security with live visual path trails, 4 case-study presets, and responsive comparison tables.
 - **Case Studies (`#cases`):** Business goals, constraints, recommended GCP stacks, and exam traps for **Altostrat Media**, **Cymbal Retail**, **EHR Healthcare**, and **KnightMotives Automotive**.
+- **Contrast Flashcards (`#flashcards`):** 16 high-yield `A vs. B` contrast cards with flip-to-reveal and persisted `Needs Review / Mastered` tracking.
 - **Practice Scenarios (`#practice`):** Eight cross-domain multiple-choice architecture scenarios with immediate explanations and live score tracking.
-- **Per-Page Quick Cheat Sheets:** Every view and deep-dive lab includes a collapsible Quick Cheat Sheet with one-click **Copy Markdown** and **Print** actions.
+- **Per-Page Quick Cheat Sheets & Recall Mode:** Every view and deep-dive lab includes a collapsible Quick Cheat Sheet with **Recall Mode (Blur)** row-by-row self-testing, **Copy Markdown**, and **Print** actions.
 
 ## Project Structure
 
@@ -36,10 +37,11 @@ assets/
       wizards.js            # Decision wizard trees and case-study presets
       matrices.js           # Storage, Compute, Network/Security, and FinOps matrices
       case-studies.js       # 4 official PCA case study profiles
+      flashcards.js         # 16 A vs. B contrast flashcards
       quiz.js               # Practice scenarios and FinOps quick-check questions
     components/
       syllabus.js           # Syllabus view, filter, and accordion controls
-      cheat-sheet.js        # Collapsible cheat sheet card with Copy Markdown & Print
+      cheat-sheet.js        # Collapsible cheat sheet card with Recall Mode, Copy Markdown & Print
       deep-dives.js         # Deep Dive hub and topic selector
       deep-dives/
         finops.js           # Section 1.1 FinOps load curve, simulator, and quiz
@@ -50,6 +52,7 @@ assets/
         sre.js              # Section 6.1 SLO error budget calculator and Cloud Ops
       wizards.js            # Decision wizard, path SVG, and shared responsive table renderer
       cases.js              # Case studies view
+      flashcards.js         # Interactive A vs. B contrast flashcard deck
       quiz.js               # Reusable quiz list component
 ```
 

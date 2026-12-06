@@ -85,6 +85,17 @@ export function renderFinopsDeepDive(target) {
         <div id="curve-diagnosis" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </section>
 
+      <!-- 2B. Discount vs. Flexibility Scatter Map -->
+      <section class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-6 space-y-3">
+        <div class="space-y-1">
+          <h2 class="text-lg font-bold">Discount vs. Flexibility Trade-Off Map</h2>
+          <p class="prose-measure text-sm text-[var(--muted-foreground)]">Higher guaranteed savings require either longer commitment lock-in (Resource CUDs) or accepting preemption risk (Spot VMs).</p>
+        </div>
+        <div class="w-full overflow-x-auto bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3">
+          <svg id="finops-scatter-svg" viewBox="0 0 680 260" class="w-full min-w-[520px] h-auto" role="img" aria-label="Discount percentage versus workload flexibility across GCP pricing models"></svg>
+        </div>
+      </section>
+
       <!-- 3. Build vs. Buy vs. Modify -->
       <section class="pt-8 border-t border-[var(--card-border)] space-y-5">
         <div class="space-y-1">
@@ -416,6 +427,34 @@ export function renderFinopsDeepDive(target) {
   curveFamily.addEventListener("change", renderFinopsCurve);
   curveSpotToggle.addEventListener("change", renderFinopsCurve);
   renderFinopsCurve();
+
+  // Render Discount vs Flexibility Scatter Chart
+  const scatterSvg = target.querySelector("#finops-scatter-svg");
+  const sNS = "http://www.w3.org/2000/svg";
+  const sAdd = (tag, attrs, text) => {
+    const el = document.createElementNS(sNS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    if (text !== undefined) el.textContent = text;
+    scatterSvg.appendChild(el);
+    return el;
+  };
+  sAdd("rect", { x: 74, y: 20, width: 576, height: 196, rx: 8, fill: "var(--sidebar)", stroke: "var(--border)", "stroke-width": 1.2 });
+  sAdd("line", { x1: 74, y1: 118, x2: 650, y2: 118, stroke: "var(--border)", "stroke-dasharray": "4 4" });
+  sAdd("line", { x1: 362, y1: 20, x2: 362, y2: 216, stroke: "var(--border)", "stroke-dasharray": "4 4" });
+  sAdd("text", { x: 362, y: 244, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: "var(--foreground)" }, "Workload Flexibility / Low Lock-In →");
+  sAdd("text", { x: 24, y: 118, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: "var(--foreground)", transform: "rotate(-90 24 118)" }, "Max Discount % →");
+
+  const pts = [
+    { x: 590, y: 195, label: "On-Demand (0%)", color: "var(--muted-foreground)" },
+    { x: 520, y: 145, label: "SUDs (up to 30%)", color: "var(--chart-3)" },
+    { x: 390, y: 108, label: "Flexible CUD (28–46%)", color: "var(--chart-2)" },
+    { x: 185, y: 74, label: "Resource CUD (57–70%)", color: "var(--chart-1)" },
+    { x: 465, y: 46, label: "Spot VMs (60–91%, no SLA)", color: "var(--chart-4)" }
+  ];
+  for (const p of pts) {
+    sAdd("circle", { cx: p.x, cy: p.y, r: 9, fill: p.color });
+    sAdd("text", { x: p.x, y: p.y - 14, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: "var(--foreground)" }, p.label);
+  }
 
   const simProfile = target.querySelector("#sim-profile");
   const simTerm = target.querySelector("#sim-term");

@@ -78,6 +78,17 @@ export function renderSecurityDeepDive(target) {
         <div id="sec-verdict" class="p-3.5 rounded-lg bg-[var(--card)] border text-sm"></div>
       </section>
 
+      <!-- 2B. End-to-End Defense-in-Depth Architecture Diagram -->
+      <section class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-6 space-y-3">
+        <div class="space-y-1">
+          <h2 class="text-lg font-bold">End-to-End Security Layers Map</h2>
+          <p class="prose-measure text-sm text-[var(--muted-foreground)]">Remember the 5-ring order from edge to encrypted disk so you never confuse L7 WAF, Zero-Trust IAM, and API data perimeters.</p>
+        </div>
+        <div class="w-full overflow-x-auto bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3">
+          <svg id="sec-layers-svg" viewBox="0 0 720 190" class="w-full min-w-[560px] h-auto" role="img" aria-label="Five layers of Google Cloud defense-in-depth security"></svg>
+        </div>
+      </section>
+
       <!-- 3. KMS Matrix & Governance Rules -->
       <section class="pt-8 border-t border-[var(--card-border)] space-y-6">
         <div id="sec-kms-table-mount"></div>
@@ -204,6 +215,34 @@ export function renderSecurityDeepDive(target) {
   threatSel.addEventListener("change", renderSecDiagram);
   for (const cb of ctrlBoxes) cb.addEventListener("change", renderSecDiagram);
   renderSecDiagram();
+
+  // Render 5-Layer Defense-in-Depth Map
+  const layersSvg = target.querySelector("#sec-layers-svg");
+  const lNS = "http://www.w3.org/2000/svg";
+  const lAdd = (tag, attrs, text) => {
+    const el = document.createElementNS(lNS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    if (text !== undefined) el.textContent = text;
+    layersSvg.appendChild(el);
+    return el;
+  };
+  const layers = [
+    { title: "1. Edge WAF", sub: "Cloud Armor", foot: "DDoS / SQLi", color: "var(--chart-1)" },
+    { title: "2. Identity", sub: "IAP + IAM + WIF", foot: "Zero-Trust Auth", color: "var(--chart-2)" },
+    { title: "3. Compute", sub: "Binary Auth + HFW", foot: "Signed Pods / L4", color: "var(--chart-3)" },
+    { title: "4. API & AI", sub: "VPC-SC + Model Armor", foot: "No Exfil + DLP", color: "var(--chart-4)" },
+    { title: "5. Keys", sub: "Cloud KMS", foot: "CMEK / EKM / CSEK", color: "var(--chart-6)" }
+  ];
+  layers.forEach((ly, i) => {
+    const x = 12 + i * 141;
+    lAdd("rect", { x, y: 34, width: 126, height: 112, rx: 10, fill: "var(--sidebar)", stroke: ly.color, "stroke-width": 2 });
+    lAdd("text", { x: x + 63, y: 62, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: ly.color }, ly.title);
+    lAdd("text", { x: x + 63, y: 92, "text-anchor": "middle", "font-size": 12, "font-weight": "600", fill: "var(--foreground)" }, ly.sub);
+    lAdd("text", { x: x + 63, y: 122, "text-anchor": "middle", "font-size": 12, fill: "var(--muted-foreground)" }, ly.foot);
+    if (i < layers.length - 1) {
+      lAdd("text", { x: x + 133, y: 94, "text-anchor": "middle", "font-size": 14, fill: "var(--muted-foreground)" }, "→");
+    }
+  });
 
   const secAnswers = new Array(SECURITY_QUESTIONS.length).fill(null);
   renderQuizList({

@@ -84,7 +84,31 @@ export function renderMigrationDeepDive(target) {
         <div id="mig-diagnosis" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </section>
 
-      <!-- 3. Comparison Matrix & Lifecycle Breakdown -->
+      <!-- 3. Visual Mental Maps: 2x2 Quadrant & 1-Week Crossover -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-6">
+        <div class="space-y-1">
+          <h2 class="text-xl font-bold">Visual Memory Maps</h2>
+          <p class="prose-measure text-sm text-[var(--muted-foreground)]">Picture these two spatial charts on exam day: where each strategy sits by effort vs. cloud value, and where WAN transfers cross the 7-day offline threshold.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6">
+          <div class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-5 space-y-3">
+            <h3 class="text-base font-semibold">Migration Strategy 2×2: Effort vs. Cloud-Native Value</h3>
+            <div class="w-full overflow-x-auto bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3">
+              <svg id="mig-quadrant-svg" viewBox="0 0 680 280" class="w-full min-w-[520px] h-auto" role="img" aria-label="2x2 matrix plotting Lift-and-Shift, Replatform, Strangler Fig, and Refactor"></svg>
+            </div>
+          </div>
+
+          <div class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-5 space-y-3">
+            <h3 class="text-base font-semibold">Data Transfer Rule: The 7-Day Crossover Chart</h3>
+            <div class="w-full overflow-x-auto bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3">
+              <svg id="mig-transfer-svg" viewBox="0 0 680 230" class="w-full min-w-[520px] h-auto" role="img" aria-label="Transfer time by WAN bandwidth and dataset size with 7-day Transfer Appliance threshold"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Comparison Matrix & Lifecycle Breakdown -->
       <section class="pt-8 border-t border-[var(--card-border)] space-y-8">
         <div id="mig-strategy-table-mount"></div>
 
@@ -248,6 +272,69 @@ export function renderMigrationDeepDive(target) {
   cutoverSel.addEventListener("change", renderMigSvg);
   transferSel.addEventListener("change", renderMigSvg);
   renderMigSvg();
+
+  // Render static visual memory maps (2x2 Quadrant + 7-Day Transfer Crossover)
+  const svgNS = "http://www.w3.org/2000/svg";
+  const quadSvg = target.querySelector("#mig-quadrant-svg");
+  const qAdd = (parent, tag, attrs, text) => {
+    const el = document.createElementNS(svgNS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    if (text !== undefined) el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  };
+
+  // Axes
+  qAdd(quadSvg, "rect", { x: 70, y: 24, width: 570, height: 210, rx: 8, fill: "var(--sidebar)", stroke: "var(--border)", "stroke-width": 1.2 });
+  qAdd(quadSvg, "line", { x1: 355, y1: 24, x2: 355, y2: 234, stroke: "var(--border)", "stroke-width": 1.2, "stroke-dasharray": "4 4" });
+  qAdd(quadSvg, "line", { x1: 70, y1: 129, x2: 640, y2: 129, stroke: "var(--border)", "stroke-width": 1.2, "stroke-dasharray": "4 4" });
+  qAdd(quadSvg, "text", { x: 355, y: 262, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: "var(--foreground)" }, "Engineering Effort & Timeline →");
+  qAdd(quadSvg, "text", { x: 24, y: 129, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: "var(--foreground)", transform: "rotate(-90 24 129)" }, "Cloud-Native Value →");
+
+  const quadPoints = [
+    { x: 165, y: 185, label: "Lift-and-Shift", sub: "Fastest DC exit", color: "var(--chart-1)" },
+    { x: 300, y: 112, label: "Replatform", sub: "Managed DB / GKE", color: "var(--chart-2)" },
+    { x: 430, y: 74, label: "Strangler Fig", sub: "Phased zero-downtime", color: "var(--chart-3)" },
+    { x: 565, y: 50, label: "Refactor", sub: "Cloud Run + Spanner", color: "var(--chart-4)" }
+  ];
+  for (const pt of quadPoints) {
+    qAdd(quadSvg, "circle", { cx: pt.x, cy: pt.y, r: 9, fill: pt.color });
+    qAdd(quadSvg, "text", { x: pt.x, y: pt.y - 14, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: "var(--foreground)" }, pt.label);
+    qAdd(quadSvg, "text", { x: pt.x, y: pt.y + 22, "text-anchor": "middle", "font-size": 12, fill: "var(--muted-foreground)" }, pt.sub);
+  }
+
+  // 7-Day Transfer Crossover Chart
+  const txSvg = target.querySelector("#mig-transfer-svg");
+  const padL = 70;
+  const padR = 24;
+  const padT = 26;
+  const padB = 38;
+  const pW = 680 - padL - padR;
+  const pH = 230 - padT - padB;
+  const thresholdY = padT + pH * 0.45; // Visual 7-day threshold
+
+  qAdd(txSvg, "rect", { x: padL, y: padT, width: pW, height: thresholdY - padT, fill: "var(--warning)", opacity: 0.12 });
+  qAdd(txSvg, "rect", { x: padL, y: thresholdY, width: pW, height: padT + pH - thresholdY, fill: "var(--success)", opacity: 0.1 });
+  qAdd(txSvg, "line", { x1: padL, y1: thresholdY, x2: 680 - padR, y2: thresholdY, stroke: "var(--warning)", "stroke-width": 2, "stroke-dasharray": "6 4" });
+  qAdd(txSvg, "text", { x: 680 - padR - 6, y: thresholdY - 6, "text-anchor": "end", "font-size": 12, "font-weight": "700", fill: "var(--warning)" }, "7-Day Threshold → Ship Transfer Appliance Above Line");
+  qAdd(txSvg, "text", { x: 680 - padR - 6, y: thresholdY + 16, "text-anchor": "end", "font-size": 12, "font-weight": "700", fill: "var(--success)" }, "Online Transfer (< 1 Week): Storage Transfer / DMS");
+
+  const bars = [
+    { label: "10 TB @ 1G", days: "~1 day", pct: 0.18, color: "var(--success)" },
+    { label: "50 TB @ 10G", days: "~0.5 day", pct: 0.12, color: "var(--success)" },
+    { label: "100 TB @ 1G", days: "~10 days", pct: 0.65, color: "var(--warning)" },
+    { label: "500 TB @ 100M", days: ">1 year", pct: 0.94, color: "var(--error)" }
+  ];
+  const slotW = pW / bars.length;
+  bars.forEach((b, i) => {
+    const bx = padL + i * slotW + 24;
+    const bw = slotW - 48;
+    const bh = Math.round(b.pct * pH);
+    const by = padT + pH - bh;
+    qAdd(txSvg, "rect", { x: bx, y: by, width: bw, height: bh, rx: 6, fill: b.color, opacity: 0.85 });
+    qAdd(txSvg, "text", { x: bx + bw / 2, y: by - 6, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: "var(--foreground)" }, b.days);
+    qAdd(txSvg, "text", { x: bx + bw / 2, y: 230 - 12, "text-anchor": "middle", "font-size": 12, fill: "var(--muted-foreground)" }, b.label);
+  });
 
   const migAnswers = new Array(MIGRATION_QUESTIONS.length).fill(null);
   renderQuizList({
