@@ -2,10 +2,12 @@ import { FINOPS_DISCOUNT_TABLE } from "../../data/matrices.js";
 import { FINOPS_QUESTIONS } from "../../data/quiz.js";
 import { renderResponsiveTable } from "../wizards.js";
 import { renderQuizList } from "../quiz.js";
+import { renderCheatSheet } from "../cheat-sheet.js";
 
 export function renderFinopsDeepDive(target) {
   target.innerHTML = `
     <div class="space-y-6">
+      <div id="finops-cheat-sheet"></div>
       <!-- Overview & Quick Reference Strip -->
       <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -246,6 +248,7 @@ export function renderFinopsDeepDive(target) {
     </div>
   `;
 
+  target.querySelector("#finops-cheat-sheet").appendChild(renderCheatSheet("finops"));
   target.querySelector("#finops-discount-table-mount").appendChild(renderResponsiveTable(FINOPS_DISCOUNT_TABLE));
 
   const curveSlider = target.querySelector("#curve-cud-slider");

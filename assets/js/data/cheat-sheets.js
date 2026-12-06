@@ -1,0 +1,164 @@
+export const CHEAT_SHEETS = {
+  syllabus: {
+    title: "Exam Blueprint & High-Yield Focus",
+    leftHeader: "Exam Section",
+    rightHeader: "Weight & Core Focus",
+    rows: [
+      ["Section 1: Designing & Planning Architecture", "~24–25% — Build/Buy/Modify, FinOps (CUD/SUD/Spot), HA/DR (RTO/RPO), Compute/DB/Network selection, Vertex AI / GenAI."],
+      ["Section 2: Managing & Provisioning Infra", "~15–17.5% — Dedicated/Partner Interconnect, HA VPN, Cloud Router, PSC, Storage lifecycle, MIGs, Terraform / Infra Manager."],
+      ["Section 3: Designing for Security & Compliance", "~17.5% — Org hierarchy, IAM + WIF, VPC-SC, Cloud KMS (CMEK/EKM/CSEK), Cloud Armor, IAP, DLP, Model Armor, HIPAA/PCI."],
+      ["Section 4: Optimizing Technical & Business Processes", "~15–18% — Cloud Build, Cloud Deploy (canary/blue-green), load/chaos/DR testing, FinOps governance, BIA."],
+      ["Section 5: Managing Implementation", "~11–12.5% — Apigee vs. API Gateway, DMS/Datastream/Migrate to VMs, gcloud CLI, Gemini Cloud Assist, Support/TAM."],
+      ["Section 6: Operations Excellence", "~12.5–14% — Well-Architected Operational Excellence, Cloud Monitoring/Logging/Trace/Profiler, SLIs/SLOs/Error Budgets."]
+    ],
+    traps: [
+      "Case studies (Altostrat, Cymbal, EHR, KnightMotives) account for ~20–30% of questions—match every answer to their stated constraints.",
+      "Always prefer managed/serverless services (Cloud Run, GKE Autopilot, Spanner, BigQuery) when the prompt asks to minimize operational overhead.",
+      "Never pick a single-region or unencrypted workaround when compliance (HIPAA, PCI-DSS) or multi-region RTO/RPO is specified."
+    ]
+  },
+  finops: {
+    title: "Business Goals & FinOps",
+    leftHeader: "Pricing / FinOps Mechanism",
+    rightHeader: "When to Pick & Key Rule",
+    rows: [
+      ["Sustained Use Discounts (SUDs)", "Automatic up to ~30% off for N1/N2/N2D/C2/M1/M2 running most of the month. Zero commitment; excludes E2 & Spot."],
+      ["Compute Flexible CUDs (Spend-based)", "$/hr commitment (~28% 1-yr / ~46% 3-yr). Automatically pools across billing account, regions, VM families, GKE & Cloud Run."],
+      ["Resource-based CUDs", "Up to ~57% off (~70% M-series) locked to 1 region & family. Enable Discount Sharing to pool across projects."],
+      ["G2 GPU VMs (NVIDIA L4)", "Eligible for both! Resource-based CUDs require mandatory attached reservations; Flexible CUDs cover G2 without reservations."],
+      ["Spot VMs", "60%–91% off excess capacity with 30-sec preemption notice and no SLA. Best for Cloud Batch, transcoding, HPC, CI runners."],
+      ["Build vs. Buy vs. Modify", "Buy = non-differentiating (Managed/SaaS); Modify = replatform/RAG/BYOL Sole-Tenant Nodes; Build = core competitive IP."]
+    ],
+    traps: [
+      "Always rightsize with Active Assist / Recommender BEFORE buying any 1- or 3-year CUD.",
+      "E2 VMs have lower baseline pricing and do NOT earn SUDs—but E2 IS eligible for Flexible & Resource-based CUDs.",
+      "Cloud Billing Budgets only trigger email/Pub/Sub alerts; they never auto-stop spend unless wired to Cloud Run Functions."
+    ]
+  },
+  networking: {
+    title: "Hybrid Networking & Connectivity",
+    leftHeader: "Connectivity / Pattern",
+    rightHeader: "Specs, Scope & Exam Trigger",
+    rows: [
+      ["Dedicated Interconnect", "10 or 100 Gbps physical fiber at Google colo. Use 4 links across 2 edge availability domains in 2 metros for 99.99% SLA."],
+      ["Partner Interconnect", "50 Mbps – 50 Gbps private L2/L3 via carrier partner when on-premises cannot reach a Google colocation facility."],
+      ["HA Cloud VPN", "IPsec encrypted over internet; 99.99% SLA with 2 interfaces + Cloud Router BGP (~3 Gbps/tunnel). Fast setup or Interconnect backup."],
+      ["Shared VPC", "Single GCP Organization: Security owns Host VPC subnets/firewalls; app teams deploy into Service Projects."],
+      ["VPC Peering vs. NCC", "VPC Peering is strictly non-transitive (~25 peer limit). Use Network Connectivity Center (NCC) for transitive enterprise hubs."],
+      ["PSC / PGA / Cloud NAT", "Private Google Access & PSC let private VMs hit Google/SaaS APIs privately; Cloud NAT provides outbound-only internet SNAT."]
+    ],
+    traps: [
+      "VPC Network Peering is non-transitive (A↔B and B↔C does NOT connect A↔C).",
+      "Interconnect is private L2/L3, not encrypted by default—add MACsec or HA VPN over Interconnect if encryption in transit is mandated.",
+      "Switch VPC Dynamic Routing Mode from Regional (default) to Global so one Interconnect reaches subnets in all GCP regions."
+    ]
+  },
+  security: {
+    title: "Security Perimeters, KMS & Compliance",
+    leftHeader: "Threat / Requirement",
+    rightHeader: "Exact GCP Security Control",
+    rows: [
+      ["Block API data exfiltration", "VPC Service Controls (VPC-SC) perimeter around GCS, BigQuery & Vertex AI stops leaked IAM keys from copying data externally."],
+      ["Web DDoS, SQLi/XSS, Geo-blocking", "Cloud Armor attached to Global/Regional External Application Load Balancer (L7 OWASP WAF + rate limiting)."],
+      ["Zero-trust Admin SSH/RDP", "Identity-Aware Proxy (IAP) authenticates identity & device context without public VM IPs or bastion VPNs."],
+      ["Keyless CI/CD & Workload Auth", "Workload Identity Federation (OIDC) for GitHub/AWS/Azure + GKE Workload Identity—never export static JSON SA keys."],
+      ["Key Custody (KMS)", "Default (Google), CMEK (Cloud KMS/HSM), Cloud EKM (external HSM outside GCP), CSEK (key per API call, zero persistence)."],
+      ["Supply Chain & GenAI Safety", "Binary Authorization + Artifact Analysis attestations; Cloud DLP (PII redaction) + Model Armor (prompt injection guardrails)."]
+    ],
+    traps: [
+      "L3/L4 VPC Firewalls only inspect VM network packets—they cannot stop gsutil/bq API exfiltration (VPC-SC) or SQLi payloads (Cloud Armor).",
+      "Data Access Audit Logs are OFF by default (except BigQuery)—enable them explicitly for HIPAA/PCI buckets and databases.",
+      "Organization Policies (e.g., disable SA key creation or external VM IPs) cannot be overridden by Project Owners."
+    ]
+  },
+  delivery: {
+    title: "CI/CD, Migrations & Implementation",
+    leftHeader: "Scenario / Source",
+    rightHeader: "Recommended GCP Tool & Pattern",
+    rows: [
+      ["CI/CD & Progressive Rollout", "Cloud Build (serverless CI) + Cloud Deploy (managed Canary/Rolling promotions to GKE & Cloud Run with approval gates)."],
+      ["VM Lift-and-Shift", "Migrate to Virtual Machines — background continuous disk replication with minimal cutover downtime to Compute Engine."],
+      ["Database Migration", "Database Migration Service (DMS) for near-zero downtime migrations into Cloud SQL or AlloyDB (including Oracle → PG)."],
+      ["Live CDC to Analytics", "Datastream — serverless change-data-capture streaming Oracle/MySQL/PG/SQL Server changes live into BigQuery or GCS."],
+      ["Object / NAS Bulk Transfer", "Storage Transfer Service (online S3/Azure/NAS sync); Transfer Appliance (offline physical hardware when online takes >1 week)."],
+      ["API Management & AI Ops", "Apigee (monetization, dev portal, multi-cloud) vs. API Gateway (lightweight serverless JWT); Gemini Cloud Assist for ops/IaC."]
+    ],
+    traps: [
+      "Use the '>1 week over the wire' rule: slow WAN + huge datasets → Transfer Appliance instead of online transfer.",
+      "During Canary or Rolling updates, v1 and v2 run concurrently—always make database schema changes backward-compatible.",
+      "For Black Friday or major cutovers, request quota increases early and engage Technical Account Managers / Event Management."
+    ]
+  },
+  sre: {
+    title: "SRE, SLOs & Cloud Operations",
+    leftHeader: "SLO / Observability Concept",
+    rightHeader: "Exact Numbers & GCP Mapping",
+    rows: [
+      ["SLI / SLO / SLA / Error Budget", "SLI = measured ratio; SLO = internal target; SLA = external contract (looser than SLO); Error Budget = 100% − SLO."],
+      ["30-Day Error Budget Math", "99% = 432 min • 99.5% = 216 min • 99.9% = 43.2 min • 99.95% = 21.6 min • 99.99% = 4.32 min • 99.999% = 26 sec."],
+      ["Cloud Monitoring", "Dashboards, uptime checks, MQL/PromQL, and multi-window SLO error-budget burn-rate alerts."],
+      ["Cloud Logging", "Log Router Sinks (archive to GCS/BigQuery/PubSub) + Exclusion Filters on _Default bucket to drop noisy debug logs."],
+      ["Cloud Trace vs. Cloud Profiler", "Cloud Trace isolates slow microservice hops (p99 latency); Cloud Profiler finds hot CPU/heap code inside a process (<0.5% overhead)."],
+      ["Error Reporting", "Automatically groups unhandled exceptions and stack traces across GKE, Cloud Run, and App Engine."]
+    ],
+    traps: [
+      "When 100% of the error budget is burned, freeze non-critical feature launches and prioritize reliability fixes—never lower the SLO to silence alerts.",
+      "Page on-call engineers on symptom/burn-rate alerts (user impact), not transient single-instance CPU spikes.",
+      "Keep external SLAs strictly looser than internal SLOs so teams catch degradation before paying customer SLA credits."
+    ]
+  },
+  wizards: {
+    title: "Rapid Service Selection Triggers",
+    leftHeader: "Exam Prompt Trigger",
+    rightHeader: "Winning GCP Service",
+    rows: [
+      ["Global ACID SQL + multi-region writes + 99.999% SLA", "Cloud Spanner (never Cloud SQL—replicas are async read-only)"],
+      ["Enterprise PostgreSQL modernization / HTAP / Oracle migration", "AlloyDB for PostgreSQL (4x OLTP, 100x analytics)"],
+      ["IoT / vehicle telemetry (>10k QPS, sub-10ms time-series)", "Cloud Bigtable (pair with Pub/Sub → Dataflow → BigQuery)"],
+      ["Mobile/web JSON docs, live listeners, offline sync", "Firestore (Native mode); Memorystore (Redis/Valkey) for sub-ms cache"],
+      ["Petabyte SQL analytics, BI, serverless data warehouse", "BigQuery; Cloud Storage (Autoclass/Nearline/Coldline/Archive) for objects"],
+      ["Stateless HTTP containers, scale-to-zero, minimal ops", "Cloud Run; Cloud Run Functions for lightweight Pub/Sub/GCS event triggers"],
+      ["Production Kubernetes with minimal node ops vs. custom GPUs", "GKE Autopilot (Google manages nodes) vs. GKE Standard (custom pools/DaemonSets)"],
+      ["Fault-tolerant batch transcoding / HPC / legacy BYOL", "Cloud Batch (+ Spot VMs) vs. Compute Engine (+ Sole-Tenant Nodes for BYOL)"]
+    ],
+    traps: [
+      "Never pick Cloud SQL for global multi-region writes or millions of IoT time-series writes/sec.",
+      "Never pick GKE Standard when Cloud Run or GKE Autopilot satisfies the container requirements with far less operational toil.",
+      "Always distinguish Partner Interconnect (no Google colo presence) from Dedicated Interconnect (physical cross-connect at Google colo)."
+    ]
+  },
+  cases: {
+    title: "All 4 Official Case Studies at a Glance",
+    leftHeader: "Case Study & Core Focus",
+    rightHeader: "Go-To GCP Stack & #1 Exam Trap",
+    rows: [
+      ["Altostrat Media (Media & Global Delivery)", "Stack: GCS (Autoclass) + Cloud CDN + Global Ext App LB + Transcoder/Cloud Batch (Spot) + Cloud KMS (CMEK) + Signed URLs. Trap: Never leave buckets public; protect DRM/IP."],
+      ["Cymbal Retail (Omnichannel & POS)", "Stack: GKE Enterprise + Interconnect/VPN + Cloud Spanner/AlloyDB + Pub/Sub + Dataflow + BigQuery + Cloud DLP. Trap: Keep POS resilient to store outages + isolate PCI scope."],
+      ["EHR Healthcare (Multi-Colo & HIPAA)", "Stack: Assured Workloads (HIPAA) + VPC-SC + CMEK + Dedicated/Partner Interconnect + Cloud SQL/AlloyDB/Spanner + Audit Logs. Trap: Enforce VPC-SC PHI perimeter & Data Access logs."],
+      ["KnightMotives Automotive (Connected Fleet)", "Stack: Pub/Sub + Dataflow + Cloud Bigtable (live telemetry) + BigQuery (R&D SQL) + Vertex AI + Apigee/mTLS. Trap: Never route millions of IoT writes/sec into Cloud SQL."]
+    ],
+    traps: [
+      "Use the exam split-screen to double-check explicit numbers (RTO/RPO, latency, budget, compliance frameworks) before eliminating options.",
+      "EHR Healthcare & Cymbal Retail both heavily test encryption (CMEK), auditability, and zero-trust hybrid links.",
+      "Altostrat Media & KnightMotives heavily test decoupling spiky batch/streaming ingestion with Cloud Batch/Spot and Pub/Sub + Dataflow."
+    ]
+  },
+  practice: {
+    title: "Exam-Day Elimination Red Flags",
+    leftHeader: "Wrong-Answer Red Flag",
+    rightHeader: "Why You Can Cross It Out",
+    rows: [
+      ["\"Cloud SQL for global multi-region active-active writes\"", "Cloud SQL writes only in one primary region; global ACID writes = Cloud Spanner."],
+      ["\"VPC Firewall rule stops gsutil/bq copy to external project\"", "VPC Firewalls only filter VM L3/L4 packets; API exfiltration requires VPC Service Controls."],
+      ["\"Cloud Billing Budget automatically shuts down resources\"", "Budgets only send alerts/Pub/Sub messages; you must wire Pub/Sub → Cloud Run Functions to stop spend."],
+      ["\"Run E2 instances to maximize Sustained Use Discounts\"", "E2 instances do NOT receive SUDs (only N1/N2/N2D/C2/M1/M2 do); E2 uses Flexible/Resource CUDs."],
+      ["\"Peer Hub-VPC to App-VPC & DB-VPC for App→DB routing\"", "VPC Peering is non-transitive; use direct peering, Shared VPC, or Network Connectivity Center."],
+      ["\"Buy 3-yr Resource CUDs before inspecting utilization\"", "Always rightsize with Active Assist first, and never buy CUDs for Spot/fault-tolerant batch or variable dev."]
+    ],
+    traps: [
+      "Watch for 'minimize operational overhead'—it almost always points to managed/serverless (Cloud Run, GKE Autopilot, DMS, BigQuery) over VMs.",
+      "Check whether the prompt asks for encryption in transit over Interconnect (MACsec / HA VPN over Interconnect) vs. private routing alone.",
+      "Read the last sentence of every question twice: 'MOST cost-effective', 'FASTEST', and 'LEAST operational effort' pick different answers."
+    ]
+  }
+};

@@ -330,3 +330,16 @@ details:not([open])::details-content {
   .pca-table td:nth-child(4)::before { content: var(--col-4); }
   .pca-table td:nth-child(5)::before { content: var(--col-5); }
 }
+
+@media print {
+  header button,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}

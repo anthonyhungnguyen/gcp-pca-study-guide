@@ -2,10 +2,12 @@ import { MIGRATION_TOOLING_TABLE } from "../../data/matrices.js";
 import { DELIVERY_QUESTIONS } from "../../data/quiz.js";
 import { renderResponsiveTable } from "../wizards.js";
 import { renderQuizList } from "../quiz.js";
+import { renderCheatSheet } from "../cheat-sheet.js";
 
 export function renderDeliveryDeepDive(target) {
   target.innerHTML = `
     <div class="space-y-6">
+      <div id="delivery-cheat-sheet"></div>
       <!-- Quick Reference -->
       <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -112,6 +114,7 @@ export function renderDeliveryDeepDive(target) {
     </div>
   `;
 
+  target.querySelector("#delivery-cheat-sheet").appendChild(renderCheatSheet("delivery"));
   target.querySelector("#delivery-migration-table-mount").appendChild(renderResponsiveTable(MIGRATION_TOOLING_TABLE));
 
   const stratSel = target.querySelector("#delivery-strategy");

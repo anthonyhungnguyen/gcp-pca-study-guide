@@ -2,10 +2,12 @@ import { KMS_ENCRYPTION_TABLE } from "../../data/matrices.js";
 import { SECURITY_QUESTIONS } from "../../data/quiz.js";
 import { renderResponsiveTable } from "../wizards.js";
 import { renderQuizList } from "../quiz.js";
+import { renderCheatSheet } from "../cheat-sheet.js";
 
 export function renderSecurityDeepDive(target) {
   target.innerHTML = `
     <div class="space-y-6">
+      <div id="security-cheat-sheet"></div>
       <!-- Quick Reference -->
       <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -108,6 +110,7 @@ export function renderSecurityDeepDive(target) {
     </div>
   `;
 
+  target.querySelector("#security-cheat-sheet").appendChild(renderCheatSheet("security"));
   target.querySelector("#sec-kms-table-mount").appendChild(renderResponsiveTable(KMS_ENCRYPTION_TABLE));
 
   const threatSel = target.querySelector("#sec-threat-select");

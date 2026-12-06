@@ -5,6 +5,7 @@ import { mountDeepDives } from "./components/deep-dives.js";
 import { mountWizardsAndMatrices } from "./components/wizards.js";
 import { mountCaseStudies } from "./components/cases.js";
 import { renderQuizList } from "./components/quiz.js";
+import { renderCheatSheet } from "./components/cheat-sheet.js";
 
 const ROUTES = ["syllabus", "deep-dives", "wizards", "cases", "practice"];
 
@@ -113,6 +114,7 @@ function bootstrap() {
   const practiceView = viewEls["practice"];
   practiceView.innerHTML = `
     <div class="space-y-4">
+      <div id="practice-cheat-sheet"></div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="text-base sm:text-lg font-bold">PCA Architecture Scenario Practice</h2>
@@ -130,6 +132,7 @@ function bootstrap() {
   `;
 
   let practiceAnswers = new Array(PRACTICE_QUESTIONS.length).fill(null);
+  practiceView.querySelector("#practice-cheat-sheet").appendChild(renderCheatSheet("practice"));
   const quizContainer = practiceView.querySelector("#quiz-container");
   const quizScore = practiceView.querySelector("#quiz-score");
   const resetQuizBtn = practiceView.querySelector("#reset-quiz-btn");

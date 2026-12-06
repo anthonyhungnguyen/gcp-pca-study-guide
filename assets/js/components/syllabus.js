@@ -1,9 +1,11 @@
 import { EXAM_SECTIONS } from "../data/sections.js";
 import { loadProgress, saveProgress } from "../state.js";
+import { renderCheatSheet } from "./cheat-sheet.js";
 
 export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
   container.innerHTML = `
     <div class="space-y-5">
+      <div id="syllabus-cheat-sheet"></div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base sm:text-lg font-bold">Exam Weight Distribution by Domain</h2>
@@ -40,6 +42,7 @@ export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
     </div>
   `;
 
+  container.querySelector("#syllabus-cheat-sheet").appendChild(renderCheatSheet("syllabus"));
   const accordion = container.querySelector("#sections-accordion");
   const saved = loadProgress();
 

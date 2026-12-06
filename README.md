@@ -16,6 +16,7 @@ Interactive study guide covering the [Google Cloud Professional Cloud Architect 
 - **Wizards & Matrices (`#wizards`):** Interactive branching pickers for Databases & Storage, Compute, and Hybrid Networking & Security with live visual path trails, 4 case-study presets, and responsive comparison tables.
 - **Case Studies (`#cases`):** Business goals, constraints, recommended GCP stacks, and exam traps for **Altostrat Media**, **Cymbal Retail**, **EHR Healthcare**, and **KnightMotives Automotive**.
 - **Practice Scenarios (`#practice`):** Eight cross-domain multiple-choice architecture scenarios with immediate explanations and live score tracking.
+- **Per-Page Quick Cheat Sheets:** Every view and deep-dive lab includes a collapsible Quick Cheat Sheet with one-click **Copy Markdown** and **Print** actions.
 
 ## Project Structure
 
@@ -30,12 +31,14 @@ assets/
     data/
       sections.js           # 6 PCA exam domains and topic checklists
       deep-dives.js         # Deep dive topic registry
+      cheat-sheets.js       # Per-page and per-lab quick cheat sheet summaries
       wizards.js            # Decision wizard trees and case-study presets
       matrices.js           # Storage, Compute, Network/Security, and FinOps matrices
       case-studies.js       # 4 official PCA case study profiles
       quiz.js               # Practice scenarios and FinOps quick-check questions
     components/
       syllabus.js           # Syllabus view, filter, and accordion controls
+      cheat-sheet.js        # Collapsible cheat sheet card with Copy Markdown & Print
       deep-dives.js         # Deep Dive hub and topic selector
       deep-dives/
         finops.js           # Section 1.1 FinOps load curve, simulator, and quiz

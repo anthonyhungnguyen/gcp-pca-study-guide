@@ -2,10 +2,12 @@ import { CLOUD_OPS_TABLE } from "../../data/matrices.js";
 import { SRE_QUESTIONS } from "../../data/quiz.js";
 import { renderResponsiveTable } from "../wizards.js";
 import { renderQuizList } from "../quiz.js";
+import { renderCheatSheet } from "../cheat-sheet.js";
 
 export function renderSreDeepDive(target) {
   target.innerHTML = `
     <div class="space-y-6">
+      <div id="sre-cheat-sheet"></div>
       <!-- Quick Reference -->
       <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -114,6 +116,7 @@ export function renderSreDeepDive(target) {
     </div>
   `;
 
+  target.querySelector("#sre-cheat-sheet").appendChild(renderCheatSheet("sre"));
   target.querySelector("#sre-ops-table-mount").appendChild(renderResponsiveTable(CLOUD_OPS_TABLE));
 
   const sloSel = target.querySelector("#sre-slo-select");

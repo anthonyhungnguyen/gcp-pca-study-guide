@@ -1,8 +1,10 @@
 import { CASE_STUDIES } from "../data/case-studies.js";
+import { renderCheatSheet } from "./cheat-sheet.js";
 
 export function mountCaseStudies(container) {
   container.innerHTML = `
     <div class="space-y-5">
+      <div id="cases-cheat-sheet"></div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1 max-w-3xl">
           <h2 class="text-base sm:text-lg font-bold">Official PCA Case Studies (~20–30% of Exam)</h2>
@@ -35,4 +37,5 @@ export function mountCaseStudies(container) {
       </div>
     </div>
   `;
+  container.querySelector("#cases-cheat-sheet").appendChild(renderCheatSheet("cases"));
 }

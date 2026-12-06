@@ -1,5 +1,6 @@
 import { MATRIX_TABLES } from "../data/matrices.js";
 import { WIZARD_TREES, WIZARD_PRESETS } from "../data/wizards.js";
+import { renderCheatSheet } from "./cheat-sheet.js";
 
 export function renderResponsiveTable(tableDef) {
   const wrapper = document.createElement("div");
@@ -67,6 +68,7 @@ export function renderResponsiveTable(tableDef) {
 export function mountWizardsAndMatrices(container) {
   container.innerHTML = `
     <div class="space-y-6">
+      <div id="wizards-cheat-sheet"></div>
       <section id="decision-wizard-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -115,6 +117,7 @@ export function mountWizardsAndMatrices(container) {
     </div>
   `;
 
+  container.querySelector("#wizards-cheat-sheet").appendChild(renderCheatSheet("wizards"));
   const matricesList = container.querySelector("#matrices-list");
   for (const tableDef of MATRIX_TABLES) {
     matricesList.appendChild(renderResponsiveTable(tableDef));
