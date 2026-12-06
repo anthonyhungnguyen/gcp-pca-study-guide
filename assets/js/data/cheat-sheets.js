@@ -35,6 +35,24 @@ export const CHEAT_SHEETS = {
       "Cloud Billing Budgets only trigger email/Pub/Sub alerts; they never auto-stop spend unless wired to Cloud Run Functions."
     ]
   },
+  migration: {
+    title: "Migration Strategy & Cutover Planning",
+    leftHeader: "Migration Phase / Choice",
+    rightHeader: "Best Practice & Exam Rule",
+    rows: [
+      ["4-Phase Framework", "Assess (Migration Center TCO/deps) → Plan (Landing Zone, Org Policies, Shared VPC) → Deploy (Waves) → Optimize (FinOps & refactor)."],
+      ["Lift-and-Shift (Rehost)", "Fastest DC exit via Migrate to Virtual Machines + DMS. Use when deadline < 6 months, then optimize post-migration."],
+      ["Improve-and-Move (Replatform)", "Containerize to GKE Autopilot / Cloud Run or move DBs to Cloud SQL / AlloyDB with minimal code edits."],
+      ["Refactor & Strangler Fig", "Rewrite only high-value differentiators; peel endpoints off monoliths incrementally behind Cloud Load Balancing or Apigee."],
+      ["Cutover Patterns", "Phased Waves (lowest risk) • Parallel Run (shadow traffic, high dual-run cost) • Big Bang (only for small/offline batch windows)."],
+      ["Data Transfer Threshold", "Online (Storage Transfer Service / Interconnect) if < 1 week; offline Transfer Appliance if online transfer takes > 1 week."]
+    ],
+    traps: [
+      "Lower DNS TTLs (e.g., to 60s) at least 48 hours BEFORE cutover so traffic drains cleanly and rollback is fast.",
+      "Never recommend refactoring a legacy monolith during an urgent data-center lease expiration—Lift-and-Shift first, modernize second.",
+      "Always define a tested rollback plan (e.g., keep legacy DB synced via reverse replication/DMS or retain warm standby until validation passes)."
+    ]
+  },
   networking: {
     title: "Hybrid Networking & Connectivity",
     leftHeader: "Connectivity / Pattern",

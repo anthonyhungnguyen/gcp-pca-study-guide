@@ -115,3 +115,17 @@ export const CLOUD_OPS_TABLE = {
   ]
 };
 
+export const MIGRATION_STRATEGY_TABLE = {
+  id: "migration-strategy-table",
+  title: "Migration Approaches Comparison Matrix",
+  caption: "Comparison of cloud migration strategies on Google Cloud",
+  headers: ["Approach", "Migration Speed", "App Code Changes", "Typical GCP Targets", "Best PCA Exam Trigger & Risk"],
+  rows: [
+    ["Lift-and-Shift (Rehost)", "Fastest (weeks)", "None (OS/VM as-is)", "Compute Engine + Migrate to VMs, Cloud SQL", "Urgent DC lease expiry; fastest exit, but inherits legacy ops/licensing until optimized later"],
+    ["Improve-and-Move (Replatform)", "Moderate (months)", "Minimal config / containerize", "GKE Autopilot, Cloud Run, AlloyDB / DMS", "Keep business logic while shedding OS patching & DB HA toil; slight modernization learning curve"],
+    ["Rip-and-Replace (Refactor)", "Slowest (quarters+)", "Full cloud-native rewrite", "Cloud Run, Cloud Spanner, Pub/Sub, BigQuery", "Core differentiator needing global scale; high timeline & scope-creep risk if rushed"],
+    ["Strangler Fig (Incremental)", "Phased waves", "Piece-by-piece extraction", "Apigee / External App LB routing to Cloud Run + legacy", "Zero-downtime decomposition of mission-critical monoliths; reduces blast radius per release"]
+  ]
+};
+
+

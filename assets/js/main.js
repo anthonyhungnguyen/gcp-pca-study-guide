@@ -10,13 +10,14 @@ import { renderCheatSheet } from "./components/cheat-sheet.js";
 const STUDY_STEPS = [
   { step: "syllabus", route: "syllabus", subtopic: null, label: "1. Exam Syllabus" },
   { step: "deep-dives/finops", route: "deep-dives", subtopic: "finops", label: "2. Business & FinOps" },
-  { step: "deep-dives/networking", route: "deep-dives", subtopic: "networking", label: "3. Hybrid Networking" },
-  { step: "deep-dives/security", route: "deep-dives", subtopic: "security", label: "4. Security & KMS" },
-  { step: "deep-dives/delivery", route: "deep-dives", subtopic: "delivery", label: "5. CI/CD & Migrations" },
-  { step: "deep-dives/sre", route: "deep-dives", subtopic: "sre", label: "6. SRE & Cloud Ops" },
-  { step: "wizards", route: "wizards", subtopic: null, label: "7. Wizards & Matrices" },
-  { step: "cases", route: "cases", subtopic: null, label: "8. Official Case Studies" },
-  { step: "practice", route: "practice", subtopic: null, label: "9. Practice Scenarios" }
+  { step: "deep-dives/migration", route: "deep-dives", subtopic: "migration", label: "3. Migration Strategy" },
+  { step: "deep-dives/networking", route: "deep-dives", subtopic: "networking", label: "4. Hybrid Networking" },
+  { step: "deep-dives/security", route: "deep-dives", subtopic: "security", label: "5. Security & KMS" },
+  { step: "deep-dives/delivery", route: "deep-dives", subtopic: "delivery", label: "6. CI/CD & Migrations" },
+  { step: "deep-dives/sre", route: "deep-dives", subtopic: "sre", label: "7. SRE & Cloud Ops" },
+  { step: "wizards", route: "wizards", subtopic: null, label: "8. Wizards & Matrices" },
+  { step: "cases", route: "cases", subtopic: null, label: "9. Official Case Studies" },
+  { step: "practice", route: "practice", subtopic: null, label: "10. Practice Scenarios" }
 ];
 
 const ROUTES = ["syllabus", "deep-dives", "wizards", "cases", "practice"];

@@ -7,6 +7,13 @@ export const DEEP_DIVES = [
     summary: "Build vs. Buy vs. Modify, TCO governance, CUDs vs. SUDs vs. Spot VMs, and the 5-step rightsizing order of operations."
   },
   {
+    id: "migration",
+    title: "Migration Strategy",
+    sectionRef: "Section 1.1",
+    status: "active",
+    summary: "Assess → Plan → Deploy → Optimize, Lift-and-Shift vs. Replatform vs. Refactor vs. Strangler Fig, cutover waves, and data transfer thresholds."
+  },
+  {
     id: "networking",
     title: "Hybrid Networking & Connectivity",
     sectionRef: "Section 2.1",

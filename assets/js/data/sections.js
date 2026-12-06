@@ -20,7 +20,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s1-migration",
             title: "Migration strategy",
-            detail: "Lift-and-shift, replatform, refactor; phased rollouts and cutover planning."
+            detail: "Lift-and-shift, replatform, refactor; phased rollouts and cutover planning.",
+            deepDiveId: "migration"
           },
           {
             id: "s1-resilience",

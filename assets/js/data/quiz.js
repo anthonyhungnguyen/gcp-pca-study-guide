@@ -292,3 +292,43 @@ export const SRE_QUESTIONS = [
   }
 ];
 
+export const MIGRATION_QUESTIONS = [
+  {
+    domain: "Migration Check 1",
+    prompt: "Your company's colocation lease expires in 90 days. You must vacate 80 stateful Linux/Windows VMs and a PostgreSQL database with minimal code changes, then modernize later. What should you do first?",
+    options: [
+      "Rewrite all 80 VM workloads into Go microservices on Cloud Run before moving",
+      "Run Migration Center for discovery/dependency mapping, then Lift-and-Shift VMs via Migrate to Virtual Machines and PostgreSQL via DMS—and optimize after cutover",
+      "Order a Transfer Appliance to ship the live PostgreSQL transactions",
+      "Build a multi-region Cloud Spanner schema from scratch prior to exiting the colo"
+    ],
+    answer: 1,
+    rationale: "With an urgent 90-day lease expiry, refactoring risks missing the deadline. Assess dependencies with Migration Center, Lift-and-Shift VMs/DBs for a fast safe exit, and modernize in Phase 4 (Optimize)."
+  },
+  {
+    domain: "Migration Check 2",
+    prompt: "A bank wants to modernize a revenue-critical legacy monolith into Cloud Run microservices without risking a Big Bang outage. How should you architect the transition?",
+    options: [
+      "Shut down the monolith over a weekend and deploy all rewritten microservices at once",
+      "Apply the Strangler Fig pattern: place Cloud Load Balancing or Apigee in front of the monolith and route migrated endpoints incrementally to Cloud Run",
+      "Use Cloud NAT to expose the monolith directly to the internet",
+      "Keep all traffic on-premises until 100% of the code is rewritten"
+    ],
+    answer: 1,
+    rationale: "The Strangler Fig pattern lets you extract and validate one bounded service at a time behind a routing proxy (External App LB or Apigee), minimizing blast radius and enabling instant per-route rollback."
+  },
+  {
+    domain: "Migration Check 3",
+    prompt: "You are cutting over a high-traffic web application's DNS from on-premises to Google Cloud Load Balancing during a 30-minute maintenance window and want rapid rollback if issues appear. Which cutover prep step is essential?",
+    options: [
+      "Keep DNS TTL at 24 hours until after cutover completes",
+      "Lower DNS TTL (e.g., to 60 seconds) 48 hours ahead, sync the DB continuously with DMS before flipping, and retain a tested rollback path",
+      "Delete on-premises servers immediately before verifying cloud health checks",
+      "Disable Cloud Audit Logs during cutover to save money"
+    ],
+    answer: 1,
+    rationale: "High DNS TTLs trap users on stale IPs for hours and block fast rollback. Lowering TTLs well ahead of cutover, pre-syncing data, and keeping a verified rollback path ensure predictable cutovers."
+  }
+];
+
+

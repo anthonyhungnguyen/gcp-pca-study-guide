@@ -1,5 +1,6 @@
 import { DEEP_DIVES } from "../data/deep-dives.js";
 import { renderFinopsDeepDive } from "./deep-dives/finops.js";
+import { renderMigrationDeepDive } from "./deep-dives/migration.js";
 import { renderNetworkingDeepDive } from "./deep-dives/networking.js";
 import { renderSecurityDeepDive } from "./deep-dives/security.js";
 import { renderDeliveryDeepDive } from "./deep-dives/delivery.js";
@@ -7,6 +8,7 @@ import { renderSreDeepDive } from "./deep-dives/sre.js";
 
 const RENDERERS = {
   finops: renderFinopsDeepDive,
+  migration: renderMigrationDeepDive,
   networking: renderNetworkingDeepDive,
   security: renderSecurityDeepDive,
   delivery: renderDeliveryDeepDive,
