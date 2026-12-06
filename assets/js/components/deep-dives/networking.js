@@ -6,57 +6,53 @@ import { renderCheatSheet } from "../cheat-sheet.js";
 
 export function renderNetworkingDeepDive(target) {
   target.innerHTML = `
-    <div class="space-y-6">
-      <div id="networking-cheat-sheet"></div>
-      <!-- Quick Reference -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <article class="space-y-10">
+      <!-- 1. Page Header & Key Facts Strip -->
+      <header class="space-y-5 border-b border-[var(--card-border)] pb-6">
+        <div class="space-y-2">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Hybrid Networking &amp; Connectivity (Section 2.1)</h1>
+          <p class="prose-measure text-[var(--muted-foreground)]">
+            <strong>The Big Idea:</strong> Pick hybrid links by bandwidth, colocation reach, and internet-avoidance rules; pick multi-VPC topologies by Organization boundaries and whether spoke-to-spoke routing must be transitive.
+          </p>
+        </div>
+
+        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-[var(--card-border)]">
           <div>
-            <h2 class="text-base sm:text-lg font-bold">Hybrid Networking &amp; Connectivity (Section 2.1)</h2>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-              Pick hybrid links by bandwidth, colocation presence, and internet-avoidance rules; pick multi-VPC patterns by Organization boundaries and transitivity.
-            </p>
+            <dt class="text-xs font-semibold" style="color: var(--chart-1);">Dedicated Interconnect</dt>
+            <dd class="text-base font-bold tabular-nums mt-0.5">10 / 100 Gbps</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">4 links / 2 metros = 99.99% SLA.</dd>
           </div>
-          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--sidebar)] border border-[var(--border)] shrink-0" style="color: var(--chart-2);">
-            ~15–17.5% Domain
-          </span>
-        </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-2);">Partner Interconnect</dt>
+            <dd class="text-base font-bold tabular-nums mt-0.5">50 Mbps – 50 Gbps</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Private link without Google colo.</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-3);">HA Cloud VPN</dt>
+            <dd class="text-base font-bold tabular-nums mt-0.5">99.99% SLA</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Encrypted IPsec (~3 Gbps/tunnel).</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-4);">Private Service Connect</dt>
+            <dd class="text-base font-bold tabular-nums mt-0.5">Zero IP Overlap</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Private VIPs to Google/SaaS APIs.</dd>
+          </div>
+        </dl>
+      </header>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-1);">Dedicated Interconnect</div>
-            <div class="text-base font-bold tabular-nums">10 / 100 Gbps</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Private fiber at Google colo. 4 links across 2 metros = <strong>99.99% SLA</strong>.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-2);">Partner Interconnect</div>
-            <div class="text-base font-bold tabular-nums">50 Mbps – 50 Gbps</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Private link via carrier partner when you lack a Google colo presence.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-3);">HA Cloud VPN</div>
-            <div class="text-base font-bold tabular-nums">99.99% SLA</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Encrypted IPsec over public internet (~3 Gbps/tunnel) + Cloud Router BGP.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-4);">Private Service Connect</div>
-            <div class="text-base font-bold tabular-nums">Zero Overlap</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Consumer-initiated private VIP endpoints to Google APIs or SaaS producers.</p>
-          </div>
-        </div>
-      </section>
+      <div id="networking-cheat-sheet"></div>
 
-      <!-- Interactive Hybrid Topology Explorer -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <!-- 2. Interactive Hybrid Topology Explorer -->
+      <section class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-6 space-y-4">
         <div class="space-y-1">
-          <h3 class="text-base font-semibold">Interactive Hybrid &amp; Multi-VPC Topology Explorer</h3>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Switch hybrid link, private API routing, and multi-VPC architecture to inspect packet paths and PCA routing rules.</p>
+          <h2 class="text-lg font-bold">Interactive Hybrid &amp; Multi-VPC Topology Explorer</h2>
+          <p class="prose-measure text-sm text-[var(--muted-foreground)]">Switch hybrid link, multi-VPC pattern, and Private Google Access to inspect routing behavior.</p>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 pb-3 border-b border-[var(--card-border)] text-xs">
           <label class="flex items-center gap-2 min-w-0">
             <span class="font-semibold text-[var(--muted-foreground)]">Hybrid Link:</span>
-            <select id="net-link-select" class="px-2.5 py-1 rounded-md text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="net-link-select" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
               <option value="dedicated">Dedicated Interconnect (10/100 Gbps)</option>
               <option value="partner">Partner Interconnect (Carrier L2/L3)</option>
               <option value="vpn">HA Cloud VPN (IPsec Internet)</option>
@@ -64,7 +60,7 @@ export function renderNetworkingDeepDive(target) {
           </label>
           <label class="flex items-center gap-2 min-w-0">
             <span class="font-semibold text-[var(--muted-foreground)]">Multi-VPC Pattern:</span>
-            <select id="net-vpc-select" class="px-2.5 py-1 rounded-md text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="net-vpc-select" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
               <option value="shared">Shared VPC (Single Org)</option>
               <option value="peering">VPC Network Peering</option>
               <option value="ncc">Network Connectivity Center (NCC)</option>
@@ -76,38 +72,38 @@ export function renderNetworkingDeepDive(target) {
           </label>
         </div>
 
-        <div class="w-full overflow-x-auto">
+        <div class="w-full overflow-x-auto bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3">
           <svg id="net-topology-svg" viewBox="0 0 720 230" class="w-full min-w-[560px] h-auto" role="img" aria-label="Hybrid networking and multi-VPC topology diagram"></svg>
         </div>
 
         <div id="net-diagnosis" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </section>
 
-      <!-- Multi-VPC & Connectivity Table -->
-      <div id="net-patterns-table-mount" class="space-y-3"></div>
-
-      <!-- Cloud Router & DNS Nuances -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 text-xs sm:text-sm space-y-2">
-        <h3 class="text-base font-semibold">High-Yield Networking Exam Rules</h3>
-        <ul class="list-disc pl-5 space-y-1 text-[var(--muted-foreground)]">
-          <li><strong>Global vs. Regional Dynamic Routing:</strong> Cloud Router defaults to Regional routing; switch VPC Dynamic Routing Mode to <strong>Global</strong> when on-prem needs to reach subnets in any GCP region via one Interconnect/VPN.</li>
-          <li><strong>Cloud DNS Hybrid Resolution:</strong> Use <strong>DNS Forwarding Zones</strong> (outbound to on-prem) and <strong>Inbound Server Policies</strong> (on-prem resolving GCP private zones).</li>
-          <li><strong>Interconnect Encryption:</strong> Dedicated &amp; Partner Interconnect are private L2/L3 circuits, not encrypted by default—layer <strong>MACsec for Interconnect</strong> or <strong>HA VPN over Interconnect</strong> when compliance mandates encryption in transit.</li>
-        </ul>
-      </section>
-
-      <!-- Networking Quick-Check -->
-      <section class="space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-semibold">Networking Quick-Check Scenarios (3)</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">Verify hybrid connectivity, VPC peering transitivity, and private API access.</p>
-          </div>
-          <span id="net-quiz-score" class="text-xs sm:text-sm font-semibold tabular-nums">Score: 0 / 3</span>
+      <!-- 3. Comparison Matrix & Core Rules -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-6">
+        <div id="net-patterns-table-mount"></div>
+        <div class="prose-measure space-y-2 text-sm">
+          <h3 class="text-base font-semibold">High-Yield Networking Exam Rules</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
+            <li><strong class="text-[var(--foreground)]">Global vs. Regional Dynamic Routing:</strong> Cloud Router defaults to Regional; switch VPC Dynamic Routing Mode to Global so one Interconnect reaches subnets across all regions.</li>
+            <li><strong class="text-[var(--foreground)]">Cloud DNS Hybrid Resolution:</strong> Use DNS Forwarding Zones (GCP → on-prem) and Inbound Server Policies (on-prem → GCP private zones).</li>
+            <li><strong class="text-[var(--foreground)]">Interconnect Encryption:</strong> Interconnect circuits are private L2/L3, not encrypted by default—add MACsec or HA VPN over Interconnect if encryption in transit is mandated.</li>
+          </ul>
         </div>
-        <div id="net-quiz-container" class="space-y-3"></div>
       </section>
-    </div>
+
+      <!-- 4. Quick Recall Check -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold">Quick Recall Check</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Verify hybrid connectivity, peering transitivity, and private API access.</p>
+          </div>
+          <span id="net-quiz-score" class="text-sm font-semibold tabular-nums">Score: 0 / 3</span>
+        </div>
+        <div id="net-quiz-container"></div>
+      </section>
+    </article>
   `;
 
   target.querySelector("#networking-cheat-sheet").appendChild(renderCheatSheet("networking"));
@@ -142,10 +138,8 @@ export function renderNetworkingDeepDive(target) {
       }
     };
 
-    // On-Prem Box
     box(16, 75, 140, 72, "On-Premises", "RFC 1918 + BGP", "var(--border)", "var(--sidebar)");
 
-    // Link Line & Label
     const linkMeta = {
       dedicated: { label: "Dedicated Fiber", sub: "10/100 Gbps • Colo", color: "var(--chart-1)", dash: "" },
       partner: { label: "Carrier Partner", sub: "50M–50G • No Colo", color: "var(--chart-2)", dash: "" },
@@ -159,20 +153,16 @@ export function renderNetworkingDeepDive(target) {
     add("text", { x: 211, y: 97, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: linkMeta.color }, linkMeta.label);
     add("text", { x: 211, y: 132, "text-anchor": "middle", "font-size": 12, fill: "var(--muted-foreground)" }, linkMeta.sub);
 
-    // Cloud Router + Hub
     const hubTitle = vpcType === "ncc" ? "NCC Hub" : vpcType === "shared" ? "Shared Host VPC" : "Hub VPC";
     const hubSub = vpcType === "ncc" ? "Transitive Spokes" : vpcType === "shared" ? "Cloud Router + Subnets" : "Non-Transitive";
     box(266, 75, 165, 72, hubTitle, hubSub, "var(--primary)", "var(--card)");
 
-    // Spoke / Service Projects
     box(490, 20, 210, 58, vpcType === "shared" ? "Service Project A" : "App VPC (Spoke A)", "GKE / Compute VMs", "var(--border)", "var(--card)");
     box(490, 148, 210, 58, pgaOn ? "Google APIs (Private)" : "Public APIs / NAT", pgaOn ? "GCS / BQ via PSC / PGA" : "Egress via Cloud NAT", pgaOn ? "var(--success)" : "var(--warning)", "var(--sidebar)");
 
-    // Connection Hub -> App
     add("line", { x1: 431, y1: 95, x2: 490, y2: 49, stroke: "var(--primary)", "stroke-width": 2 });
     add("text", { x: 454, y: 63, "text-anchor": "middle", "font-size": 12, fill: "var(--foreground)" }, vpcType === "peering" ? "Peer" : "Route");
 
-    // Connection App/Hub -> Google APIs
     add("line", {
       x1: 431, y1: 128, x2: 490, y2: 175,
       stroke: pgaOn ? "var(--success)" : "var(--warning)", "stroke-width": 2,
@@ -183,7 +173,6 @@ export function renderNetworkingDeepDive(target) {
       fill: pgaOn ? "var(--success)" : "var(--warning)"
     }, pgaOn ? "Private" : "NAT");
 
-    // Spoke-to-Spoke warning for Peering
     if (vpcType === "peering") {
       add("text", { x: 348, y: 176, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: "var(--error)" }, "Spoke A ✕ Spoke B (No Transitivity)");
     } else if (vpcType === "ncc") {
@@ -209,15 +198,15 @@ export function renderNetworkingDeepDive(target) {
       : "Private VMs require Cloud NAT for outbound internet access (and never accept unsolicited inbound traffic).";
 
     diagnosis.innerHTML = `
-      <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs">
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs">
         <strong class="block mb-1" style="color: ${linkMeta.color};">Hybrid Link Rule</strong>
         ${linkDiag}
       </div>
-      <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs">
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs">
         <strong class="block mb-1 text-[var(--primary)]">VPC Topology Rule</strong>
         ${vpcDiag}
       </div>
-      <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs">
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs">
         <strong class="block mb-1" style="color: ${pgaOn ? "var(--success)" : "var(--warning)"};">API &amp; Egress Path</strong>
         ${pgaDiag}
       </div>

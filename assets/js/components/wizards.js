@@ -4,10 +4,10 @@ import { renderCheatSheet } from "./cheat-sheet.js";
 
 export function renderResponsiveTable(tableDef) {
   const wrapper = document.createElement("div");
-  wrapper.className = "space-y-2";
+  wrapper.className = "space-y-2.5";
 
   const heading = document.createElement("h3");
-  heading.className = "text-base font-semibold";
+  heading.className = "text-base sm:text-lg font-bold text-[var(--foreground)]";
   heading.textContent = tableDef.title;
 
   const region = document.createElement("div");
@@ -67,19 +67,28 @@ export function renderResponsiveTable(tableDef) {
 
 export function mountWizardsAndMatrices(container) {
   container.innerHTML = `
-    <div class="space-y-6">
+    <article class="space-y-10">
+      <header class="space-y-2 border-b border-[var(--card-border)] pb-6">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Architecture Decision Wizards &amp; Matrices</h1>
+        <p class="prose-measure text-[var(--muted-foreground)]">
+          Step through architectural constraints to isolate the right Google Cloud service and understand why look-alike distractors fail on the exam, or scan the side-by-side comparison tables below.
+        </p>
+      </header>
+
       <div id="wizards-cheat-sheet"></div>
-      <section id="decision-wizard-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+
+      <!-- Interactive Decision Wizard Panel -->
+      <section id="decision-wizard-card" class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base sm:text-lg font-bold">Interactive Architecture Decision Wizard</h2>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Walk through PCA architectural constraints step-by-step to see why one GCP service wins—and why common distractors fail.</p>
+            <h2 class="text-lg font-bold">Interactive Decision Wizard</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Choose a domain or replay a Case Study preset.</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button id="wizard-back-btn" type="button" disabled class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            <button id="wizard-back-btn" type="button" disabled class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
               ← Back
             </button>
-            <button id="wizard-reset-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">
+            <button id="wizard-reset-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">
               Start Over
             </button>
           </div>
@@ -100,21 +109,28 @@ export function mountWizardsAndMatrices(container) {
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span class="font-semibold text-[var(--muted-foreground)]">Case Study Presets:</span>
           ${Object.entries(WIZARD_PRESETS).map(([key, preset]) => `
-            <button type="button" data-wizard-preset="${key}" class="px-2.5 py-1 rounded-md bg-[var(--sidebar)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">
+            <button type="button" data-wizard-preset="${key}" class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
               ${preset.label}
             </button>
           `).join("")}
         </div>
 
-        <div class="w-full overflow-x-auto bg-[var(--sidebar)] border border-[var(--card-border)] rounded-lg p-3">
+        <div class="w-full overflow-x-auto bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3">
           <svg id="wizard-path-svg" viewBox="0 0 760 76" class="w-full min-w-[560px] h-auto" role="img" aria-label="Decision wizard path visualization"></svg>
         </div>
 
         <div id="wizard-stage" class="space-y-3"></div>
       </section>
 
-      <div id="matrices-list" class="space-y-6"></div>
-    </div>
+      <!-- Full Reference Comparison Matrices -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-8">
+        <div class="space-y-1">
+          <h2 class="text-xl font-bold">Full Reference Matrices</h2>
+          <p class="prose-measure text-sm text-[var(--muted-foreground)]">Compare scale, consistency, latency, and typical exam triggers across core GCP services.</p>
+        </div>
+        <div id="matrices-list" class="space-y-8"></div>
+      </section>
+    </article>
   `;
 
   container.querySelector("#wizards-cheat-sheet").appendChild(renderCheatSheet("wizards"));
@@ -163,7 +179,7 @@ export function mountWizardsAndMatrices(container) {
       rect.setAttribute("width", String(stepW));
       rect.setAttribute("height", String(h));
       rect.setAttribute("rx", "8");
-      rect.setAttribute("fill", st.isLeaf ? "var(--primary)" : "var(--card)");
+      rect.setAttribute("fill", st.isLeaf ? "var(--primary)" : "var(--sidebar)");
       rect.setAttribute("stroke", st.active ? "var(--primary)" : "var(--border)");
       rect.setAttribute("stroke-width", st.active ? "2" : "1");
       wizardPathSvg.appendChild(rect);
@@ -195,8 +211,8 @@ export function mountWizardsAndMatrices(container) {
     for (const btn of wizardDomainBtns) {
       const active = btn.dataset.wizardDomain === wizardState.domain;
       btn.setAttribute("aria-pressed", String(active));
-      btn.style.backgroundColor = active ? "var(--primary)" : "var(--secondary)";
-      btn.style.color = active ? "var(--primary-foreground)" : "var(--secondary-foreground)";
+      btn.style.backgroundColor = active ? "var(--primary)" : "var(--card)";
+      btn.style.color = active ? "var(--primary-foreground)" : "var(--foreground)";
       btn.style.borderColor = active ? "var(--primary)" : "var(--border)";
     }
     wizardBackBtn.disabled = wizardState.history.length === 0;
@@ -209,13 +225,13 @@ export function mountWizardsAndMatrices(container) {
     wizardStage.innerHTML = "";
     if (node.service) {
       const card = document.createElement("div");
-      card.className = "p-4 rounded-xl bg-[var(--sidebar)] border-2 space-y-2.5";
+      card.className = "p-4 rounded-xl bg-[var(--card)] border-2 space-y-2.5";
       card.style.borderColor = "var(--success)";
 
       const topRow = document.createElement("div");
       topRow.className = "flex flex-wrap items-center justify-between gap-2";
       const badge = document.createElement("span");
-      badge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)]";
+      badge.className = "text-xs font-semibold";
       badge.style.color = "var(--success)";
       badge.textContent = "Recommended GCP Service";
 
@@ -229,11 +245,11 @@ export function mountWizardsAndMatrices(container) {
       title.textContent = node.service;
 
       const whyP = document.createElement("p");
-      whyP.className = "text-sm text-[var(--foreground)]";
+      whyP.className = "prose-measure text-sm text-[var(--foreground)]";
       whyP.innerHTML = `<strong>Why it wins:</strong> ${node.why}`;
 
       const distP = document.createElement("p");
-      distP.className = "text-xs sm:text-sm text-[var(--muted-foreground)]";
+      distP.className = "prose-measure text-sm text-[var(--muted-foreground)]";
       distP.innerHTML = `<strong>Common Exam Distractor &amp; Why It Fails:</strong> ${node.distractor}`;
 
       const sigDiv = document.createElement("div");
@@ -244,7 +260,7 @@ export function mountWizardsAndMatrices(container) {
       wizardStage.appendChild(card);
     } else {
       const qHeading = document.createElement("div");
-      qHeading.className = "text-sm sm:text-base font-semibold text-[var(--foreground)]";
+      qHeading.className = "text-base font-semibold text-[var(--foreground)]";
       qHeading.textContent = `Step ${wizardState.history.length + 1}: ${node.question}`;
       wizardStage.appendChild(qHeading);
 
@@ -253,7 +269,7 @@ export function mountWizardsAndMatrices(container) {
       for (const ch of node.choices) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--sidebar)] hover:border-[var(--primary)] transition-colors cursor-pointer space-y-1";
+        btn.className = "text-left p-3.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors cursor-pointer space-y-1";
 
         const lbl = document.createElement("div");
         lbl.className = "text-sm font-semibold text-[var(--foreground)]";

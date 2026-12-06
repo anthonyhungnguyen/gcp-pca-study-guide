@@ -4,42 +4,54 @@ import { renderCheatSheet } from "./cheat-sheet.js";
 
 export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
   container.innerHTML = `
-    <div class="space-y-5">
+    <article class="space-y-8">
+      <header class="space-y-2 border-b border-[var(--card-border)] pb-6">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Exam Syllabus &amp; Readiness</h1>
+        <p class="prose-measure text-[var(--muted-foreground)]">
+          The Professional Cloud Architect exam covers six domains. Use the checklist below to track your readiness, filter by keyword, or jump straight into an interactive Deep Dive lab.
+        </p>
+      </header>
+
       <div id="syllabus-cheat-sheet"></div>
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base sm:text-lg font-bold">Exam Weight Distribution by Domain</h2>
-          <span class="text-xs text-[var(--muted-foreground)]">Approximate blueprint weighting across 6 sections</span>
+
+      <!-- Domain Weight Bar (Flat Editorial Block) -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-bold">Domain Weight Distribution</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Approximate blueprint weighting</span>
         </div>
-        <div class="flex h-3.5 w-full rounded-full overflow-hidden border border-[var(--card-border)]" aria-label="Domain weight breakdown">
+        <div class="flex h-3 w-full rounded-full overflow-hidden border border-[var(--card-border)]" aria-label="Domain weight breakdown">
           ${EXAM_SECTIONS.map((s) => `<div style="width: ${s.weightPct}%; background: ${s.colorVar};" title="${s.title} (${s.weightLabel})"></div>`).join("")}
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-1.5 gap-x-4 text-xs pt-1">
           ${EXAM_SECTIONS.map((s) => `
             <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-sm shrink-0" style="background: ${s.colorVar};"></span>
-              <span>${s.shortTitle} (${s.weightLabel})</span>
+              <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background: ${s.colorVar};"></span>
+              <span>${s.shortTitle} <span class="text-[var(--muted-foreground)]">(${s.weightLabel})</span></span>
             </div>
           `).join("")}
         </div>
-      </div>
+      </section>
 
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
-        <label class="flex items-center gap-2.5 flex-1 min-w-0">
-          <span class="text-xs font-medium text-[var(--muted-foreground)] shrink-0">Filter topics:</span>
-          <input id="topic-filter" type="search" placeholder="e.g. Spanner, KMS, Interconnect, SLO, Gemini..." class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)]" />
-        </label>
-        <div class="flex items-center gap-2 shrink-0">
-          <span id="filter-count" class="text-xs text-[var(--muted-foreground)] tabular-nums hidden"></span>
-          <button type="button" commandfor="sections-accordion" command="--toggle-all" aria-expanded="false" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">
-            <span class="label-expand">Expand all</span>
-            <span class="label-collapse">Collapse all</span>
-          </button>
+      <!-- Filter & Expand Controls -->
+      <section class="pt-6 border-t border-[var(--card-border)] space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <label class="flex items-center gap-2.5 flex-1 min-w-0">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)] shrink-0">Filter topics:</span>
+            <input id="topic-filter" type="search" placeholder="e.g. Spanner, KMS, Interconnect, SLO, Gemini..." class="w-full max-w-md px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)]" />
+          </label>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span id="filter-count" class="text-xs text-[var(--muted-foreground)] tabular-nums hidden"></span>
+            <button type="button" commandfor="sections-accordion" command="--toggle-all" aria-expanded="false" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">
+              <span class="label-expand">Expand all</span>
+              <span class="label-collapse">Collapse all</span>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <section id="sections-accordion" class="accordion space-y-3" aria-label="Six Exam Sections"></section>
-    </div>
+        <section id="sections-accordion" class="accordion divide-y divide-[var(--card-border)] border-y border-[var(--card-border)]" aria-label="Six Exam Sections"></section>
+      </section>
+    </article>
   `;
 
   container.querySelector("#syllabus-cheat-sheet").appendChild(renderCheatSheet("syllabus"));
@@ -48,25 +60,22 @@ export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
 
   for (const sec of EXAM_SECTIONS) {
     const details = document.createElement("details");
-    details.className = "section-card bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden";
+    details.className = "section-card bg-transparent";
     if (sec.defaultOpen) details.open = true;
 
     const summary = document.createElement("summary");
-    summary.className = "px-4 py-3.5 bg-[var(--sidebar)] border-b border-[var(--card-border)] justify-between";
+    summary.className = "py-4 justify-between hover:text-[var(--primary)] transition-colors";
     summary.innerHTML = `
-      <span class="font-semibold text-sm sm:text-base flex-1 min-w-0">${sec.title}</span>
-      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0 border border-[var(--border)] bg-[var(--card)] tabular-nums" style="color: ${sec.colorVar};">${sec.weightLabel}</span>
+      <span class="font-semibold text-base flex-1 min-w-0">${sec.title}</span>
+      <span class="text-xs font-semibold shrink-0 tabular-nums" style="color: ${sec.colorVar};">${sec.weightLabel}</span>
     `;
 
     const body = document.createElement("div");
-    body.className = "p-4 space-y-4";
-
-    const cols = document.createElement("div");
-    cols.className = sec.groups.length > 1 ? "grid grid-cols-1 md:grid-cols-2 gap-4" : "space-y-3";
+    body.className = "pb-6 pt-1 pl-6 space-y-5";
 
     for (const grp of sec.groups) {
       const grpWrap = document.createElement("div");
-      grpWrap.className = "space-y-2";
+      grpWrap.className = "space-y-2.5";
 
       const grpTitle = document.createElement("div");
       grpTitle.className = "text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]";
@@ -75,22 +84,22 @@ export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
 
       for (const topic of grp.topics) {
         const label = document.createElement("label");
-        label.className = "topic-item flex items-start gap-2.5 p-2 rounded-lg hover:bg-[var(--sidebar)] cursor-pointer";
+        label.className = "topic-item flex items-start gap-3 py-1.5 rounded-md cursor-pointer";
 
         const cb = document.createElement("input");
         cb.type = "checkbox";
-        cb.className = "topic-check mt-1 accent-[var(--primary)]";
+        cb.className = "topic-check mt-1.5 accent-[var(--primary)] shrink-0";
         cb.dataset.topic = topic.id;
         cb.checked = Boolean(saved[topic.id]);
 
         const span = document.createElement("span");
-        span.className = "text-sm flex-1 min-w-0";
-        span.innerHTML = `<strong>${topic.title}:</strong> ${topic.detail}`;
+        span.className = "prose-measure flex-1 min-w-0";
+        span.innerHTML = `<strong class="text-[var(--foreground)]">${topic.title}:</strong> <span class="text-[var(--muted-foreground)]">${topic.detail}</span>`;
 
         if (topic.deepDiveId) {
           const jumpBtn = document.createElement("button");
           jumpBtn.type = "button";
-          jumpBtn.className = "ml-2 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--primary)] border border-[var(--border)] hover:opacity-90 cursor-pointer align-baseline";
+          jumpBtn.className = "ml-2 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--sidebar)] text-[var(--primary)] border border-[var(--border)] hover:opacity-90 cursor-pointer align-baseline";
           jumpBtn.textContent = "Deep Dive →";
           jumpBtn.addEventListener("click", (event) => {
             event.preventDefault();
@@ -104,10 +113,9 @@ export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
         grpWrap.appendChild(label);
       }
 
-      cols.appendChild(grpWrap);
+      body.appendChild(grpWrap);
     }
 
-    body.appendChild(cols);
     details.append(summary, body);
     accordion.appendChild(details);
   }
@@ -139,7 +147,6 @@ export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
   }, { capture: true });
   syncToggleAllBtn();
 
-  // Filter topics
   const filterInput = container.querySelector("#topic-filter");
   const filterCount = container.querySelector("#filter-count");
   filterInput.addEventListener("input", () => {
@@ -169,7 +176,6 @@ export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
     }
   });
 
-  // Checkboxes sync
   const checkboxes = Array.from(container.querySelectorAll(".topic-check"));
   for (const cb of checkboxes) {
     cb.addEventListener("change", () => {

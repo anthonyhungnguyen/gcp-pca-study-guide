@@ -13,53 +13,21 @@ const RENDERERS = {
   sre: renderSreDeepDive
 };
 
-export function mountDeepDives(container, { onTopicChange } = {}) {
-  let activeTopicId = "finops";
+export function mountDeepDives(container) {
+  let activeTopicId = null;
 
-  container.innerHTML = `
-    <div class="space-y-5">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-bold">Deep Dive Topics</h2>
-          <span class="text-xs text-[var(--muted-foreground)]">Interactive labs across all 6 PCA exam sections</span>
-        </div>
-        <div id="deep-dive-pills" class="flex flex-wrap gap-2"></div>
-      </div>
-      <div id="deep-dive-body"></div>
-    </div>
-  `;
-
-  const pillsEl = container.querySelector("#deep-dive-pills");
+  container.innerHTML = `<div id="deep-dive-body"></div>`;
   const bodyEl = container.querySelector("#deep-dive-body");
-
-  function renderPills() {
-    pillsEl.innerHTML = "";
-    for (const item of DEEP_DIVES) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      const isActive = item.id === activeTopicId;
-      btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer";
-      btn.style.backgroundColor = isActive ? "var(--primary)" : "var(--secondary)";
-      btn.style.color = isActive ? "var(--primary-foreground)" : "var(--secondary-foreground)";
-      btn.style.borderColor = isActive ? "var(--primary)" : "var(--border)";
-      btn.textContent = `${item.title} (${item.sectionRef})`;
-      btn.addEventListener("click", () => {
-        selectTopic(item.id);
-        if (onTopicChange) onTopicChange(item.id);
-      });
-      pillsEl.appendChild(btn);
-    }
-  }
 
   function selectTopic(topicId) {
     const found = DEEP_DIVES.find((d) => d.id === topicId) || DEEP_DIVES[0];
+    if (activeTopicId === found.id) return;
     activeTopicId = found.id;
-    renderPills();
     const renderFn = RENDERERS[found.id] || renderFinopsDeepDive;
     renderFn(bodyEl);
   }
 
-  selectTopic(activeTopicId);
+  selectTopic("finops");
 
   return {
     openTopic(topicId) {

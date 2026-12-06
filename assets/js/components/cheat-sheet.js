@@ -26,28 +26,27 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   section.setAttribute("aria-label", `Quick Cheat Sheet: ${sheet.title}`);
 
   const details = document.createElement("details");
-  details.className = "bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden";
+  details.className = "bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl overflow-hidden";
   if (defaultOpen) details.open = true;
 
   const summary = document.createElement("summary");
-  summary.className = "px-4 py-3 bg-[var(--sidebar)] border-b border-[var(--card-border)] justify-between";
+  summary.className = "px-4 py-3 justify-between";
 
   const titleSpan = document.createElement("span");
-  titleSpan.className = "font-semibold text-sm flex-1 min-w-0";
+  titleSpan.className = "font-semibold text-sm flex-1 min-w-0 text-[var(--foreground)]";
   titleSpan.textContent = `Quick Cheat Sheet: ${sheet.title}`;
 
   const countSpan = document.createElement("span");
-  countSpan.className = "px-2 py-0.5 rounded-full text-xs font-semibold shrink-0 border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] tabular-nums";
+  countSpan.className = "text-xs font-medium shrink-0 text-[var(--muted-foreground)] tabular-nums";
   countSpan.textContent = `${sheet.rows.length} rules • ${sheet.traps.length} traps`;
 
   summary.append(titleSpan, countSpan);
 
   const body = document.createElement("div");
-  body.className = "p-4 space-y-4";
+  body.className = "px-4 pb-4 pt-3 border-t border-[var(--card-border)] bg-[var(--background)] space-y-4";
 
-  // Action bar (Copy Markdown & Print)
   const actionRow = document.createElement("div");
-  actionRow.className = "no-print flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]";
+  actionRow.className = "no-print flex flex-wrap items-center justify-between gap-2";
 
   const hint = document.createElement("span");
   hint.className = "text-xs text-[var(--muted-foreground)]";
@@ -102,12 +101,11 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   btnGroup.append(copyBtn, printBtn);
   actionRow.append(hint, btnGroup);
 
-  // Clean 2-column responsive cheat sheet list/table
   const listWrap = document.createElement("div");
-  listWrap.className = "divide-y divide-[var(--card-border)] border border-[var(--card-border)] rounded-lg overflow-hidden";
+  listWrap.className = "divide-y divide-[var(--card-border)] border-y border-[var(--card-border)]";
 
   const headerRow = document.createElement("div");
-  headerRow.className = "hidden sm:grid sm:grid-cols-12 gap-3 px-3 py-2 bg-[var(--sidebar)] text-xs font-semibold text-[var(--muted-foreground)]";
+  headerRow.className = "hidden sm:grid sm:grid-cols-12 gap-3 py-2 text-xs font-semibold text-[var(--muted-foreground)]";
   const hLeft = document.createElement("div");
   hLeft.className = "sm:col-span-4";
   hLeft.textContent = sheet.leftHeader;
@@ -119,7 +117,7 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
 
   for (const [left, right] of sheet.rows) {
     const rowEl = document.createElement("div");
-    rowEl.className = "grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 px-3 py-2.5 text-xs sm:text-sm bg-[var(--background)]";
+    rowEl.className = "grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 py-2.5 text-sm";
 
     const colLeft = document.createElement("div");
     colLeft.className = "sm:col-span-4 font-semibold text-[var(--foreground)]";
@@ -133,9 +131,8 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
     listWrap.appendChild(rowEl);
   }
 
-  // Watch-Out Traps section
   const trapsWrap = document.createElement("div");
-  trapsWrap.className = "pt-2 border-t border-[var(--card-border)] space-y-1.5";
+  trapsWrap.className = "space-y-1.5";
 
   const trapsHeading = document.createElement("div");
   trapsHeading.className = "text-xs font-semibold uppercase tracking-wide";
@@ -143,7 +140,7 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   trapsHeading.textContent = "Watch-Out Traps";
 
   const trapsList = document.createElement("ul");
-  trapsList.className = "list-disc pl-5 space-y-1 text-xs sm:text-sm text-[var(--foreground)]";
+  trapsList.className = "list-disc pl-5 space-y-1.5 text-sm text-[var(--foreground)] prose-measure";
   for (const trap of sheet.traps) {
     const li = document.createElement("li");
     li.textContent = trap;

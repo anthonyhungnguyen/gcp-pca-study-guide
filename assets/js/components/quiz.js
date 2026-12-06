@@ -7,30 +7,30 @@ export function renderQuizList({ container, scoreEl, questions, answersState }) 
 
   container.innerHTML = "";
   questions.forEach((q, qIdx) => {
-    const card = document.createElement("article");
-    card.className = "bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3";
+    const item = document.createElement("article");
+    item.className = "py-5 border-b border-[var(--card-border)] last:border-b-0 space-y-3";
 
     const header = document.createElement("div");
-    header.className = "flex flex-wrap items-center justify-between gap-2";
+    header.className = "flex flex-wrap items-center justify-between gap-2 text-xs";
 
     const domainTag = document.createElement("span");
-    domainTag.className = "text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--sidebar)] border border-[var(--card-border)] text-[var(--primary)]";
+    domainTag.className = "font-semibold text-[var(--primary)]";
     domainTag.textContent = q.domain;
 
     const countTag = document.createElement("span");
-    countTag.className = "text-xs text-[var(--muted-foreground)] tabular-nums";
+    countTag.className = "text-[var(--muted-foreground)] tabular-nums";
     countTag.textContent = `Question ${qIdx + 1} of ${questions.length}`;
     header.append(domainTag, countTag);
 
     const promptEl = document.createElement("p");
-    promptEl.className = "text-sm font-medium text-[var(--foreground)]";
+    promptEl.className = "prose-measure font-medium text-[var(--foreground)]";
     promptEl.textContent = q.prompt;
 
     const optionsList = document.createElement("div");
-    optionsList.className = "space-y-2";
+    optionsList.className = "space-y-2 max-w-[70ch]";
 
     const feedback = document.createElement("div");
-    feedback.className = "hidden text-xs sm:text-sm p-3 rounded-lg border bg-[var(--sidebar)]";
+    feedback.className = "hidden max-w-[70ch] text-sm p-3.5 rounded-lg border bg-[var(--sidebar)]";
 
     function applyFeedback(optIdx) {
       const isCorrect = optIdx === q.answer;
@@ -63,7 +63,7 @@ export function renderQuizList({ container, scoreEl, questions, answersState }) 
     q.options.forEach((optText, optIdx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "w-full text-left px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--sidebar)] text-sm transition-colors cursor-pointer flex items-start gap-2.5";
+      btn.className = "w-full text-left px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--sidebar)] text-sm transition-colors cursor-pointer flex items-start gap-2.5";
 
       const letterEl = document.createElement("span");
       letterEl.className = "font-semibold text-[var(--muted-foreground)] shrink-0";
@@ -86,8 +86,8 @@ export function renderQuizList({ container, scoreEl, questions, answersState }) 
       applyFeedback(answersState[qIdx]);
     }
 
-    card.append(header, promptEl, optionsList, feedback);
-    container.appendChild(card);
+    item.append(header, promptEl, optionsList, feedback);
+    container.appendChild(item);
   });
 
   updateScore();

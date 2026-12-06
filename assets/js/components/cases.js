@@ -3,39 +3,44 @@ import { renderCheatSheet } from "./cheat-sheet.js";
 
 export function mountCaseStudies(container) {
   container.innerHTML = `
-    <div class="space-y-5">
-      <div id="cases-cheat-sheet"></div>
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="space-y-1 max-w-3xl">
-          <h2 class="text-base sm:text-lg font-bold">Official PCA Case Studies (~20–30% of Exam)</h2>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-            During the exam you get a split-screen view of the case text. Memorize each company's constraints and compliance boundaries so you don't waste exam time re-reading from scratch.
-          </p>
-        </div>
-        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] shrink-0">
-          4 Active Profiles
-        </span>
-      </div>
+    <article class="space-y-8">
+      <header class="space-y-2 border-b border-[var(--card-border)] pb-6">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Official PCA Case Studies (~20–30% of Exam)</h1>
+        <p class="prose-measure text-[var(--muted-foreground)]">
+          During the exam you receive a split-screen view of each case study. Know each company's business priorities, compliance guardrails, and technical bottlenecks beforehand so you can evaluate answers rapidly.
+        </p>
+      </header>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div id="cases-cheat-sheet"></div>
+
+      <div class="divide-y divide-[var(--card-border)]">
         ${CASE_STUDIES.map((cs, idx) => `
-          <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
-              <h3 class="text-base font-bold text-[var(--foreground)]">${idx + 1}. ${cs.title}</h3>
-              <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--sidebar)] border border-[var(--card-border)]" style="color: ${cs.colorVar};">${cs.domainTag}</span>
+          <section class="py-8 first:pt-2 space-y-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 class="text-xl font-bold text-[var(--foreground)]">${idx + 1}. ${cs.title}</h2>
+              <span class="text-xs font-semibold" style="color: ${cs.colorVar};">${cs.domainTag}</span>
             </div>
-            <div class="space-y-2.5 text-sm">
-              <p><strong>Business Goals:</strong> ${cs.goals}</p>
-              <p><strong>Constraints &amp; Security:</strong> ${cs.constraints}</p>
-              <p><strong>Recommended GCP Stack:</strong> ${cs.stack}</p>
-              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] bg-[var(--sidebar)] p-3 rounded-lg border border-[var(--card-border)]">
-                <strong class="text-[var(--foreground)]">Exam Traps:</strong> ${cs.traps}
-              </p>
-            </div>
-          </article>
+            <dl class="prose-measure space-y-3 text-sm sm:text-base">
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Business Goals</dt>
+                <dd class="mt-0.5 text-[var(--foreground)]">${cs.goals}</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Constraints &amp; Compliance</dt>
+                <dd class="mt-0.5 text-[var(--foreground)]">${cs.constraints}</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Recommended GCP Stack</dt>
+                <dd class="mt-0.5 text-[var(--foreground)]">${cs.stack}</dd>
+              </div>
+            </dl>
+            <p class="prose-measure text-sm bg-[var(--sidebar)] border border-[var(--card-border)] rounded-lg p-3.5 text-[var(--foreground)]">
+              <strong style="color: var(--warning);">Exam Trap:</strong> ${cs.traps}
+            </p>
+          </section>
         `).join("")}
       </div>
-    </div>
+    </article>
   `;
   container.querySelector("#cases-cheat-sheet").appendChild(renderCheatSheet("cases"));
 }

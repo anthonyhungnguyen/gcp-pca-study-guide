@@ -6,57 +6,53 @@ import { renderCheatSheet } from "../cheat-sheet.js";
 
 export function renderSecurityDeepDive(target) {
   target.innerHTML = `
-    <div class="space-y-6">
-      <div id="security-cheat-sheet"></div>
-      <!-- Quick Reference -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <article class="space-y-10">
+      <!-- 1. Page Header & Key Facts Strip -->
+      <header class="space-y-5 border-b border-[var(--card-border)] pb-6">
+        <div class="space-y-2">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Security Perimeters, KMS &amp; AI Safety (Section 3.1)</h1>
+          <p class="prose-measure text-[var(--muted-foreground)]">
+            <strong>The Big Idea:</strong> Defense-in-depth separates network packet filtering (VPC Firewalls), API data perimeters (VPC-SC), identity context (IAP/WIF), key custody (Cloud KMS), and GenAI safety (Model Armor + DLP).
+          </p>
+        </div>
+
+        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-[var(--card-border)]">
           <div>
-            <h2 class="text-base sm:text-lg font-bold">Security Perimeters, IAM, KMS &amp; AI Security (Section 3.1)</h2>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-              Defense-in-depth on Google Cloud separates network L3/L4 filtering, API perimeters (VPC-SC), identity context (IAP/WIF), and supply chain / GenAI guardrails.
-            </p>
+            <dt class="text-xs font-semibold" style="color: var(--chart-1);">IAM &amp; WIF</dt>
+            <dd class="text-base font-bold mt-0.5">Keyless Auth</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Use WIF instead of JSON SA keys.</dd>
           </div>
-          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--sidebar)] border border-[var(--border)] shrink-0" style="color: var(--chart-3);">
-            ~17.5% Domain
-          </span>
-        </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-2);">VPC Service Controls</dt>
+            <dd class="text-base font-bold mt-0.5">API Perimeter</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Blocks cross-project data exfiltration.</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-3);">Cloud KMS</dt>
+            <dd class="text-base font-bold mt-0.5">CMEK / EKM / CSEK</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Custody from GCP HSM to external.</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-4);">GenAI &amp; Supply Chain</dt>
+            <dd class="text-base font-bold mt-0.5">Model Armor + DLP</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Prompt safety, PII, Binary Auth.</dd>
+          </div>
+        </dl>
+      </header>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-1);">IAM &amp; WIF</div>
-            <div class="text-base font-bold">Keyless Auth</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Org → Folders → Projects inheritance; use Workload Identity Federation over static JSON keys.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-2);">VPC Service Controls</div>
-            <div class="text-base font-bold">API Perimeter</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Stops compromised IAM credentials from copying GCS/BigQuery data to external projects.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-3);">Cloud KMS</div>
-            <div class="text-base font-bold">CMEK / EKM / CSEK</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Choose key custody by regulatory control, rotation, and external HSM needs.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-4);">GenAI &amp; Supply Chain</div>
-            <div class="text-base font-bold">Model Armor + DLP</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Prompt injection guardrails, PII redaction, and Binary Authorization for GKE.</p>
-          </div>
-        </div>
-      </section>
+      <div id="security-cheat-sheet"></div>
 
-      <!-- Interactive Defense-in-Depth Attack Simulator -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <!-- 2. Interactive Defense-in-Depth Simulator -->
+      <section class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-6 space-y-4">
         <div class="space-y-1">
-          <h3 class="text-base font-semibold">Interactive Defense-in-Depth Attack Simulator</h3>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Pick an attack vector and toggle GCP security controls to verify which layer actually stops the threat.</p>
+          <h2 class="text-lg font-bold">Interactive Defense-in-Depth Attack Simulator</h2>
+          <p class="prose-measure text-sm text-[var(--muted-foreground)]">Pick an attack vector and toggle GCP security controls to verify which layer actually stops the threat.</p>
         </div>
 
         <div class="space-y-3 pb-3 border-b border-[var(--card-border)]">
           <label class="block space-y-1">
             <span class="text-xs font-semibold text-[var(--muted-foreground)]">Threat Scenario</span>
-            <select id="sec-threat-select" class="w-full sm:w-auto px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="sec-threat-select" class="w-full sm:w-auto px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
               <option value="exfil">1. Leaked SA key tries gsutil/bq copy to attacker project</option>
               <option value="sqli">2. Public HTTP SQL injection &amp; L7 DDoS flood</option>
               <option value="ssh">3. Automated SSH brute-force against VM port 22</option>
@@ -75,39 +71,39 @@ export function renderSecurityDeepDive(target) {
           </div>
         </div>
 
-        <div class="w-full overflow-x-auto">
+        <div class="w-full overflow-x-auto bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3">
           <svg id="sec-defense-svg" viewBox="0 0 720 200" class="w-full min-w-[560px] h-auto" role="img" aria-label="Defense-in-depth security evaluation diagram"></svg>
         </div>
 
-        <div id="sec-verdict" class="p-3.5 rounded-lg bg-[var(--sidebar)] border border-[var(--border)] text-xs sm:text-sm"></div>
+        <div id="sec-verdict" class="p-3.5 rounded-lg bg-[var(--card)] border text-sm"></div>
       </section>
 
-      <!-- KMS Matrix -->
-      <div id="sec-kms-table-mount" class="space-y-3"></div>
-
-      <!-- Audit Logs & Org Policies -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 text-xs sm:text-sm space-y-2">
-        <h3 class="text-base font-semibold">Cloud Audit Logs &amp; Governance Traps</h3>
-        <ul class="list-disc pl-5 space-y-1 text-[var(--muted-foreground)]">
-          <li><strong>Admin Activity Logs:</strong> Always on, free, retained 400 days—records configuration/IAM writes.</li>
-          <li><strong>Data Access Audit Logs:</strong> Disabled by default (except BigQuery) due to volume/cost—enable explicitly for HIPAA/PCI buckets &amp; databases.</li>
-          <li><strong>Access Transparency &amp; Assured Workloads:</strong> Near-real-time logs of Google support access plus regional/compliance guardrails (e.g., HIPAA, EU data sovereignty).</li>
-          <li><strong>Organization Policies:</strong> Guardrails enforced downward (e.g. <code>constraints/compute.vmExternalIpAccess</code>, <code>iam.disableServiceAccountKeyCreation</code>) that even Project Owners cannot override.</li>
-        </ul>
-      </section>
-
-      <!-- Security Quick-Check -->
-      <section class="space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-semibold">Security Quick-Check Scenarios (3)</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">Practice distinguishing VPC-SC, Cloud EKM, and Binary Authorization.</p>
-          </div>
-          <span id="sec-quiz-score" class="text-xs sm:text-sm font-semibold tabular-nums">Score: 0 / 3</span>
+      <!-- 3. KMS Matrix & Governance Rules -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-6">
+        <div id="sec-kms-table-mount"></div>
+        <div class="prose-measure space-y-2 text-sm">
+          <h3 class="text-base font-semibold">Cloud Audit Logs &amp; Governance Traps</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
+            <li><strong class="text-[var(--foreground)]">Admin Activity Logs:</strong> Always on, free, retained 400 days—records configuration and IAM changes.</li>
+            <li><strong class="text-[var(--foreground)]">Data Access Audit Logs:</strong> Disabled by default (except BigQuery) due to cost—enable explicitly for HIPAA/PCI buckets and databases.</li>
+            <li><strong class="text-[var(--foreground)]">Access Transparency &amp; Assured Workloads:</strong> Near-real-time logs of Google support access plus regional/compliance guardrails (HIPAA, EU sovereignty).</li>
+            <li><strong class="text-[var(--foreground)]">Organization Policies:</strong> Guardrails enforced downward (e.g. <code>constraints/compute.vmExternalIpAccess</code>, <code>iam.disableServiceAccountKeyCreation</code>) that Project Owners cannot override.</li>
+          </ul>
         </div>
-        <div id="sec-quiz-container" class="space-y-3"></div>
       </section>
-    </div>
+
+      <!-- 4. Quick Recall Check -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold">Quick Recall Check</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Practice distinguishing VPC-SC, Cloud EKM, and Binary Authorization.</p>
+          </div>
+          <span id="sec-quiz-score" class="text-sm font-semibold tabular-nums">Score: 0 / 3</span>
+        </div>
+        <div id="sec-quiz-container"></div>
+      </section>
+    </article>
   `;
 
   target.querySelector("#security-cheat-sheet").appendChild(renderCheatSheet("security"));
@@ -176,15 +172,12 @@ export function renderSecurityDeepDive(target) {
       return el;
     };
 
-    // Node 1: Threat
     add("rect", { x: 20, y: 60, width: 170, height: 74, rx: 10, fill: "var(--sidebar)", stroke: "var(--error)", "stroke-width": 2 });
     add("text", { x: 105, y: 92, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: "var(--error)" }, "Threat Vector");
     add("text", { x: 105, y: 112, "text-anchor": "middle", "font-size": 12, fill: "var(--foreground)" }, sc.attacker);
 
-    // Line 1->2
     add("line", { x1: 190, y1: 97, x2: 268, y2: 97, stroke: blocked ? "var(--success)" : "var(--error)", "stroke-width": 3 });
 
-    // Node 2: Control Gate
     add("rect", {
       x: 268, y: 52, width: 190, height: 90, rx: 10,
       fill: "var(--card)", stroke: blocked ? "var(--success)" : "var(--error)",
@@ -194,14 +187,12 @@ export function renderSecurityDeepDive(target) {
     add("text", { x: 363, y: 104, "text-anchor": "middle", "font-size": 12, "font-weight": "600", fill: "var(--foreground)" }, sc.blockerLabel);
     add("text", { x: 363, y: 124, "text-anchor": "middle", "font-size": 12, fill: blocked ? "var(--success)" : "var(--error)" }, blocked ? "BLOCKED" : "BYPASSED");
 
-    // Line 2->3
     add("line", {
       x1: 458, y1: 97, x2: 530, y2: 97,
       stroke: blocked ? "var(--border)" : "var(--error)", "stroke-width": 3,
       "stroke-dasharray": blocked ? "4 4" : ""
     });
 
-    // Node 3: Protected Asset
     add("rect", { x: 530, y: 60, width: 170, height: 74, rx: 10, fill: "var(--sidebar)", stroke: blocked ? "var(--success)" : "var(--error)", "stroke-width": 2 });
     add("text", { x: 615, y: 92, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: "var(--foreground)" }, "Target Asset");
     add("text", { x: 615, y: 112, "text-anchor": "middle", "font-size": 12, fill: "var(--muted-foreground)" }, sc.targetLabel);

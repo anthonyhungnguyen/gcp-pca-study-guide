@@ -6,52 +6,48 @@ import { renderCheatSheet } from "../cheat-sheet.js";
 
 export function renderFinopsDeepDive(target) {
   target.innerHTML = `
-    <div class="space-y-6">
-      <div id="finops-cheat-sheet"></div>
-      <!-- Overview & Quick Reference Strip -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <article class="space-y-10">
+      <!-- 1. Page Header & Key Facts Strip -->
+      <header class="space-y-5 border-b border-[var(--card-border)] pb-6">
+        <div class="space-y-2">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Business Goals &amp; FinOps (Section 1.1)</h1>
+          <p class="prose-measure text-[var(--muted-foreground)]">
+            <strong>The Big Idea:</strong> Google Cloud FinOps follows <strong>Inform → Optimize → Operate</strong>. Always rightsize idle capacity <em>before</em> locking in commitments, then layer CUDs, SUDs, or Spot VMs by workload stability.
+          </p>
+        </div>
+
+        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-[var(--card-border)]">
           <div>
-            <h2 class="text-base sm:text-lg font-bold">Business Goals &amp; FinOps (Section 1.1)</h2>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-              The Google Cloud FinOps lifecycle follows <strong>Inform → Optimize → Operate</strong>. Golden exam rule: <em>Rightsize usage first, then optimize rates with CUDs, SUDs, or Spot VMs.</em>
-            </p>
+            <dt class="text-xs font-semibold" style="color: var(--chart-1);">Sustained Use (SUDs)</dt>
+            <dd class="text-base font-bold tabular-nums mt-0.5">Up to 30% off</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Auto on N1/N2/C2/M. Not E2.</dd>
           </div>
-          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--sidebar)] border border-[var(--border)] shrink-0" style="color: var(--chart-1);">
-            High-Yield Topic
-          </span>
-        </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-2);">Flexible CUDs</dt>
+            <dd class="text-base font-bold tabular-nums mt-0.5">28% (1yr) / 46% (3yr)</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">$/hr across families &amp; regions.</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-3);">Resource CUDs</dt>
+            <dd class="text-base font-bold tabular-nums mt-0.5">Up to 57%–70%</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">1 region/family + Discount Sharing.</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-4);">Spot VMs</dt>
+            <dd class="text-base font-bold tabular-nums mt-0.5">60%–91% off</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">30s warning; batch &amp; CI only.</dd>
+          </div>
+        </dl>
+      </header>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-1);">Sustained Use (SUDs)</div>
-            <div class="text-base font-bold tabular-nums">Up to 30% off</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Automatic, zero commitment for N1/N2/N2D/C2/M1/M2. <strong>Not E2.</strong></p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-2);">Flexible CUDs</div>
-            <div class="text-base font-bold tabular-nums">28% (1yr) / 46% (3yr)</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Spend-based across VM families &amp; regions; pooled at billing account.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-3);">Resource-based CUDs</div>
-            <div class="text-base font-bold tabular-nums">Up to 57%–70% off</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Locked to region &amp; family (up to 70% on M-series). Enable <strong>Discount Sharing</strong>.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-4);">Spot VMs</div>
-            <div class="text-base font-bold tabular-nums">60%–91% off</div>
-            <p class="text-xs text-[var(--muted-foreground)]">30-sec preemption notice, no SLA. Fault-tolerant batch &amp; CI/CD only.</p>
-          </div>
-        </div>
-      </section>
+      <div id="finops-cheat-sheet"></div>
 
-      <!-- Visual FinOps Load-Curve Mental Model -->
-      <section id="finops-visual-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <!-- 2. Interactive Visual Mental Model -->
+      <section id="finops-visual-card" class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-6 space-y-4">
         <div class="space-y-1">
-          <h3 class="text-base font-semibold">Visual Mental Model: Layering CUDs, SUDs, On-Demand &amp; Spot VMs</h3>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-            Slide your CUD commitment over a 24-hour demand curve. Size CUDs to the <strong>steady trough (~46%)</strong>; SUDs only cover <em>uncovered</em> steady usage above the CUD line (and disappear on <strong>E2</strong>).
+          <h2 class="text-lg font-bold">Visual Mental Model: Layering CUDs, SUDs, On-Demand &amp; Spot VMs</h2>
+          <p class="prose-measure text-sm text-[var(--muted-foreground)]">
+            Slide your CUD commitment over a 24-hour demand curve. Size CUDs to the <strong>steady trough (~46%)</strong>; SUDs only cover <em>uncovered</em> steady usage above the CUD line (and vanish on <strong>E2</strong>).
           </p>
         </div>
 
@@ -63,7 +59,7 @@ export function renderFinopsDeepDive(target) {
           </label>
           <label class="flex items-center gap-2 min-w-0">
             <span class="font-semibold text-[var(--muted-foreground)]">Machine Family:</span>
-            <select id="curve-family" class="px-2.5 py-1 rounded-md text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="curve-family" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
               <option value="sud-eligible">N2 / C2 / M-series (SUD eligible)</option>
               <option value="e2">E2 (No SUDs — lower baseline)</option>
             </select>
@@ -74,7 +70,7 @@ export function renderFinopsDeepDive(target) {
           </label>
         </div>
 
-        <div class="w-full overflow-x-auto">
+        <div class="w-full overflow-x-auto bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3">
           <svg id="finops-curve-svg" viewBox="0 0 680 250" class="w-full min-w-[540px] h-auto" role="img" aria-label="24-hour compute demand curve with CUD, SUD, On-Demand, and Spot VM layers"></svg>
         </div>
 
@@ -89,96 +85,90 @@ export function renderFinopsDeepDive(target) {
         <div id="curve-diagnosis" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </section>
 
-      <!-- Build vs. Buy vs. Modify -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <!-- 3. Build vs. Buy vs. Modify -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-5">
+        <div class="space-y-1">
+          <h2 class="text-xl font-bold">Build vs. Buy vs. Modify</h2>
+          <p class="prose-measure text-sm text-[var(--muted-foreground)]">Match the delivery model to business differentiation, time-to-market, and team capacity.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="space-y-2">
+            <h3 class="font-bold text-sm" style="color: var(--chart-2);">BUY (SaaS / Managed / Marketplace)</h3>
+            <p class="text-sm text-[var(--foreground)]">Adopt off-the-shelf SaaS or fully managed GCP services for non-differentiating needs.</p>
+            <ul class="text-xs sm:text-sm space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong>Examples:</strong> Identity Platform, Cloud SQL, Cloud Marketplace SIEM.</li>
+              <li><strong>Benefit:</strong> Fastest launch, lowest ops toil, converts CapEx → OpEx.</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-bold text-sm" style="color: var(--chart-1);">MODIFY (Replatform / Extend)</h3>
+            <p class="text-sm text-[var(--foreground)]">Keep proven core logic or pre-trained models and modernize runtime or grounding data.</p>
+            <ul class="text-xs sm:text-sm space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong>Examples:</strong> GKE Autopilot containers, Oracle → AlloyDB, Vertex AI RAG on Gemini.</li>
+              <li><strong>Benefit:</strong> Balances speed, existing investment, and cloud elasticity.</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-bold text-sm" style="color: var(--chart-4);">BUILD (Custom Cloud-Native)</h3>
+            <p class="text-sm text-[var(--foreground)]">Engineer bespoke systems only when software is your core competitive IP.</p>
+            <ul class="text-xs sm:text-sm space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong>Examples:</strong> Custom low-latency routing engines on Cloud Run + Spanner.</li>
+              <li><strong>Trade-off:</strong> Maximum differentiation, highest engineering TCO.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="prose-measure text-sm bg-[var(--sidebar)] border border-[var(--card-border)] rounded-lg p-3.5">
+          <strong>Exam Signal Phrases:</strong> <em>"Minimize operational overhead"</em> → <strong>Buy / Managed</strong>; <em>"Core competitive differentiator"</em> → <strong>Build</strong>; <em>"Bring existing licenses (BYOL)"</em> → <strong>Modify / Sole-Tenant Nodes</strong>.
+        </p>
+      </section>
+
+      <!-- 4. TCO & FinOps Governance -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-5">
+        <h2 class="text-xl font-bold">Total Cost of Ownership (TCO) &amp; Governance</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-2.5">
+            <h3 class="text-base font-semibold">Hidden TCO Cost Drivers</h3>
+            <ul class="prose-measure text-sm space-y-2 list-disc pl-5 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Network Egress:</strong> Cross-zone, cross-region, and internet egress fees add up—mitigate with Cloud CDN, co-location, and Interconnect.</li>
+              <li><strong class="text-[var(--foreground)]">Storage Minimum Durations:</strong> Nearline (30d), Coldline (90d), Archive (365d) charge early-deletion &amp; retrieval fees—prefer Autoclass or Lifecycle rules.</li>
+              <li><strong class="text-[var(--foreground)]">Licensing &amp; Toil:</strong> Compare PAYG vs. BYOL (Sole-Tenant Nodes) and factor patching/HA labor into VM vs. serverless TCO.</li>
+            </ul>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="text-base font-semibold">GCP FinOps Tooling</h3>
+            <ul class="prose-measure text-sm space-y-2 list-disc pl-5 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Migration Center &amp; FinOps Hub:</strong> Pre-migration TCO discovery plus centralized FinOps score and Active Assist savings tracking.</li>
+              <li><strong class="text-[var(--foreground)]">BigQuery Billing Export + Labels:</strong> Granular line-item export paired with <code>env</code>/<code>team</code> labels for department chargeback.</li>
+              <li><strong class="text-[var(--foreground)]">Budgets &amp; Alerts Trap:</strong> Budgets only send notifications—wire a Pub/Sub budget alert to a Cloud Run Function to cap runaway dev spend.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Compute Discount Matrix & Nuances -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-5">
+        <div id="finops-discount-table-mount"></div>
+        <div class="prose-measure space-y-2 text-sm">
+          <h3 class="text-base font-semibold">Critical PCA Exam Nuances</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
+            <li><strong class="text-[var(--foreground)]">No double-dipping:</strong> CUDs cover baseline vCPUs first; SUDs only discount <em>uncovered</em> on-demand usage above the commitment.</li>
+            <li><strong class="text-[var(--foreground)]">Discount Sharing:</strong> Resource-based CUDs are project-scoped by default—enable Discount Sharing at the billing account to pool across projects.</li>
+            <li><strong class="text-[var(--foreground)]">G2 &amp; E2 Exceptions:</strong> E2 excludes SUDs (eligible for CUDs). G2 GPU Resource CUDs require mandatory attached reservations; Flexible CUDs cover G2 without reservations.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 6. Interactive FinOps Simulator -->
+      <section id="finops-sim" class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-6 space-y-4">
         <div>
-          <h3 class="text-base font-semibold">Build vs. Buy vs. Modify Decision Framework</h3>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Match the strategy to business differentiation, time-to-market, engineering capacity, and compliance constraints.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-[var(--card-border)] pt-4">
-          <div class="space-y-2">
-            <div class="font-bold text-sm" style="color: var(--chart-2);">BUY (SaaS / Managed / Marketplace)</div>
-            <p class="text-xs sm:text-sm">Adopt off-the-shelf SaaS, Cloud Marketplace solutions, or fully managed GCP services for non-differentiating capabilities.</p>
-            <ul class="text-xs space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
-              <li><strong>Examples:</strong> Identity Platform, Google Workspace, Cloud SQL, Cloud Marketplace SIEM/firewalls.</li>
-              <li><strong>Pros:</strong> Fastest time-to-market, lowest ops toil, converts CapEx → predictable OpEx.</li>
-              <li><strong>Watch out:</strong> Vendor lock-in, limited deep customization.</li>
-            </ul>
-          </div>
-          <div class="space-y-2">
-            <div class="font-bold text-sm" style="color: var(--chart-1);">MODIFY (Replatform / Extend)</div>
-            <p class="text-xs sm:text-sm">Retain proven core logic or pre-trained foundations, and modernize the runtime, API layer, or grounding data.</p>
-            <ul class="text-xs space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
-              <li><strong>Examples:</strong> Containerizing legacy apps onto GKE Autopilot, migrating Oracle → AlloyDB, Apigee wrappers, Vertex AI RAG / fine-tuning Gemini instead of training an LLM from scratch.</li>
-              <li><strong>Pros:</strong> Balances speed, existing investment, and cloud elasticity.</li>
-            </ul>
-          </div>
-          <div class="space-y-2">
-            <div class="font-bold text-sm" style="color: var(--chart-4);">BUILD (Custom Cloud-Native)</div>
-            <p class="text-xs sm:text-sm">Engineer bespoke systems when the software is your core competitive IP or requires strict latency/sovereignty guarantees.</p>
-            <ul class="text-xs space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
-              <li><strong>Examples:</strong> Proprietary trading/routing engines on Cloud Run + Spanner, custom ML pipelines on Vertex AI.</li>
-              <li><strong>Pros:</strong> Full architectural control, tailored differentiation.</li>
-              <li><strong>Watch out:</strong> Highest engineering &amp; ongoing maintenance TCO.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs">
-          <strong>PCA Exam Trigger Phrases:</strong> <em>"Minimize operational overhead / small team"</em> → <strong>Buy / Managed</strong>; <em>"Core competitive differentiator / unique algorithm"</em> → <strong>Build</strong>; <em>"Preserve existing investments / bring existing licenses (BYOL) / modernize gradually"</em> → <strong>Modify / Replatform</strong> (e.g., Sole-Tenant Nodes for per-socket/core BYOL).
-        </div>
-      </section>
-
-      <!-- TCO & FinOps Governance -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-        <h3 class="text-base font-semibold">Total Cost of Ownership (TCO) &amp; FinOps Governance</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 border-t border-[var(--card-border)] pt-4">
-          <div class="space-y-2">
-            <div class="text-sm font-bold">Hidden TCO Cost Drivers</div>
-            <ul class="text-xs sm:text-sm space-y-1.5 list-disc pl-4">
-              <li><strong>Network Egress:</strong> Cross-zone, cross-region, and internet egress fees add up fast. Mitigate with <strong>Cloud CDN</strong>, regional co-location, and Interconnect (lower egress rates).</li>
-              <li><strong>Storage Classes &amp; Minimum Durations:</strong> Nearline (30d), Coldline (90d), Archive (365d) charge early-deletion &amp; retrieval fees—use <strong>Autoclass</strong> or Lifecycle policies.</li>
-              <li><strong>OS &amp; Database Licensing:</strong> Evaluate PAYG vs. BYOL (Sole-Tenant Nodes with node affinity) vs. refactoring SQL Server/Oracle to PostgreSQL/AlloyDB.</li>
-              <li><strong>Operational Labor (Toil):</strong> Self-managed VMs/OSS databases may appear cheaper per hour than Cloud Run or Spanner, but staff patching/HA ops raise true TCO.</li>
-            </ul>
-          </div>
-          <div class="space-y-2">
-            <div class="text-sm font-bold">GCP FinOps &amp; TCO Tooling</div>
-            <ul class="text-xs sm:text-sm space-y-1.5 list-disc pl-4">
-              <li><strong>Migration Center &amp; Pricing Calculator:</strong> Automated on-prem asset discovery, rightsize modeling, and cloud TCO estimation before migrating.</li>
-              <li><strong>FinOps Hub:</strong> Central command center displaying FinOps score, realized vs. potential savings, and prioritized Active Assist actions.</li>
-              <li><strong>Cloud Billing Export to BigQuery:</strong> Granular line-item export paired with <strong>Labels</strong> (<code>env</code>, <code>team</code>, <code>cost-center</code>) and Looker Studio for chargeback/showback.</li>
-              <li><strong>Budgets &amp; Alerts:</strong> Threshold notifications via email or Pub/Sub. <span style="color: var(--warning);" class="font-semibold">Exam Trap:</span> Budgets do <em>not</em> automatically stop spend—wire a Pub/Sub budget alert to a Cloud Run Function to cap non-prod spend.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Compute Discount Matrix + Nuances -->
-      <div id="finops-discount-table-mount" class="space-y-3"></div>
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs sm:text-sm space-y-1.5">
-        <div class="font-semibold">Critical PCA Exam Nuances</div>
-        <ul class="list-disc pl-5 space-y-1 text-[var(--muted-foreground)]">
-          <li><strong>No double-dipping on SUDs + CUDs:</strong> CUDs cover baseline vCPUs first; SUDs only discount <em>uncovered</em> on-demand usage exceeding the commitment.</li>
-          <li><strong>Discount Sharing:</strong> Resource-based CUDs stay trapped in a single project unless <strong>Discount Sharing</strong> is enabled on the Cloud Billing account; Flexible/spend-based CUDs share across the billing account automatically.</li>
-          <li><strong>E2 Machine Family:</strong> Priced lower at baseline on-demand, so E2 does <strong>not</strong> receive SUDs—but E2 <em>is</em> eligible for Flexible and Resource-based CUDs.</li>
-          <li><strong>Spot VMs:</strong> Always pair with shutdown scripts (handle the 30s preemption signal) and checkpointing to Cloud Storage.</li>
-        </ul>
-      </div>
-
-      <!-- Interactive FinOps Simulator -->
-      <section id="finops-sim" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-semibold">Interactive FinOps Discount &amp; Strategy Simulator</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">Model how workload behavior and commitment terms change your recommended GCP rate strategy.</p>
-          </div>
-          <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--sidebar)] border border-[var(--card-border)] text-[var(--muted-foreground)]">Illustrative PCA Estimates</span>
+          <h2 class="text-lg font-bold">Interactive FinOps Discount &amp; Strategy Simulator</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Model how workload behavior and commitment terms change your recommended rate strategy.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <label class="space-y-1.5 block">
             <span class="text-xs font-semibold text-[var(--muted-foreground)]">Workload Profile</span>
-            <select id="sim-profile" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="sim-profile" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
               <option value="steady-fixed">Steady 24/7 (Fixed region &amp; family)</option>
               <option value="steady-evolving">Steady 24/7 (Evolving families/regions)</option>
               <option value="batch-fault-tolerant">Fault-tolerant Batch / Transcoding / CI</option>
@@ -188,7 +178,7 @@ export function renderFinopsDeepDive(target) {
           </label>
           <label class="space-y-1.5 block">
             <span class="text-xs font-semibold text-[var(--muted-foreground)]">Commitment Term</span>
-            <select id="sim-term" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="sim-term" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
               <option value="0">No Commitment (On-demand / SUD / Spot)</option>
               <option value="1">1-Year Commitment</option>
               <option value="3" selected>3-Year Commitment</option>
@@ -204,48 +194,48 @@ export function renderFinopsDeepDive(target) {
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="p-3.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+          <div class="p-3.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
             <div class="text-xs text-[var(--muted-foreground)]">Recommended Strategy</div>
             <div id="sim-strategy" class="text-sm font-bold mt-0.5 text-[var(--primary)]">—</div>
           </div>
-          <div class="p-3.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+          <div class="p-3.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
             <div class="text-xs text-[var(--muted-foreground)]">Estimated Discount</div>
             <div id="sim-discount" class="text-base font-bold tabular-nums mt-0.5">—</div>
           </div>
-          <div class="p-3.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+          <div class="p-3.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
             <div class="text-xs text-[var(--muted-foreground)]">Est. Monthly / Annual Savings</div>
             <div id="sim-savings" class="text-base font-bold tabular-nums mt-0.5" style="color: var(--success);">—</div>
           </div>
         </div>
 
-        <div id="sim-tip" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm"></div>
+        <div id="sim-tip" class="prose-measure text-sm text-[var(--foreground)]"></div>
       </section>
 
-      <!-- Rightsizing Playbook -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
-        <h3 class="text-base font-semibold">Rightsizing Playbook: 5-Step Order of Operations</h3>
-        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Never lock in 1- or 3-year CUDs on oversized resources. Follow this sequence:</p>
-        <ol class="space-y-2 text-xs sm:text-sm list-decimal pl-5">
-          <li><strong>Attribute Spend:</strong> Enable Cloud Billing export to BigQuery and enforce resource labels (<code>env</code>, <code>owner</code>, <code>cost-center</code>) via Terraform/Organization Policy.</li>
-          <li><strong>Eliminate Idle Waste:</strong> Apply <strong>Active Assist / Recommender</strong> insights to remove idle VMs, unattached Persistent Disks, unused static IPs, and oversized Cloud SQL instances.</li>
-          <li><strong>Rightsize Compute &amp; Schedules:</strong> Downsize low-CPU/RAM VMs, use <strong>Custom Machine Types</strong> when workloads have skewed vCPU-to-memory ratios, enable GKE VPA / Autopilot, and apply <strong>Instance Schedules</strong> to shut down dev/test VMs off-hours.</li>
-          <li><strong>Optimize Storage &amp; Network:</strong> Turn on Cloud Storage <strong>Autoclass</strong> or Lifecycle transition rules, cache egress-heavy assets with <strong>Cloud CDN</strong>, and keep chatty microservices in the same zone/region where HA allows.</li>
-          <li><strong>Commit Last:</strong> Cover the stable ~70–80% baseline with Resource-based or Flexible CUDs (with <strong>Discount Sharing</strong>), let autoscaling + SUDs absorb spikes, and route fault-tolerant batch to <strong>Spot VMs</strong>.</li>
+      <!-- 7. Rightsizing Playbook -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-3">
+        <h2 class="text-xl font-bold">Rightsizing Playbook: 5-Step Order of Operations</h2>
+        <p class="prose-measure text-sm text-[var(--muted-foreground)]">Never lock in 1- or 3-year CUDs on oversized resources. Follow this sequence:</p>
+        <ol class="prose-measure space-y-2 text-sm list-decimal pl-5 text-[var(--muted-foreground)]">
+          <li><strong class="text-[var(--foreground)]">Attribute Spend:</strong> Enable Cloud Billing export to BigQuery and enforce resource labels (<code>env</code>, <code>owner</code>, <code>cost-center</code>).</li>
+          <li><strong class="text-[var(--foreground)]">Eliminate Idle Waste:</strong> Apply Active Assist / Recommender insights to remove idle VMs, unattached disks, static IPs, and oversized Cloud SQL.</li>
+          <li><strong class="text-[var(--foreground)]">Rightsize Compute &amp; Schedules:</strong> Downsize VMs, use Custom Machine Types for skewed CPU/RAM, and schedule off-hours shutdowns for dev/test.</li>
+          <li><strong class="text-[var(--foreground)]">Optimize Storage &amp; Egress:</strong> Turn on Autoclass/Lifecycle rules and cache egress-heavy assets behind Cloud CDN.</li>
+          <li><strong class="text-[var(--foreground)]">Commit Last:</strong> Cover the ~70–80% steady baseline with CUDs (+ Discount Sharing), absorb spikes via SUDs/autoscaling, and run fault-tolerant batch on Spot VMs.</li>
         </ol>
       </section>
 
-      <!-- FinOps Quick-Check Scenarios -->
-      <section class="space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- 8. Quick Recall Check -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h3 class="text-base font-semibold">FinOps Quick-Check Scenarios (3)</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">Validate your instincts on common PCA cost-optimization traps.</p>
+            <h2 class="text-xl font-bold">Quick Recall Check</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Test your instincts on common FinOps exam traps.</p>
           </div>
-          <span id="finops-quiz-score" class="text-xs sm:text-sm font-semibold tabular-nums">Score: 0 / 3</span>
+          <span id="finops-quiz-score" class="text-sm font-semibold tabular-nums">Score: 0 / 3</span>
         </div>
-        <div id="finops-quiz-container" class="space-y-3"></div>
+        <div id="finops-quiz-container"></div>
       </section>
-    </div>
+    </article>
   `;
 
   target.querySelector("#finops-cheat-sheet").appendChild(renderCheatSheet("finops"));
@@ -393,14 +383,14 @@ export function renderFinopsDeepDive(target) {
     let takeawayColor = "var(--foreground)";
     if (cud === 0) {
       takeaway = isE2
-        ? "0% CUD on E2: you pay lower E2 on-demand rates, but earn zero SUDs. Add CUDs for steady baseline."
-        : "0% CUD: automatic SUDs cushion steady hours (up to 30% off), leaving deep CUD savings on the table.";
+        ? "0% CUD on E2: lower baseline rates, but zero SUDs. Add CUDs for steady baseline."
+        : "0% CUD: automatic SUDs cushion steady hours (up to 30% off), leaving deep CUD savings unused.";
     } else if (cud > 46) {
-      takeaway = `Over-committed! ${wastePct}% of your CUD spend sits idle during overnight troughs—size CUDs to the ~46% baseline.`;
+      takeaway = `Over-committed! ${wastePct}% of CUD spend sits idle overnight—size CUDs to the ~46% baseline.`;
       takeawayColor = "var(--error)";
     } else if (cud >= 40) {
       takeaway = isE2
-        ? "Optimal ~46% trough coverage! Because E2 excludes SUDs, CUDs lock in deep savings while on-demand handles midday peaks."
+        ? "Optimal ~46% trough coverage! CUDs lock deep savings while E2 on-demand handles midday peaks."
         : "Optimal trough coverage: 100% CUD utilization with zero waste, while SUDs discount steady uncovered hours.";
       takeawayColor = "var(--success)";
     } else {
@@ -408,15 +398,15 @@ export function renderFinopsDeepDive(target) {
     }
 
     curveDiagnosis.innerHTML = `
-      <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
         <div class="text-xs text-[var(--muted-foreground)]">CUD Utilization</div>
         <div class="text-base font-bold tabular-nums" style="color: ${wastePct > 0 ? "var(--error)" : "var(--success)"};">${cud === 0 ? "N/A (0% CUD)" : `${utilPct}% (${wastePct}% waste)`}</div>
       </div>
-      <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
         <div class="text-xs text-[var(--muted-foreground)]">Uncovered Demand Share</div>
         <div class="text-base font-bold tabular-nums">${uncoveredPct}% ${isE2 ? "(E2 On-Demand)" : "(SUD + Spike)"}</div>
       </div>
-      <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs" style="color: ${takeawayColor};">
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs" style="color: ${takeawayColor};">
         <strong>Takeaway:</strong> ${takeaway}
       </div>
     `;
@@ -458,7 +448,7 @@ export function renderFinopsDeepDive(target) {
       } else {
         strategy = "Sustained Use Discounts (SUDs) or E2 On-Demand";
         pct = 30;
-        tip = "<strong>Exam Tip:</strong> Without a commitment, N1/N2/N2D/C2/M-series VMs earn up to 30% SUD automatically; E2 has lower baseline pricing instead of SUDs. Consider a 1-yr CUD for 24/7 workloads.";
+        tip = "<strong>Exam Tip:</strong> Without a commitment, N1/N2/N2D/C2/M-series VMs earn up to 30% SUD automatically; E2 has lower baseline pricing instead of SUDs.";
       }
     } else if (profile === "steady-evolving") {
       if (term === 3) {

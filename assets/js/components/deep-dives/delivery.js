@@ -6,57 +6,53 @@ import { renderCheatSheet } from "../cheat-sheet.js";
 
 export function renderDeliveryDeepDive(target) {
   target.innerHTML = `
-    <div class="space-y-6">
-      <div id="delivery-cheat-sheet"></div>
-      <!-- Quick Reference -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <article class="space-y-10">
+      <!-- 1. Page Header & Key Facts Strip -->
+      <header class="space-y-5 border-b border-[var(--card-border)] pb-6">
+        <div class="space-y-2">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">CI/CD, Migrations &amp; Implementation (Sections 4 &amp; 5)</h1>
+          <p class="prose-measure text-[var(--muted-foreground)]">
+            <strong>The Big Idea:</strong> Automate progressive rollouts with Cloud Build + Cloud Deploy, pick migration tools by acceptable downtime and WAN bandwidth, and govern APIs with Apigee or API Gateway.
+          </p>
+        </div>
+
+        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-[var(--card-border)]">
           <div>
-            <h2 class="text-base sm:text-lg font-bold">CI/CD, Migrations &amp; Implementation (Sections 4 &amp; 5)</h2>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-              Automate builds and progressive rollouts with Cloud Build + Cloud Deploy, choose migration tools by downtime/bandwidth, and pair APIs with Apigee or API Gateway.
-            </p>
+            <dt class="text-xs font-semibold" style="color: var(--chart-1);">Cloud Build + Deploy</dt>
+            <dd class="text-base font-bold mt-0.5">Managed CI/CD</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Canary/rolling rollouts + gates.</dd>
           </div>
-          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--sidebar)] border border-[var(--border)] shrink-0" style="color: var(--chart-4);">
-            ~26–30% Combined
-          </span>
-        </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-2);">Apigee vs. API GW</dt>
+            <dd class="text-base font-bold mt-0.5">API Management</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Monetization vs. lightweight proxy.</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-3);">DMS &amp; Datastream</dt>
+            <dd class="text-base font-bold mt-0.5">Near-Zero Downtime</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">DB migrations &amp; live BigQuery CDC.</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold" style="color: var(--chart-4);">Gemini Cloud Assist</dt>
+            <dd class="text-base font-bold mt-0.5">AI-Assisted Ops</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Troubleshooting &amp; IaC guidance.</dd>
+          </div>
+        </dl>
+      </header>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-1);">Cloud Build + Deploy</div>
-            <div class="text-base font-bold">Managed CI/CD</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Serverless CI + Skaffold canary/rolling delivery with stage approval gates.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-2);">Apigee vs. API Gateway</div>
-            <div class="text-base font-bold">API Management</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Apigee for enterprise monetization/analytics; API Gateway for lightweight serverless auth.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-3);">DMS &amp; Datastream</div>
-            <div class="text-base font-bold">Near-Zero Downtime</div>
-            <p class="text-xs text-[var(--muted-foreground)]">DMS for DB upgrades/migrations; Datastream CDC for streaming OLTP into BigQuery.</p>
-          </div>
-          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
-            <div class="text-xs font-semibold" style="color: var(--chart-4);">Gemini Cloud Assist</div>
-            <div class="text-base font-bold">AI-Assisted Ops</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Guides troubleshooting, IaC/gcloud generation, and architecture optimization.</p>
-          </div>
-        </div>
-      </section>
+      <div id="delivery-cheat-sheet"></div>
 
-      <!-- Interactive Progressive Delivery Visualizer -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <!-- 2. Interactive Progressive Delivery Visualizer -->
+      <section class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-6 space-y-4">
         <div class="space-y-1">
-          <h3 class="text-base font-semibold">Interactive Progressive Delivery Visualizer</h3>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Compare Canary, Blue/Green, and Rolling Updates across deployment stages to see blast radius, rollback speed, and capacity cost.</p>
+          <h2 class="text-lg font-bold">Interactive Progressive Delivery Visualizer</h2>
+          <p class="prose-measure text-sm text-[var(--muted-foreground)]">Compare Canary, Blue/Green, and Rolling Updates across deployment stages to inspect blast radius, rollback speed, and capacity cost.</p>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 pb-3 border-b border-[var(--card-border)] text-xs">
           <label class="flex items-center gap-2 min-w-0">
             <span class="font-semibold text-[var(--muted-foreground)]">Deployment Strategy:</span>
-            <select id="delivery-strategy" class="px-2.5 py-1 rounded-md text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="delivery-strategy" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
               <option value="canary">Canary (Cloud Deploy / Load Balancer Split)</option>
               <option value="bluegreen">Blue/Green (Instant Cutover)</option>
               <option value="rolling">Rolling Update (MIG / K8s Deployment)</option>
@@ -69,49 +65,46 @@ export function renderDeliveryDeepDive(target) {
           </label>
         </div>
 
-        <div class="w-full overflow-x-auto">
+        <div class="w-full overflow-x-auto bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3">
           <svg id="delivery-rollout-svg" viewBox="0 0 680 190" class="w-full min-w-[520px] h-auto" role="img" aria-label="Deployment traffic split between stable v1 and new v2"></svg>
         </div>
 
         <div id="delivery-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </section>
 
-      <!-- Migration Tooling Matrix -->
-      <div id="delivery-migration-table-mount" class="space-y-3"></div>
-
-      <!-- Apigee vs API Gateway & Support -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
-        <h3 class="text-base font-semibold">API Management, Testing &amp; Support Escalation</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm border-t border-[var(--card-border)] pt-3">
-          <div class="space-y-1.5">
-            <div class="font-bold">Apigee vs. API Gateway</div>
-            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
-              <li><strong>Apigee:</strong> Full lifecycle enterprise API platform—developer portals, API monetization, advanced quota/OAuth mediation, and hybrid/multi-cloud deployment.</li>
-              <li><strong>API Gateway:</strong> Lightweight serverless proxy for Cloud Run, Cloud Functions, and App Engine when you only need OpenAPI routing + JWT/API-key auth.</li>
+      <!-- 3. Migration Tooling & API Rules -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-6">
+        <div id="delivery-migration-table-mount"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
+          <div class="space-y-2">
+            <h3 class="text-base font-semibold">Apigee vs. API Gateway</h3>
+            <ul class="prose-measure list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Apigee:</strong> Full lifecycle enterprise API platform—developer portals, API monetization, advanced OAuth/quota mediation, and hybrid/multi-cloud deployment.</li>
+              <li><strong class="text-[var(--foreground)]">API Gateway:</strong> Lightweight serverless proxy for Cloud Run, Cloud Functions, and App Engine when you need OpenAPI routing + JWT/API-key auth.</li>
             </ul>
           </div>
-          <div class="space-y-1.5">
-            <div class="font-bold">Implementation &amp; Release Readiness</div>
-            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
-              <li><strong>Pre-cutover validation:</strong> Run load tests and DR failover drills before DNS/Load Balancer cutover; verify quota increases ahead of launch.</li>
-              <li><strong>Support &amp; TAMs:</strong> Engage Technical Account Managers (Enhanced/Premium Support) and Event Management Service ahead of major migrations or Black Friday events.</li>
+          <div class="space-y-2">
+            <h3 class="text-base font-semibold">Release Readiness &amp; Support</h3>
+            <ul class="prose-measure list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Pre-cutover validation:</strong> Run load tests and DR failover drills before DNS/Load Balancer cutover, and request quota increases early.</li>
+              <li><strong class="text-[var(--foreground)]">Support &amp; TAMs:</strong> Engage Technical Account Managers and Event Management Service ahead of major launches or Black Friday spikes.</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- Delivery Quick-Check -->
-      <section class="space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- 4. Quick Recall Check -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h3 class="text-base font-semibold">CI/CD &amp; Migration Quick-Check Scenarios (3)</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">Test Transfer Appliance thresholds, Datastream CDC, and Cloud Deploy rollouts.</p>
+            <h2 class="text-xl font-bold">Quick Recall Check</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Test Transfer Appliance thresholds, Datastream CDC, and Cloud Deploy rollouts.</p>
           </div>
-          <span id="delivery-quiz-score" class="text-xs sm:text-sm font-semibold tabular-nums">Score: 0 / 3</span>
+          <span id="delivery-quiz-score" class="text-sm font-semibold tabular-nums">Score: 0 / 3</span>
         </div>
-        <div id="delivery-quiz-container" class="space-y-3"></div>
+        <div id="delivery-quiz-container"></div>
       </section>
-    </div>
+    </article>
   `;
 
   target.querySelector("#delivery-cheat-sheet").appendChild(renderCheatSheet("delivery"));
@@ -175,10 +168,8 @@ export function renderDeliveryDeepDive(target) {
       return el;
     };
 
-    // Title inside SVG
     add("text", { x: 24, y: 26, "font-size": 13, "font-weight": "700", fill: "var(--foreground)" }, st.note);
 
-    // Stacked Traffic Bar
     const barX = 24;
     const barY = 48;
     const barW = 632;
@@ -194,7 +185,6 @@ export function renderDeliveryDeepDive(target) {
       add("rect", { x: barX + v1W, y: barY, width: v2W, height: barH, rx: v1W === 0 ? 8 : 0, fill: "var(--chart-6)" });
     }
 
-    // Labels below bar (>=12px)
     add("rect", { x: 24, y: 118, width: 14, height: 14, rx: 3, fill: "var(--chart-1)" });
     add("text", { x: 46, y: 130, "font-size": 12, "font-weight": "600", fill: "var(--foreground)" }, `v1 Stable: ${st.v1}% traffic`);
 
@@ -204,15 +194,15 @@ export function renderDeliveryDeepDive(target) {
     add("text", { x: 24, y: 164, "font-size": 12, fill: "var(--muted-foreground)" }, "Mixed versions run simultaneously during Canary & Rolling — ensure DB schema changes are backward-compatible!");
 
     metrics.innerHTML = `
-      <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs">
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs">
         <strong class="block text-[var(--muted-foreground)] mb-0.5">Blast Radius</strong>
         <span class="font-semibold text-[var(--foreground)]">${profile.blast}</span>
       </div>
-      <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs">
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs">
         <strong class="block text-[var(--muted-foreground)] mb-0.5">Rollback Speed</strong>
         <span class="font-semibold text-[var(--foreground)]">${profile.rollback}</span>
       </div>
-      <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs">
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs">
         <strong class="block text-[var(--muted-foreground)] mb-0.5">Compute Overhead</strong>
         <span class="font-semibold text-[var(--foreground)]">${profile.cost}</span>
       </div>
