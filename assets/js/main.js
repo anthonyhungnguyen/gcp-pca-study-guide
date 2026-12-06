@@ -52,7 +52,15 @@ function bootstrap() {
     readinessBarWrap.setAttribute("aria-valuenow", String(pct));
   };
 
-  const deepDivesApi = mountDeepDives(viewEls["deep-dives"]);
+  let deepDivesApi = null;
+  deepDivesApi = mountDeepDives(viewEls["deep-dives"], {
+    onTopicChange: (topicId) => {
+      const nextHash = `#deep-dives/${topicId}`;
+      if (window.location.hash !== nextHash) {
+        history.replaceState(null, "", nextHash);
+      }
+    }
+  });
 
   function navigateTo(route, { updateHash = true, subtopic = null } = {}) {
     const targetRoute = ROUTES.includes(route) ? route : "syllabus";

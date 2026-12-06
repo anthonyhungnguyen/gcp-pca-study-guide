@@ -71,7 +71,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s2-hybrid",
             title: "2.1 Network topologies (Hybrid & Multi-cloud)",
-            detail: "HA Cloud VPN, Dedicated & Partner Interconnect, Cloud Router (BGP), Private Service Connect, Private Google Access, Cloud DNS, Cloud NAT, ingress/egress controls."
+            detail: "HA Cloud VPN, Dedicated & Partner Interconnect, Cloud Router (BGP), Private Service Connect, Private Google Access, Cloud DNS, Cloud NAT, ingress/egress controls.",
+            deepDiveId: "networking"
           },
           {
             id: "s2-storage",
@@ -107,7 +108,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s3-dataprotect",
             title: "Data & perimeter protection",
-            detail: "Encryption at rest/in transit, Cloud KMS (CMEK, CSEK, Cloud EKM), VPC Service Controls (prevent data exfiltration), Cloud Armor (WAF/DDoS), Hierarchical Firewall Policies, Identity-Aware Proxy (IAP), Secret Manager."
+            detail: "Encryption at rest/in transit, Cloud KMS (CMEK, CSEK, Cloud EKM), VPC Service Controls (prevent data exfiltration), Cloud Armor (WAF/DDoS), Hierarchical Firewall Policies, Identity-Aware Proxy (IAP), Secret Manager.",
+            deepDiveId: "security"
           },
           {
             id: "s3-supplychain",
@@ -138,7 +140,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s4-cicd",
             title: "4.1 Technical processes & CI/CD",
-            detail: "SDLC, Cloud Build, Cloud Deploy, progressive delivery (canary, blue/green, rolling updates), load/integration/chaos testing, troubleshooting/RCA, and DR drills."
+            detail: "SDLC, Cloud Build, Cloud Deploy, progressive delivery (canary, blue/green, rolling updates), load/integration/chaos testing, troubleshooting/RCA, and DR drills.",
+            deepDiveId: "delivery"
           },
           {
             id: "s4-business",
@@ -164,7 +167,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s5-advise",
             title: "5.1 Advising dev & ops teams",
-            detail: "Application/infra rollout strategies, API management (Apigee vs. API Gateway), testing frameworks, and migration tooling (Migrate to Virtual Machines, Database Migration Service, Datastream CDC)."
+            detail: "Application/infra rollout strategies, API management (Apigee vs. API Gateway), testing frameworks, and migration tooling (Migrate to Virtual Machines, Database Migration Service, Datastream CDC).",
+            deepDiveId: "delivery"
           },
           {
             id: "s5-tooling",
@@ -195,7 +199,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s6-sre",
             title: "Observability & SRE",
-            detail: "Cloud Monitoring, Cloud Logging (log sinks/exclusions), Cloud Trace, Cloud Profiler, Error Reporting; defining SLIs, SLOs, SLAs, and error budgets; blameless postmortems."
+            detail: "Cloud Monitoring, Cloud Logging (log sinks/exclusions), Cloud Trace, Cloud Profiler, Error Reporting; defining SLIs, SLOs, SLAs, and error budgets; blameless postmortems.",
+            deepDiveId: "sre"
           },
           {
             id: "s6-scale",

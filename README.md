@@ -7,7 +7,12 @@ Interactive study guide covering the [Google Cloud Professional Cloud Architect 
 ## Study Views
 
 - **Exam Syllabus (`#syllabus`):** Domain weight distribution, topic search filter, Expand/Collapse All controls, and persistent progress checklists across Sections 1–6.
-- **Deep Dives (`#deep-dives`):** Modular deep-dive hub starting with **Business Goals & FinOps** (interactive 24-hour CUD/SUD/Spot load-curve mental model, Build vs. Buy vs. Modify framework, TCO governance, discount simulator, 5-step rightsizing playbook, and FinOps quick checks).
+- **Deep Dives (`#deep-dives`):** Five interactive deep-dive labs covering Sections 1–6:
+  - **Business Goals & FinOps (Section 1.1):** 24-hour CUD/SUD/Spot load-curve visual, Build vs. Buy vs. Modify, TCO governance, discount simulator, and 5-step rightsizing playbook.
+  - **Hybrid Networking & Connectivity (Section 2.1):** Interactive hybrid & multi-VPC topology explorer (Dedicated/Partner Interconnect, HA VPN, Shared VPC, Peering, NCC, PSC/PGA).
+  - **Security Perimeters & KMS (Section 3.1):** Defense-in-depth attack simulator (VPC-SC, Cloud Armor, IAP, Binary Authorization, Model Armor + DLP) and KMS encryption matrix.
+  - **CI/CD, Migrations & Implementation (Sections 4 & 5):** Progressive delivery traffic visualizer (Canary, Blue/Green, Rolling) and DMS/Datastream/Transfer tooling matrix.
+  - **SRE & Well-Architected Operations (Section 6.1):** Interactive SLO & error budget burn calculator and Cloud Operations suite matrix.
 - **Wizards & Matrices (`#wizards`):** Interactive branching pickers for Databases & Storage, Compute, and Hybrid Networking & Security with live visual path trails, 4 case-study presets, and responsive comparison tables.
 - **Case Studies (`#cases`):** Business goals, constraints, recommended GCP stacks, and exam traps for **Altostrat Media**, **Cymbal Retail**, **EHR Healthcare**, and **KnightMotives Automotive**.
 - **Practice Scenarios (`#practice`):** Eight cross-domain multiple-choice architecture scenarios with immediate explanations and live score tracking.
@@ -31,7 +36,13 @@ assets/
       quiz.js               # Practice scenarios and FinOps quick-check questions
     components/
       syllabus.js           # Syllabus view, filter, and accordion controls
-      deep-dives.js         # Deep Dive hub, FinOps load-curve SVG, and simulator
+      deep-dives.js         # Deep Dive hub and topic selector
+      deep-dives/
+        finops.js           # Section 1.1 FinOps load curve, simulator, and quiz
+        networking.js       # Section 2.1 hybrid topology explorer and quiz
+        security.js         # Section 3.1 defense-in-depth simulator, KMS, and quiz
+        delivery.js         # Sections 4 & 5 progressive delivery visualizer and migrations
+        sre.js              # Section 6.1 SLO error budget calculator and Cloud Ops
       wizards.js            # Decision wizard, path SVG, and shared responsive table renderer
       cases.js              # Case studies view
       quiz.js               # Reusable quiz list component

@@ -59,3 +59,59 @@ export const FINOPS_DISCOUNT_TABLE = {
     ["Spot VMs", "60%–91% off", "None; preemptible with 30-sec warning", "No SLA, no live migration, no SUD/CUD stacking", "Stateless/checkpointed batch, Cloud Batch transcoding, HPC, CI runners"]
   ]
 };
+
+export const NETWORK_PATTERNS_TABLE = {
+  id: "network-patterns-table",
+  title: "Multi-VPC & Private Connectivity Patterns Matrix",
+  caption: "Google Cloud VPC connectivity and private access patterns",
+  headers: ["Pattern / Service", "Transitivity & Scale", "IP & Org Scope", "Key Exam Advantage", "Watch Out / Limitation"],
+  rows: [
+    ["Shared VPC", "Central Host VPC shared across Service Projects", "Single GCP Organization; centralized IPAM & firewalls", "Security team owns subnets & firewalls while app teams deploy VMs/GKE", "Requires Org hierarchy; single Host VPC per service project"],
+    ["VPC Network Peering", "Non-transitive (A↔B↔C does NOT connect A↔C)", "Works across Organizations; zero egress via public IP", "Low-latency private RFC 1918 communication between independent VPCs", "Hits peering limits (~25 peers) and fails transitive hub-spoke routing"],
+    ["Network Connectivity Center (NCC)", "Hub-and-spoke transitive connectivity", "Connects VPC Spokes, Interconnect VLANs, HA VPNs, SD-WAN", "Centralized enterprise hub across regions, on-prem sites, and multi-VPCs", "Higher architectural complexity than a simple 2-VPC peering link"],
+    ["Private Service Connect (PSC)", "Unidirectional service producer → consumer endpoint", "No overlapping IP issues; works across Orgs", "Exposes SaaS/managed DBs (Cloud SQL, Vertex AI) via private endpoint IP", "Consumer initiates connections; not for bidirectional general routing"],
+    ["Cloud NAT", "Managed outbound-only SNAT for private VMs", "Regional VPC router attach; zero external VM IPs", "Lets private GKE nodes/VMs reach OS updates or external APIs safely", "Does NOT accept unsolicited inbound internet connections"]
+  ]
+};
+
+export const KMS_ENCRYPTION_TABLE = {
+  id: "kms-encryption-table",
+  title: "Encryption & Key Management Options Matrix",
+  caption: "Google Cloud encryption key management options",
+  headers: ["Key Model", "Key Custody & Generation", "Rotation & Revocation Control", "Operational Overhead", "Typical PCA Exam Trigger"],
+  rows: [
+    ["Google-managed (Default)", "Generated & rotated by Google", "Automatic by Google; zero user action", "None", "Standard encryption at rest (AES-256) with no custom key compliance rules"],
+    ["CMEK (Cloud KMS / Cloud HSM)", "Keys live in Cloud KMS (software or FIPS 140-2 L3 HSM)", "Customer controls rotation, IAM, and key destruction", "Low", "PCI-DSS / HIPAA mandates customer-controlled key lifecycle & revocation"],
+    ["Cloud EKM (External Key Manager)", "Keys remain outside GCP in partner KMS (e.g. Thales/Fortanix)", "Customer retains physical key custody outside Google", "Medium–High (external KMS availability)", "\"Encryption keys must never leave on-prem / third-party HSM\""],
+    ["CSEK (Customer-Supplied Keys)", "Customer supplies raw 256-bit key on every API call", "Google never persists the key on disk", "High (lose key = permanent data loss)", "\"Zero key persistence in Google Cloud\" for Compute Engine disks / GCS"]
+  ]
+};
+
+export const MIGRATION_TOOLING_TABLE = {
+  id: "migration-tooling-table",
+  title: "Migration & Data Transfer Tooling Matrix",
+  caption: "Google Cloud workload, database, and data migration tools",
+  headers: ["Tool / Service", "Workload / Data Type", "Downtime Profile", "Key Mechanism", "Typical PCA Exam Trigger"],
+  rows: [
+    ["Migrate to Virtual Machines", "VMware, AWS, Azure, or physical VMs → GCE", "Minimal (background disk streaming + cutover)", "Replicates VM disks continuously before final test/cutover", "Lift-and-shift enterprise VMs to Compute Engine"],
+    ["Database Migration Service (DMS)", "MySQL, PostgreSQL, SQL Server, Oracle → Cloud SQL / AlloyDB", "Near-zero (continuous CDC replication)", "Serverless managed replication + schema conversion", "Homogeneous or Oracle→AlloyDB database migration with minimal downtime"],
+    ["Datastream", "Oracle, MySQL, PostgreSQL, SQL Server → BigQuery / GCS / Cloud SQL", "Real-time CDC (sub-second stream)", "Serverless change-data-capture into Dataflow/BigQuery", "Replicating live OLTP changes continuously into BigQuery analytics"],
+    ["Storage Transfer Service", "S3, Azure Blob, HTTP, or on-prem POSIX → Cloud Storage", "Scheduled or continuous sync", "Managed parallel transfer over internet or Interconnect", "Online migration from AWS S3 or on-prem NAS with decent bandwidth"],
+    ["Transfer Appliance", "Offline petabyte-scale data → Cloud Storage", "Offline physical shipping", "Rackable encrypted hardware appliance (up to ~1 PB)", "Online upload would take >1 week due to slow/saturated WAN link"]
+  ]
+};
+
+export const CLOUD_OPS_TABLE = {
+  id: "cloud-ops-table",
+  title: "Cloud Operations Suite Matrix",
+  caption: "Google Cloud observability and operations tools",
+  headers: ["Tool", "Primary Signal", "Key Capability", "Cost / Retention Note", "Typical PCA Exam Trigger"],
+  rows: [
+    ["Cloud Monitoring", "Metrics & Uptime", "Dashboards, SLI/SLO burn alerts, MQL/PromQL", "Built-in GCP metrics free; custom metrics billed", "\"Alert when SLO error budget burn rate spikes\""],
+    ["Cloud Logging", "Logs & Audit Trails", "Log Router sinks (BigQuery/GCS/PubSub), log-based metrics", "Use Exclusion Filters to drop noisy debug logs before ingestion", "\"Archive audit logs 7 years in GCS\" or \"cut logging bill\""],
+    ["Cloud Trace", "Distributed Latency", "End-to-end request waterfall across microservices", "Low-overhead sampling across Cloud Run, GKE, App Engine", "\"Find which microservice causes p99 checkout latency\""],
+    ["Cloud Profiler", "CPU & Heap Flamegraphs", "Continuous ~<0.5% overhead production profiling", "Always-on in prod without noticeable latency hit", "\"Identify memory leak or hot CPU function in production\""],
+    ["Error Reporting", "Aggregated Exceptions", "Groups stack traces and alerts on new crash signatures", "Auto-parses GKE/Cloud Run/App Engine logs", "\"Notify devs immediately when a new unhandled exception appears\""]
+  ]
+};
+

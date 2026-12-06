@@ -10,21 +10,28 @@ export const DEEP_DIVES = [
     id: "networking",
     title: "Hybrid Networking & Connectivity",
     sectionRef: "Section 2.1",
-    status: "planned",
-    summary: "Shared VPC, Network Connectivity Center, Dedicated/Partner Interconnect, HA VPN, Private Service Connect, and Cloud Router."
+    status: "active",
+    summary: "Shared VPC, VPC Peering, Network Connectivity Center, Dedicated/Partner Interconnect, HA VPN, and Private Service Connect."
   },
   {
     id: "security",
-    title: "Security Perimeters & VPC-SC",
+    title: "Security Perimeters & KMS",
     sectionRef: "Section 3.1",
-    status: "planned",
+    status: "active",
     summary: "IAM hierarchy, Workload Identity Federation, VPC Service Controls, Cloud KMS (CMEK/CSEK/EKM), DLP, and Model Armor."
+  },
+  {
+    id: "delivery",
+    title: "CI/CD, Migrations & Implementation",
+    sectionRef: "Sections 4 & 5",
+    status: "active",
+    summary: "Cloud Build & Cloud Deploy progressive delivery, DMS/Datastream/Transfer migrations, Apigee vs. API Gateway, and Gemini Cloud Assist."
   },
   {
     id: "sre",
     title: "SRE & Well-Architected Operations",
     sectionRef: "Section 6.1",
-    status: "planned",
-    summary: "SLIs, SLOs, error budgets, Cloud Operations suite, and automated incident remediation."
+    status: "active",
+    summary: "SLIs, SLOs, error budgets, Cloud Operations suite, log sinks/exclusions, and blameless postmortems."
   }
 ];

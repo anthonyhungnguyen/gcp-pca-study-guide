@@ -135,3 +135,160 @@ export const FINOPS_QUESTIONS = [
     rationale: "Compute Flexible CUDs are spend-based ($/hr) commitments (~46% off for 3 years) that automatically apply across supported VM families (N2, C3, N4, E2, etc.), projects, and regions—ideal when architecture/regions will evolve."
   }
 ];
+
+export const NETWORKING_QUESTIONS = [
+  {
+    domain: "Networking Check 1",
+    prompt: "Three teams have independent VPCs: Hub-VPC, App-VPC, and DB-VPC. You peer Hub-VPC to App-VPC and Hub-VPC to DB-VPC. Why can't VMs in App-VPC reach DB-VPC, and how should you fix it cleanly?",
+    options: [
+      "Enable BGP dynamic routing on Cloud Router between the peered VPCs",
+      "VPC Network Peering is non-transitive; either peer App-VPC directly to DB-VPC, consolidate into Shared VPC, or use Network Connectivity Center (NCC)",
+      "Attach Cloud NAT to Hub-VPC to forward internal RFC 1918 packets",
+      "Add a 0.0.0.0/0 firewall rule on Hub-VPC"
+    ],
+    answer: 1,
+    rationale: "VPC Network Peering is strictly non-transitive. For multi-spoke enterprise topologies, use Shared VPC (single Org), direct mesh peering (for small counts), or NCC hub-and-spoke."
+  },
+  {
+    domain: "Networking Check 2",
+    prompt: "Your on-premises data center has no presence in a Google colocation facility, yet compliance requires private 2 Gbps connectivity to Google Cloud without traversing the public internet. Which option fits?",
+    options: [
+      "Dedicated Interconnect",
+      "HA Cloud VPN over the internet",
+      "Partner Interconnect via a supported service provider",
+      "Identity-Aware Proxy (IAP)"
+    ],
+    answer: 2,
+    rationale: "Partner Interconnect provides private L2/L3 links (50 Mbps–50 Gbps) through carrier partners when your facility cannot cross-connect directly at a Google colo."
+  },
+  {
+    domain: "Networking Check 3",
+    prompt: "Private GKE worker nodes have no external IP addresses, yet they need to pull images from Artifact Registry and write to Cloud Storage without traversing the public internet. What should you enable?",
+    options: [
+      "Private Google Access on the subnet (plus Private Service Connect if routing to a custom VIP)",
+      "Assign ephemeral public IPs to every GKE node",
+      "Cloud Armor security policy",
+      "Cloud Load Balancing"
+    ],
+    answer: 0,
+    rationale: "Private Google Access allows VMs and GKE nodes with only internal RFC 1918 IPs to reach Google APIs and services privately over Google's internal network."
+  }
+];
+
+export const SECURITY_QUESTIONS = [
+  {
+    domain: "Security Check 1",
+    prompt: "A data scientist's IAM credentials are leaked. Even though they have Storage Object Admin on a sensitive project, you must block them from copying data to an attacker's external GCP project via gsutil/bq. What prevents this?",
+    options: [
+      "VPC Firewall egress rule blocking 0.0.0.0/0",
+      "VPC Service Controls (VPC-SC) perimeter around the sensitive project and APIs",
+      "Cloud Armor WAF policy",
+      "Enabling Cloud Logging Data Access logs"
+    ],
+    answer: 1,
+    rationale: "VPC Firewall rules only inspect VM-to-VM packet traffic, not Google Cloud API calls. VPC Service Controls enforces an API-layer perimeter preventing unauthorized cross-project exfiltration."
+  },
+  {
+    domain: "Security Check 2",
+    prompt: "Regulators require that encryption keys for Cloud Storage and BigQuery are stored in your existing external HSM outside Google Cloud and can be revoked instantly from on-premises. Which KMS option do you pick?",
+    options: [
+      "Google-managed encryption keys",
+      "Standard software CMEK in Cloud KMS",
+      "Cloud External Key Manager (Cloud EKM)",
+      "IAM Conditions with time-based expiry"
+    ],
+    answer: 2,
+    rationale: "Cloud EKM integrates with supported external key management partners so keys remain outside Google Cloud under your direct custody and revocation control."
+  },
+  {
+    domain: "Security Check 3",
+    prompt: "How do you prevent unverified or vulnerable container images from ever being deployed to your production GKE cluster?",
+    options: [
+      "Use Binary Authorization requiring cryptographic attestations from Cloud Build + Artifact Analysis vulnerability gates",
+      "Rely on Cloud NAT for outbound traffic",
+      "Store images in a public Cloud Storage bucket",
+      "Use Sustained Use Discounts on GKE node pools"
+    ],
+    answer: 0,
+    rationale: "Binary Authorization enforces deploy-time policy checks on GKE/Cloud Run, ensuring only signed, attested images passing vulnerability scans can run."
+  }
+];
+
+export const DELIVERY_QUESTIONS = [
+  {
+    domain: "Delivery Check 1",
+    prompt: "You are moving 600 TB of genomic archives from an on-premises NAS to Cloud Storage. Your office WAN link is 100 Mbps and cannot be saturated for months. What is the fastest, safest approach?",
+    options: [
+      "Run gsutil -m cp over the 100 Mbps link",
+      "Order a Transfer Appliance, load & encrypt offline, and ship it to Google for ingestion",
+      "Use Datastream CDC",
+      "Use Migrate to Virtual Machines"
+    ],
+    answer: 1,
+    rationale: "At 100 Mbps, 600 TB would take over a year over the wire. Google's rule of thumb: when online transfer takes >1 week, use Transfer Appliance."
+  },
+  {
+    domain: "Delivery Check 2",
+    prompt: "You need to continuously stream live Oracle OLTP inserts and updates into BigQuery for near-real-time analytics with minimal operational overhead. Which service fits?",
+    options: [
+      "Transfer Appliance",
+      "Datastream (serverless CDC)",
+      "Compute Engine startup scripts",
+      "Cloud Scheduler"
+    ],
+    answer: 1,
+    rationale: "Datastream provides serverless change-data-capture (CDC) streaming directly from Oracle, MySQL, PostgreSQL, or SQL Server into BigQuery or Cloud Storage."
+  },
+  {
+    domain: "Delivery Check 3",
+    prompt: "Your team wants a managed CI/CD deployment pipeline to GKE that promotes releases Dev → Staging → Prod with manual approval gates and 10% → 50% → 100% canary traffic shifts. Which tool should you choose?",
+    options: [
+      "Cloud Deploy",
+      "Cloud Armor",
+      "VPC Peering",
+      "Cloud Trace"
+    ],
+    answer: 0,
+    rationale: "Cloud Deploy orchestrates progressive delivery (canary, rolling) and stage promotions with approval gates for GKE and Cloud Run."
+  }
+];
+
+export const SRE_QUESTIONS = [
+  {
+    domain: "SRE Check 1",
+    prompt: "A service has a 99.9% availability SLO over a 30-day window (43,200 minutes). Roughly how much total downtime is allowed in its error budget for the month?",
+    options: [
+      "4.32 minutes",
+      "43.2 minutes",
+      "432 minutes",
+      "Zero minutes"
+    ],
+    answer: 1,
+    rationale: "0.1% of 43,200 minutes = 43.2 minutes of allowed downtime. (99.99% is 4.32 minutes; 99% is 432 minutes.)"
+  },
+  {
+    domain: "SRE Check 2",
+    prompt: "Your Cloud Logging bill spiked because chatty debug logs from GKE microservices are being ingested alongside critical audit logs. How do you cut costs while keeping 7-year compliance retention for audit logs?",
+    options: [
+      "Disable Admin Activity Audit Logs",
+      "Add a Cloud Logging Exclusion Filter on the _Default bucket for debug logs, and route audit logs via a Log Sink to a Cloud Storage Archive bucket with Object Retention",
+      "Delete Cloud Monitoring dashboards",
+      "Switch from GKE Autopilot to Compute Engine"
+    ],
+    answer: 1,
+    rationale: "Exclusion Filters drop noisy debug logs before ingestion charges apply, while Log Sinks export required audit logs to low-cost Cloud Storage buckets with Retention Policies."
+  },
+  {
+    domain: "SRE Check 3",
+    prompt: "Users report that p99 latency on an API jumped from 120ms to 2.4s across five microservices on Cloud Run and GKE. Which tool isolates the slow service hop fastest?",
+    options: [
+      "Cloud Trace",
+      "Cloud Profiler",
+      "Cloud Billing Export",
+      "Cloud KMS"
+    ],
+    answer: 0,
+    rationale: "Cloud Trace records distributed request waterfalls across microservices to pinpoint which hop/RPC is causing tail latency. (Cloud Profiler inspects CPU/heap inside a single service.)"
+  }
+];
+
