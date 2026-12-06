@@ -7,10 +7,11 @@ Interactive study guide covering the [Google Cloud Professional Cloud Architect 
 ## Study Views
 
 - **Exam Syllabus (`#syllabus`):** Domain weight distribution, topic search filter, Expand/Collapse All controls, and persistent progress checklists across Sections 1–6.
-- **Deep Dives (`#deep-dives`):** Seven interactive deep-dive labs covering Sections 1–6:
+- **Deep Dives (`#deep-dives`):** Eight interactive deep-dive labs covering Sections 1–6:
   - **Business Goals & FinOps (Section 1.1):** 24-hour CUD/SUD/Spot load-curve visual, Build vs. Buy vs. Modify, TCO governance, discount simulator, and 5-step rightsizing playbook.
   - **Migration Strategy (Section 1.1):** 4-phase Assess → Plan → Deploy → Optimize planner, Lift-and-Shift vs. Replatform vs. Refactor vs. Strangler Fig matrix, cutover waves, and data transfer thresholds.
   - **HA, DR & Latency (Section 1.2):** Interactive RTO/RPO failover simulator, Cold/Warm/Hot/Active-Active cost vs. speed map, zonal/regional/multi-regional failover, and Cloud Run/MIG elasticity.
+  - **Compute Selection (Section 1.2):** Interactive compute abstraction ladder matcher, control vs. simplicity map, decision flowchart, GKE Autopilot vs. Standard, Cloud Run, Functions, and Cloud Batch comparison.
   - **Hybrid Networking & Connectivity (Section 2.1):** Interactive hybrid & multi-VPC topology explorer (Dedicated/Partner Interconnect, HA VPN, Shared VPC, Peering, NCC, PSC/PGA).
   - **Security Perimeters & KMS (Section 3.1):** Defense-in-depth attack simulator (VPC-SC, Cloud Armor, IAP, Binary Authorization, Model Armor + DLP) and KMS encryption matrix.
   - **CI/CD, Migrations & Implementation (Sections 4 & 5):** Progressive delivery traffic visualizer (Canary, Blue/Green, Rolling) and DMS/Datastream/Transfer tooling matrix.
@@ -48,6 +49,7 @@ assets/
         finops.js           # Section 1.1 FinOps load curve, simulator, and quiz
         migration.js        # Section 1.1 migration strategy, cutover planner, and quiz
         resilience.js       # Section 1.2 HA/DR RTO-RPO simulator and latency engineering
+        compute.js          # Section 1.2 Compute Selection matcher, charts, and decision tree
         networking.js       # Section 2.1 hybrid topology explorer and quiz
         security.js         # Section 3.1 defense-in-depth simulator, KMS, and quiz
         delivery.js         # Sections 4 & 5 progressive delivery visualizer and migrations

@@ -370,5 +370,44 @@ export const RESILIENCE_QUESTIONS = [
   }
 ];
 
+export const COMPUTE_QUESTIONS = [
+  {
+    domain: "Compute Selection",
+    prompt: "A genomics firm needs to run 8,000 independent container tasks nightly that process large sequencing files over 6 hours per task. Tasks are fault-tolerant and should use Spot VMs with automatic retries and zero idle cluster cost during the day.",
+    options: [
+      "GKE Standard cluster with fixed GPU node pools",
+      "Cloud Run Functions triggered per file via Cloud Storage",
+      "Cloud Batch with Spot VMs and task array parallelism",
+      "Compute Engine sole-tenant nodes kept warm 24/7"
+    ],
+    answer: 2,
+    rationale: "Cloud Batch natively queues parallel task arrays, schedules Spot VMs with automatic preemption retries, and tears down all compute when the batch finishes."
+  },
+  {
+    domain: "Compute Selection",
+    prompt: "A retail team wants to deploy 15 microservices packaged as containers using standard Kubernetes YAML, Horizontal Pod Autoscaler, and NetworkPolicies, while minimizing operational toil for node patching, node sizing, and cluster upgrades.",
+    options: [
+      "GKE Autopilot",
+      "GKE Standard with manual node pools",
+      "Compute Engine Managed Instance Groups with container-optimized OS",
+      "Cloud Run Functions"
+    ],
+    answer: 0,
+    rationale: "GKE Autopilot gives the full Kubernetes API surface (Deployments, HPA, NetworkPolicies) while Google manages node provisioning, security patching, and pod-based billing."
+  },
+  {
+    domain: "Compute Selection",
+    prompt: "A SaaS platform hosts a stateless customer webhook API that receives sudden traffic spikes during business hours and zero requests overnight. Latency must stay low on initial morning requests without managing Kubernetes clusters.",
+    options: [
+      "Compute Engine Zonal MIG with manual startup scripts",
+      "Cloud Run with min-instances set to 1",
+      "Cloud Batch with on-demand N2 VMs",
+      "GKE Standard with Cluster Autoscaler enabled"
+    ],
+    answer: 1,
+    rationale: "Cloud Run serves stateless HTTP containers with zero cluster management and rapid scale-out; setting min-instances to 1 prevents cold starts during morning traffic ramps."
+  }
+];
+
 
 

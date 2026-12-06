@@ -21,6 +21,13 @@ export const DEEP_DIVES = [
     summary: "Active-active vs. warm/cold standby, RTO/RPO timelines, zonal/regional/multi-regional failover, elasticity, and global latency tuning."
   },
   {
+    id: "compute",
+    title: "Compute Selection",
+    sectionRef: "Section 1.2",
+    status: "active",
+    summary: "Compute Engine, GKE Autopilot vs. Standard, Cloud Run, Cloud Run Functions, and Cloud Batch selection trade-offs."
+  },
+  {
     id: "networking",
     title: "Hybrid Networking & Connectivity",
     sectionRef: "Section 2.1",

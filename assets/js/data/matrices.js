@@ -141,5 +141,20 @@ export const DR_PATTERNS_TABLE = {
   ]
 };
 
+export const COMPUTE_DEEP_TABLE = {
+  id: "compute-deep-matrix",
+  title: "GCP Compute Platforms Comparison",
+  caption: "Execution unit, operational ownership, scaling speed, timeout/runtime ceiling, and billing model across all five PCA compute targets.",
+  headers: ["Platform", "Unit & Control", "Ops Ownership", "Scale to Zero / Startup", "Limits & Billing", "Best-Fit PCA Workload"],
+  rows: [
+    ["Compute Engine (MIG)", "VM (full OS, kernel, GPUs/TPUs, local SSD)", "High (OS patching, agents, instance templates)", "No scale-to-zero; seconds–minutes VM boot", "No timeout ceiling; per-second VM/PD billing, CUD/Spot", "Lift-and-shift legacy monoliths, custom kernels, stateful databases, license-bound VMs"],
+    ["GKE Standard", "Kubernetes Pod on user-managed node pools", "Medium–High (node pools, OS upgrades, DaemonSets, sizing)", "Node scale-out ~1–2 min (NAP); pods fast", "StatefulSets, custom CNI/GPU tuning; billed per node VM", "Strict DaemonSet/kernel agents, GPU/TPU multi-tenant cluster sharing, Kubernetes portability"],
+    ["GKE Autopilot", "Kubernetes Pod (Google-managed nodes)", "Low (no node pool sizing or host OS patching)", "Pod-level scaling; no scale-to-zero control plane fee", "No host root/custom kernel mods; billed per requested Pod vCPU/RAM", "Production Kubernetes microservices wanting K8s API without cluster/node capacity ops"],
+    ["Cloud Run", "OCI Container (HTTP/gRPC requests or Jobs)", "Minimal (fully serverless; built-in TLS, traffic splitting)", "True scale-to-zero; <1s cold start (0 with min-instances)", "Services <= 60m/req (Jobs <= 24h); per-100ms vCPU/RAM during active requests", "Stateless APIs, web backends, gRPC, webhooks, or containerized batch jobs up to 24h"],
+    ["Cloud Run Functions", "Event-driven Function snippet (Gen 2 backed by Cloud Run)", "Lowest (no Dockerfile/HTTP boilerplate required)", "True scale-to-zero; fast cold start (min-instances supported)", "HTTP <= 60m, Event-driven <= 9m; per-invocation + active compute", "Lightweight Pub/Sub, Cloud Storage, Eventarc glue logic and single-purpose event hooks"],
+    ["Cloud Batch", "Managed batch Jobs (containers or scripts on MIG/Spot)", "Minimal (auto-provisions VMs, queues jobs, tears down)", "Spins up per job queue and deletes VMs at completion", "Hours–days multi-task arrays, MPI/GPU, Spot fault retries; billed only for runtime VMs", "HPC simulations, genomics, video transcoding, massive parallel nightly offline batch"]
+  ]
+};
+
 
 

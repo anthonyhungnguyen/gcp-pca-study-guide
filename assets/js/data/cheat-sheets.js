@@ -70,6 +70,24 @@ export const CHEAT_SHEETS = {
       "On Cloud Run, scale-to-zero causes cold-start spikes—set min-instances >= 1 for latency-sensitive APIs and max-instances to protect connection-limited databases."
     ]
   },
+  compute: {
+    title: "Compute Selection (Section 1.2)",
+    leftHeader: "Workload Cue / Constraint",
+    rightHeader: "Winning GCP Compute & Why",
+    rows: [
+      ["Legacy OS / kernel / COTS VM license", "Compute Engine (MIGs): only VM tier gives full guest OS, kernel tuning, and Sole-Tenant node licensing."],
+      ["Kubernetes APIs without node ops", "GKE Autopilot: Google manages node pools, OS patches, and bin-packing; billed strictly per requested Pod vCPU/RAM."],
+      ["K8s + privileged DaemonSets / GPU tuning", "GKE Standard: full node-pool control supports host root access, custom sysctls, custom CNI, and GPU sharing."],
+      ["Stateless HTTP / gRPC containers", "Cloud Run Services: scales 0 to N in seconds with request concurrency, TLS, and optional min-instances >= 1."],
+      ["Lightweight event hooks (no Dockerfile)", "Cloud Run Functions (2nd gen): Eventarc/Pub/Sub/GCS trigger glue backed by Cloud Run (HTTP <= 60m, Event <= 9m)."],
+      ["HPC / GPU arrays / >24h offline jobs", "Cloud Batch: queues parallel task arrays on GCE/Spot VMs with preemption retries and $0 idle cost between runs."]
+    ],
+    traps: [
+      "Choosing GKE Standard just to run stateless REST containers—Cloud Run delivers sub-second elasticity with zero cluster upgrades.",
+      "Picking Cloud Run Jobs for multi-day MPI/HPC or massive Spot VM array jobs—Cloud Batch handles job queuing, Spot retries, and multi-VM scheduling natively.",
+      "Using GKE Autopilot when the prompt requires privileged node-level security agents, custom sysctls, or host-root DaemonSets—that forces GKE Standard."
+    ]
+  },
   networking: {
     title: "Hybrid Networking & Connectivity",
     leftHeader: "Connectivity / Pattern",

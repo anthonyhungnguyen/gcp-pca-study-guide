@@ -37,7 +37,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s1-compute",
             title: "Compute selection",
-            detail: "Compute Engine, GKE Autopilot vs. Standard, Cloud Run, Cloud Run Functions, Cloud Batch."
+            detail: "Compute Engine, GKE Autopilot vs. Standard, Cloud Run, Cloud Run Functions, Cloud Batch.",
+            deepDiveId: "compute"
           },
           {
             id: "s1-storage",
