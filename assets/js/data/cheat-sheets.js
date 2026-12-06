@@ -48,9 +48,26 @@ export const CHEAT_SHEETS = {
       ["Data Transfer Threshold", "Online (Storage Transfer Service / Interconnect) if < 1 week; offline Transfer Appliance if online transfer takes > 1 week."]
     ],
     traps: [
-      "Lower DNS TTLs (e.g., to 60s) at least 48 hours BEFORE cutover so traffic drains cleanly and rollback is fast.",
+      "Lower DNS TTLs (e.g., to 60s) at least 48 hours BEFORE cutover so traffic drains cleanly and rollback works quickly.",
       "Never recommend refactoring a legacy monolith during an urgent data-center lease expiration—Lift-and-Shift first, modernize second.",
       "Always define a tested rollback plan (e.g., keep legacy DB synced via reverse replication/DMS or retain warm standby until validation passes)."
+    ]
+  },
+  resilience: {
+    title: "HA, DR & Latency Engineering",
+    leftHeader: "Concept / Pattern",
+    rightHeader: "Definition, Specs & Exam Trigger",
+    rows: [
+      ["RTO vs. RPO", "RTO = max tolerable downtime after outage; RPO = max tolerable data loss (time since last sync/backup)."],
+      ["Cold vs. Warm vs. Hot vs. Active-Active", "Cold (hours RTO, lowest cost) → Warm/Pilot Light (mins RTO) → Hot Active-Passive (secs–mins) → Active-Active (~0 RTO/RPO, highest cost)."],
+      ["Zonal vs. Regional vs. Multi-Region", "Zonal = single zone; Regional HA (MIG + Cloud SQL HA) survives a zone loss; Multi-Region survives a full region loss."],
+      ["Global Latency Stack", "Global External App LB (Anycast VIP) + Premium Network Tier (Google backbone) + Cloud CDN + Memorystore cache."],
+      ["Elasticity Controls", "MIG Predictive Autoscaling (learns daily/weekly ramps) + Cloud Run min-instances (kills cold starts) & max-instances (protects downstream DBs)."]
+    ],
+    traps: [
+      "Regional HA (e.g., Cloud SQL HA across 2 zones in 1 region) does NOT protect against a full region outage—multi-region DR requires cross-region replicas or Cloud Spanner multi-region.",
+      "Synchronous cross-region writes ensure RPO = 0 but add cross-region round-trip latency; async replicas keep writes fast at the cost of non-zero RPO.",
+      "On Cloud Run, scale-to-zero causes cold-start spikes—set min-instances >= 1 for latency-sensitive APIs and max-instances to protect connection-limited databases."
     ]
   },
   networking: {

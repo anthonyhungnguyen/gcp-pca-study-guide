@@ -26,7 +26,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s1-resilience",
             title: "HA, DR & Latency",
-            detail: "Active-active vs. warm/cold standby, RTO/RPO targets, zonal/regional/multi-regional failover, elasticity."
+            detail: "Active-active vs. warm/cold standby, RTO/RPO targets, zonal/regional/multi-regional failover, elasticity.",
+            deepDiveId: "resilience"
           }
         ]
       },

@@ -14,6 +14,13 @@ export const DEEP_DIVES = [
     summary: "Assess → Plan → Deploy → Optimize, Lift-and-Shift vs. Replatform vs. Refactor vs. Strangler Fig, cutover waves, and data transfer thresholds."
   },
   {
+    id: "resilience",
+    title: "HA, DR & Latency",
+    sectionRef: "Section 1.2",
+    status: "active",
+    summary: "Active-active vs. warm/cold standby, RTO/RPO timelines, zonal/regional/multi-regional failover, elasticity, and global latency tuning."
+  },
+  {
     id: "networking",
     title: "Hybrid Networking & Connectivity",
     sectionRef: "Section 2.1",

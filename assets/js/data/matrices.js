@@ -128,4 +128,18 @@ export const MIGRATION_STRATEGY_TABLE = {
   ]
 };
 
+export const DR_PATTERNS_TABLE = {
+  id: "dr-patterns-table",
+  title: "Disaster Recovery & Availability Patterns Matrix",
+  caption: "Comparison of Cold, Warm, Hot, and Active-Active DR architectures on Google Cloud",
+  headers: ["Pattern", "Typical RTO", "Typical RPO", "Standby Cost & Ops", "GCP Building Blocks & Exam Trigger"],
+  rows: [
+    ["Cold Standby (Backup & Restore)", "Hours to days", "Hours (backup interval)", "Lowest (storage + IaC only)", "Multi-region GCS backups + Terraform + Cloud SQL backups; non-critical internal apps with tight budget"],
+    ["Warm Standby (Pilot Light)", "Minutes (~15–60 min)", "Seconds to minutes", "Low–Moderate (scaled-down DB/core)", "Async cross-region DB replica + MIG min=0/1 or Cloud Run ready to scale up; balanced DR cost"],
+    ["Hot Standby (Active-Passive)", "Seconds to ~5 min", "Seconds (near-zero)", "High (100% standby capacity)", "Full-size standby region + DNS/LB health-check failover + Cloud SQL/AlloyDB cross-region replica"],
+    ["Active-Active (Multi-Region)", "~0 sec (sub-minute)", "0 (synchronous / global ACID)", "Highest (2x+ serving regions)", "Global External App LB (Anycast) + multi-region GKE/Cloud Run + Cloud Spanner multi-region; mission-critical global SLAs"]
+  ]
+};
+
+
 

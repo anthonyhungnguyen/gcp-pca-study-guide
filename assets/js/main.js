@@ -12,14 +12,15 @@ const STUDY_STEPS = [
   { step: "syllabus", route: "syllabus", subtopic: null, label: "1. Exam Syllabus" },
   { step: "deep-dives/finops", route: "deep-dives", subtopic: "finops", label: "2. Business & FinOps" },
   { step: "deep-dives/migration", route: "deep-dives", subtopic: "migration", label: "3. Migration Strategy" },
-  { step: "deep-dives/networking", route: "deep-dives", subtopic: "networking", label: "4. Hybrid Networking" },
-  { step: "deep-dives/security", route: "deep-dives", subtopic: "security", label: "5. Security & KMS" },
-  { step: "deep-dives/delivery", route: "deep-dives", subtopic: "delivery", label: "6. CI/CD & Migrations" },
-  { step: "deep-dives/sre", route: "deep-dives", subtopic: "sre", label: "7. SRE & Cloud Ops" },
-  { step: "wizards", route: "wizards", subtopic: null, label: "8. Wizards & Matrices" },
-  { step: "cases", route: "cases", subtopic: null, label: "9. Official Case Studies" },
-  { step: "flashcards", route: "flashcards", subtopic: null, label: "10. Contrast Flashcards" },
-  { step: "practice", route: "practice", subtopic: null, label: "11. Practice Scenarios" }
+  { step: "deep-dives/resilience", route: "deep-dives", subtopic: "resilience", label: "4. HA, DR & Latency" },
+  { step: "deep-dives/networking", route: "deep-dives", subtopic: "networking", label: "5. Hybrid Networking" },
+  { step: "deep-dives/security", route: "deep-dives", subtopic: "security", label: "6. Security & KMS" },
+  { step: "deep-dives/delivery", route: "deep-dives", subtopic: "delivery", label: "7. CI/CD & Migrations" },
+  { step: "deep-dives/sre", route: "deep-dives", subtopic: "sre", label: "8. SRE & Cloud Ops" },
+  { step: "wizards", route: "wizards", subtopic: null, label: "9. Wizards & Matrices" },
+  { step: "cases", route: "cases", subtopic: null, label: "10. Official Case Studies" },
+  { step: "flashcards", route: "flashcards", subtopic: null, label: "11. Contrast Flashcards" },
+  { step: "practice", route: "practice", subtopic: null, label: "12. Practice Scenarios" }
 ];
 
 const ROUTES = ["syllabus", "deep-dives", "wizards", "cases", "flashcards", "practice"];

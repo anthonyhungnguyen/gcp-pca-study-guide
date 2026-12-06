@@ -331,4 +331,44 @@ export const MIGRATION_QUESTIONS = [
   }
 ];
 
+export const RESILIENCE_QUESTIONS = [
+  {
+    domain: "Resilience Check 1",
+    prompt: "A global payment ledger requires zero data loss (RPO = 0) and near-zero downtime (RTO < 1 minute) even if an entire Google Cloud region goes offline. Which architecture satisfies this?",
+    options: [
+      "Cloud SQL Regional HA across two zones in us-central1 with nightly Cloud Storage snapshots",
+      "Active-Active multi-region deployment behind Global External Application Load Balancer + Cloud Spanner multi-region",
+      "Cold standby with Terraform IaC and daily GCS exports",
+      "Single-zone Compute Engine MIG with Persistent Disk snapshots"
+    ],
+    answer: 1,
+    rationale: "Cloud SQL Regional HA only survives a zone outage within one region. Achieving RPO = 0 and sub-minute RTO across a full region loss requires Active-Active multi-region routing (Anycast LB) and Cloud Spanner multi-region."
+  },
+  {
+    domain: "Resilience Check 2",
+    prompt: "An internal HR reporting portal has a strict low-budget requirement and can tolerate up to 4 hours of downtime (RTO) and 1 hour of data loss (RPO) during a rare regional disaster. Which DR pattern is most cost-effective?",
+    options: [
+      "Active-Active multi-region GKE Standard clusters",
+      "Hot Standby with 100% duplicate idle VMs in a second region",
+      "Cold Standby: hourly database backups replicated to a multi-region Cloud Storage bucket + Terraform IaC to spin up compute on demand",
+      "Cloud Spanner multi-region with 5x read-only replicas"
+    ],
+    answer: 2,
+    rationale: "When RTO is hours and RPO is >= 1 hour, Cold Standby (Backup & Restore with IaC automation) avoids paying for idle standby compute while easily meeting the recovery targets."
+  },
+  {
+    domain: "Resilience Check 3",
+    prompt: "A global e-commerce API on Cloud Run experiences predictable 9 AM traffic surges, occasional cold-start p99 latency spikes, and needs fast edge caching for product images. What combination solves all three?",
+    options: [
+      "Global External Application Load Balancer (Premium Tier) + Cloud CDN + Cloud Run min-instances (to eliminate cold starts) and max-instances (to protect Cloud SQL)",
+      "Standard Network Tier + Cloud NAT + scale-to-zero with min-instances=0",
+      "Single-zone Compute Engine VM with manual resizing",
+      "VPC Peering without a load balancer"
+    ],
+    answer: 0,
+    rationale: "Premium Tier + Global External App LB + Cloud CDN minimizes user latency worldwide; setting Cloud Run min-instances eliminates cold starts while max-instances caps downstream DB saturation."
+  }
+];
+
+
 
