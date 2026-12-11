@@ -113,6 +113,11 @@ body {
   outline-offset: 2px;
 }
 
+/* Headings receive programmatic focus on navigation for screen readers; they are not controls. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 a {
   text-underline-offset: 3px;
 }
