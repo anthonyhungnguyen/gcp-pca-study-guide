@@ -39,17 +39,20 @@ export const EXAM_SECTIONS = [
           {
             id: "s1-storage",
             title: "1.3 Storage, databases & data processing",
-            detail: "Object, file and database storage types: Cloud Storage classes, Filestore, Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore, Memorystore, BigQuery; choosing data processing solutions."
+            detail: "Object, file and database storage types: Cloud Storage classes, Filestore, Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore, Memorystore, BigQuery; choosing data processing solutions.",
+            deepDiveId: "storage"
           },
           {
             id: "s1-network",
             title: "1.3 Cloud-native networking",
-            detail: "VPC, peering, firewalls, load balancers, routing, container networking, Shared VPC, Private Service Connect; integration with on-premises and multicloud environments."
+            detail: "VPC, peering, firewalls, load balancers, routing, container networking, Shared VPC, Private Service Connect; integration with on-premises and multicloud environments.",
+            deepDiveId: "cloudnet"
           },
           {
             id: "s1-genai",
             title: "1.3 Google Cloud AI & ML solutions",
-            detail: "Gemini models, Agent Builder, Model Garden, AI Hypercomputer; RAG and Vector Search patterns."
+            detail: "Gemini models, Agent Builder, Model Garden, AI Hypercomputer; RAG and Vector Search patterns.",
+            deepDiveId: "ai"
           }
         ]
       },
@@ -65,7 +68,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s1-future",
             title: "1.5 Future solution improvements",
-            detail: "Cloud and technology improvements, evolution of business needs, cloud-first design approach."
+            detail: "Cloud and technology improvements, evolution of business needs, cloud-first design approach.",
+            deepDiveId: "requirements"
           }
         ]
       }

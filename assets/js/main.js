@@ -10,18 +10,22 @@ import { renderCheatSheet } from "./components/cheat-sheet.js";
 
 const STUDY_STEPS = [
   { step: "syllabus", route: "syllabus", subtopic: null, label: "1. Exam Syllabus", title: "Exam Syllabus" },
-  { step: "deep-dives/finops", route: "deep-dives", subtopic: "finops", label: "2. Business & FinOps", title: "Business & FinOps" },
-  { step: "deep-dives/migration", route: "deep-dives", subtopic: "migration", label: "3. Migration Strategy", title: "Migration Strategy" },
+  { step: "deep-dives/requirements", route: "deep-dives", subtopic: "requirements", label: "2. Requirements & Design", title: "Requirements & Design" },
+  { step: "deep-dives/finops", route: "deep-dives", subtopic: "finops", label: "3. Business & FinOps", title: "Business & FinOps" },
   { step: "deep-dives/resilience", route: "deep-dives", subtopic: "resilience", label: "4. HA, DR & Latency", title: "HA, DR & Latency" },
   { step: "deep-dives/compute", route: "deep-dives", subtopic: "compute", label: "5. Compute Selection", title: "Compute Selection" },
-  { step: "deep-dives/networking", route: "deep-dives", subtopic: "networking", label: "6. Hybrid Networking", title: "Hybrid Networking" },
-  { step: "deep-dives/security", route: "deep-dives", subtopic: "security", label: "7. Security & KMS", title: "Security & KMS" },
-  { step: "deep-dives/delivery", route: "deep-dives", subtopic: "delivery", label: "8. CI/CD & Migrations", title: "CI/CD & Migrations" },
-  { step: "deep-dives/sre", route: "deep-dives", subtopic: "sre", label: "9. SRE & Cloud Ops", title: "SRE & Cloud Ops" },
-  { step: "wizards", route: "wizards", subtopic: null, label: "10. Wizards & Matrices", title: "Wizards & Matrices" },
-  { step: "cases", route: "cases", subtopic: null, label: "11. Official Case Studies", title: "Official Case Studies" },
-  { step: "flashcards", route: "flashcards", subtopic: null, label: "12. Contrast Flashcards", title: "Contrast Flashcards" },
-  { step: "practice", route: "practice", subtopic: null, label: "13. Practice Scenarios", title: "Practice Scenarios" }
+  { step: "deep-dives/storage", route: "deep-dives", subtopic: "storage", label: "6. Storage & Data", title: "Storage & Data" },
+  { step: "deep-dives/cloudnet", route: "deep-dives", subtopic: "cloudnet", label: "7. Cloud Networking", title: "Cloud Networking" },
+  { step: "deep-dives/ai", route: "deep-dives", subtopic: "ai", label: "8. AI & ML", title: "AI & ML" },
+  { step: "deep-dives/migration", route: "deep-dives", subtopic: "migration", label: "9. Migration Strategy", title: "Migration Strategy" },
+  { step: "deep-dives/networking", route: "deep-dives", subtopic: "networking", label: "10. Hybrid Networking", title: "Hybrid Networking" },
+  { step: "deep-dives/security", route: "deep-dives", subtopic: "security", label: "11. Security & KMS", title: "Security & KMS" },
+  { step: "deep-dives/delivery", route: "deep-dives", subtopic: "delivery", label: "12. CI/CD & Migrations", title: "CI/CD & Migrations" },
+  { step: "deep-dives/sre", route: "deep-dives", subtopic: "sre", label: "13. SRE & Cloud Ops", title: "SRE & Cloud Ops" },
+  { step: "wizards", route: "wizards", subtopic: null, label: "14. Wizards & Matrices", title: "Wizards & Matrices" },
+  { step: "cases", route: "cases", subtopic: null, label: "15. Official Case Studies", title: "Official Case Studies" },
+  { step: "flashcards", route: "flashcards", subtopic: null, label: "16. Contrast Flashcards", title: "Contrast Flashcards" },
+  { step: "practice", route: "practice", subtopic: null, label: "17. Practice Scenarios", title: "Practice Scenarios" }
 ];
 
 const ROUTES = ["syllabus", "deep-dives", "wizards", "cases", "flashcards", "practice"];

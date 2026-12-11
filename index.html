@@ -43,57 +43,73 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:gap-10">
 
     <!-- Guided Study Path Sidebar (Desktop) / Compact Horizontal Strip (Mobile) -->
-    <nav aria-label="Study path navigation" class="lg:w-64 lg:shrink-0 border-b lg:border-b-0 lg:border-r border-[var(--card-border)] py-2 lg:py-8 lg:pr-6 lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] lg:overflow-y-auto">
-      <div class="nav-scroller lg:flex-col lg:space-y-6">
+    <nav aria-label="Study path navigation" class="lg:w-64 lg:shrink-0 border-b lg:border-b-0 lg:border-r border-[var(--card-border)] py-2 lg:py-6 lg:pr-6 lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] lg:overflow-y-auto">
+      <div class="nav-scroller lg:flex-col lg:space-y-4">
 
         <div class="flex lg:flex-col items-center lg:items-stretch gap-1">
           <div class="hidden lg:block px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Overview</div>
-          <a href="#syllabus" data-nav-step="syllabus" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          <a href="#syllabus" data-nav-step="syllabus" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
             1. Exam Syllabus
           </a>
         </div>
 
         <div class="flex lg:flex-col items-center lg:items-stretch gap-1">
-          <div class="hidden lg:block px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Deep Dive Labs</div>
-          <a href="#deep-dives/finops" data-nav-step="deep-dives/finops" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            2. Business &amp; FinOps
+          <div class="hidden lg:block px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Design &amp; Plan (Section 1)</div>
+          <a href="#deep-dives/requirements" data-nav-step="deep-dives/requirements" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            2. Requirements &amp; Design
           </a>
-          <a href="#deep-dives/migration" data-nav-step="deep-dives/migration" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            3. Migration Strategy
+          <a href="#deep-dives/finops" data-nav-step="deep-dives/finops" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            3. Business &amp; FinOps
           </a>
-          <a href="#deep-dives/resilience" data-nav-step="deep-dives/resilience" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          <a href="#deep-dives/resilience" data-nav-step="deep-dives/resilience" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
             4. HA, DR &amp; Latency
           </a>
-          <a href="#deep-dives/compute" data-nav-step="deep-dives/compute" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          <a href="#deep-dives/compute" data-nav-step="deep-dives/compute" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
             5. Compute Selection
           </a>
-          <a href="#deep-dives/networking" data-nav-step="deep-dives/networking" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            6. Hybrid Networking
+          <a href="#deep-dives/storage" data-nav-step="deep-dives/storage" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            6. Storage &amp; Data
           </a>
-          <a href="#deep-dives/security" data-nav-step="deep-dives/security" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            7. Security &amp; KMS
+          <a href="#deep-dives/cloudnet" data-nav-step="deep-dives/cloudnet" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            7. Cloud Networking
           </a>
-          <a href="#deep-dives/delivery" data-nav-step="deep-dives/delivery" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            8. CI/CD &amp; Migrations
+          <a href="#deep-dives/ai" data-nav-step="deep-dives/ai" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            8. AI &amp; ML
           </a>
-          <a href="#deep-dives/sre" data-nav-step="deep-dives/sre" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            9. SRE &amp; Cloud Ops
+          <a href="#deep-dives/migration" data-nav-step="deep-dives/migration" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            9. Migration Strategy
+          </a>
+        </div>
+
+        <div class="flex lg:flex-col items-center lg:items-stretch gap-1">
+          <div class="hidden lg:block px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Build &amp; Operate (Sections 2–6)</div>
+          <a href="#deep-dives/networking" data-nav-step="deep-dives/networking" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            10. Hybrid Networking
+          </a>
+          <a href="#deep-dives/security" data-nav-step="deep-dives/security" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            11. Security &amp; KMS
+          </a>
+          <a href="#deep-dives/delivery" data-nav-step="deep-dives/delivery" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            12. CI/CD &amp; Migrations
+          </a>
+          <a href="#deep-dives/sre" data-nav-step="deep-dives/sre" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            13. SRE &amp; Cloud Ops
           </a>
         </div>
 
         <div class="flex lg:flex-col items-center lg:items-stretch gap-1">
           <div class="hidden lg:block px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Apply &amp; Test</div>
-          <a href="#wizards" data-nav-step="wizards" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            10. Wizards &amp; Matrices
+          <a href="#wizards" data-nav-step="wizards" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            14. Wizards &amp; Matrices
           </a>
-          <a href="#cases" data-nav-step="cases" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            11. Official Case Studies
+          <a href="#cases" data-nav-step="cases" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            15. Official Case Studies
           </a>
-          <a href="#flashcards" data-nav-step="flashcards" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            12. Contrast Flashcards
+          <a href="#flashcards" data-nav-step="flashcards" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            16. Contrast Flashcards
           </a>
-          <a href="#practice" data-nav-step="practice" class="nav-item px-3 py-2 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            13. Practice Scenarios
+          <a href="#practice" data-nav-step="practice" class="nav-item px-3 py-2 lg:py-1.5 rounded-md text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            17. Practice Scenarios
           </a>
         </div>
 

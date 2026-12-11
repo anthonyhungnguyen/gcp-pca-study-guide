@@ -136,6 +136,17 @@ export function renderComputeDeepDive(target) {
             </ul>
           </div>
         </div>
+
+        <div class="space-y-2.5 text-sm">
+          <h3 class="text-base font-bold">Choosing compute resources: custom machine types and specialized hardware</h3>
+          <ul class="prose-measure space-y-2 text-[var(--muted-foreground)] list-disc list-inside">
+            <li><strong class="text-[var(--foreground)]">Machine families:</strong> general-purpose (best price-performance), compute-optimized (HPC, high per-core performance), memory-optimized (most memory per core), accelerator-optimized (GPUs or TPUs for ML and HPC).</li>
+            <li><strong class="text-[var(--foreground)]">Custom machine types:</strong> set your own vCPU and memory when no predefined type fits. Only N and E series (plus G2); on-demand price carries a 5% premium over predefined types.</li>
+            <li><strong class="text-[var(--foreground)]">GPUs:</strong> accelerator-optimized types come with GPUs attached; N1 VMs let you attach a chosen number of GPUs.</li>
+            <li><strong class="text-[var(--foreground)]">TPUs:</strong> Google's custom ASICs for ML; best for matrix-heavy models that train for weeks or months.</li>
+            <li><strong class="text-[var(--foreground)]">Sole-tenant nodes:</strong> a physical server dedicated to your project's VMs, for hardware isolation, compliance, or per-core / per-processor BYOL licensing.</li>
+          </ul>
+        </div>
       </section>
 
       <!-- 6. Quick Recall Check -->

@@ -7,7 +7,11 @@ Interactive study guide covering the [Google Cloud Professional Cloud Architect 
 ## Study Views
 
 - **Exam Syllabus (`#syllabus`):** Domain weight distribution, topic search filter, Expand/Collapse All controls, and persistent progress checklists with 27 topics covering every official subsection (1.1–6.6).
-- **Deep Dives (`#deep-dives`):** Eight interactive deep-dive labs covering Sections 1–6. Each lab opens with three learning goals and a short quick check to try before reading:
+- **Deep Dives (`#deep-dives`):** Twelve deep-dive labs. Eight cover Section 1 (every Section 1 exam bullet has a home) and four cover Sections 2–6. Each lab opens with three learning goals and a short quick check to try before reading:
+  - **Requirements & Well-Architected Design (Sections 1.1, 1.2 & 1.5):** Functional vs. non-functional requirements, KPIs/ROI, integration patterns, design trade-offs, the Well-Architected Framework, Gemini Cloud Assist, and future improvements.
+  - **Storage, Databases & Data Processing (Section 1.3):** Object, file, block and database choices, and data processing selection.
+  - **Cloud-Native Networking & Load Balancing (Section 1.3):** VPC basics, firewalls, load balancer selection, and container networking.
+  - **Google Cloud AI & ML Solutions (Section 1.3):** From prebuilt APIs to Gemini, RAG, tuning and custom training; Model Garden, agents and AI Hypercomputer.
   - **Business Goals & FinOps (Section 1.1):** 24-hour CUD/SUD/Spot load-curve visual, Build vs. Buy vs. Modify, TCO governance, discount simulator, and 5-step rightsizing playbook.
   - **Migration Strategy (Section 1.4):** 4-phase Assess → Plan → Deploy → Optimize planner, Lift-and-Shift vs. Replatform vs. Refactor vs. Strangler Fig matrix, cutover waves, and data transfer thresholds.
   - **HA, DR & Latency (Section 1.2):** Interactive RTO/RPO failover simulator, Cold/Warm/Hot/Active-Active cost vs. speed map, zonal/regional/multi-regional failover, and Cloud Run/MIG elasticity.
@@ -36,7 +40,8 @@ assets/
     state.js                # localStorage helpers with safe fallback
     data/
       sections.js           # 6 PCA exam domains and topic checklists
-      deep-dives.js         # Deep dive topic registry
+      deep-dives.js         # Deep dive topic registry (titles, section refs, learning goals)
+      labs/                 # Content (goals, questions, cheat sheets) for the newer Section 1 labs
       cheat-sheets.js       # Per-page and per-lab quick cheat sheet summaries
       wizards.js            # Decision wizard trees and case-study presets
       matrices.js           # Storage, Compute, Network/Security, and FinOps matrices
@@ -55,6 +60,10 @@ assets/
         networking.js       # Section 2.1 hybrid topology explorer and quiz
         security.js         # Section 3.1 defense-in-depth simulator, KMS, and quiz
         delivery.js         # Sections 4 & 5 progressive delivery visualizer and migrations
+        requirements.js     # Sections 1.1, 1.2 & 1.5 requirements, Well-Architected Framework, future state
+        storage.js          # Section 1.3 storage types and data processing
+        cloudnet.js         # Section 1.3 VPC, firewalls, load balancing, container networking
+        ai.js               # Section 1.3 AI & ML solution selection
         sre.js              # Sections 6.1–6.2 SLO error budget calculator and Cloud Ops
       wizards.js            # Decision wizard, path SVG, and shared responsive table renderer
       cases.js              # Case studies view
