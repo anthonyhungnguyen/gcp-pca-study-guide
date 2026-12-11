@@ -84,7 +84,9 @@ export function mountFlashcards(container) {
     }
   }
 
-  function renderStage() {
+  // Re-rendering replaces the stage's buttons, so the control that triggered the render
+  // (identified by data-fc-control) is focused again afterwards.
+  function renderStage(focusControl = null) {
     updateCounts();
     const list = getFilteredIds();
     stage.innerHTML = "";
@@ -97,6 +99,10 @@ export function mountFlashcards(container) {
         <p class="text-sm text-[var(--muted-foreground)]">Switch filter to review all cards or reset progress to drill again.</p>
       `;
       stage.appendChild(empty);
+      if (focusControl) {
+        const target = filterBtns.find((b) => b.dataset.fcFilter === activeFilter);
+        if (target) target.focus();
+      }
       return;
     }
 
@@ -118,7 +124,10 @@ export function mountFlashcards(container) {
     const cardBtn = document.createElement("button");
     cardBtn.type = "button";
     cardBtn.className = "w-full text-left bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-7 min-h-[190px] flex flex-col justify-between gap-4 hover:border-[var(--primary)] transition-colors cursor-pointer";
-    cardBtn.setAttribute("aria-label", isFlipped ? "Flashcard answer shown, click to flip back" : "Flashcard prompt shown, click to reveal answer");
+    cardBtn.dataset.fcControl = "card";
+    // The button's visible text (prompt or answer) is its accessible name; aria-pressed
+    // exposes the flipped state instead of an aria-label that would hide the content.
+    cardBtn.setAttribute("aria-pressed", String(isFlipped));
 
     const sideLabel = document.createElement("div");
     sideLabel.className = "flex items-center justify-between text-xs font-semibold text-[var(--muted-foreground)]";
@@ -126,6 +135,7 @@ export function mountFlashcards(container) {
       <span>${isFlipped ? "DIFFERENTIATOR" : "CONTRAST PROMPT"}</span>
       <span>${cardStatus === "mastered" ? "Mastered" : cardStatus === "review" ? "Needs Review" : "Click to flip"}</span>
     `;
+    sideLabel.firstElementChild.insertAdjacentHTML("afterend", `<span class="sr-only">: </span>`);
 
     const bodyEl = document.createElement("div");
     bodyEl.className = "space-y-3";
@@ -135,7 +145,7 @@ export function mountFlashcards(container) {
       qEl.textContent = cardData.front;
       const hintEl = document.createElement("p");
       hintEl.className = "text-xs text-[var(--muted-foreground)]";
-      hintEl.textContent = "Say the key difference out loud, then click to reveal.";
+      hintEl.textContent = "Say the key difference out loud, then click or press Enter to reveal.";
       bodyEl.append(qEl, hintEl);
     } else {
       const aEl = document.createElement("p");
@@ -150,7 +160,7 @@ export function mountFlashcards(container) {
     cardBtn.append(sideLabel, bodyEl);
     cardBtn.addEventListener("click", () => {
       isFlipped = !isFlipped;
-      renderStage();
+      renderStage("card");
     });
 
     // Controls Bar
@@ -164,20 +174,22 @@ export function mountFlashcards(container) {
     prevBtn.type = "button";
     prevBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90";
     prevBtn.textContent = "← Previous";
+    prevBtn.dataset.fcControl = "prev";
     prevBtn.addEventListener("click", () => {
       currentIdx = (currentIdx - 1 + list.length) % list.length;
       isFlipped = false;
-      renderStage();
+      renderStage("prev");
     });
 
     const nextBtn = document.createElement("button");
     nextBtn.type = "button";
     nextBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90";
     nextBtn.textContent = "Next →";
+    nextBtn.dataset.fcControl = "next";
     nextBtn.addEventListener("click", () => {
       currentIdx = (currentIdx + 1) % list.length;
       isFlipped = false;
-      renderStage();
+      renderStage("next");
     });
     navGroup.append(prevBtn, nextBtn);
 
@@ -191,13 +203,8 @@ export function mountFlashcards(container) {
     reviewBtn.style.color = "var(--warning)";
     reviewBtn.style.backgroundColor = "var(--card)";
     reviewBtn.textContent = "Needs Review";
-    reviewBtn.addEventListener("click", () => {
-      statuses[cardData.id] = "review";
-      saveFlashcards(statuses);
-      currentIdx = (currentIdx + 1) % list.length;
-      isFlipped = false;
-      renderStage();
-    });
+    reviewBtn.dataset.fcControl = "review";
+    reviewBtn.addEventListener("click", () => rateCard(cardData.id, "review", "review"));
 
     const masterBtn = document.createElement("button");
     masterBtn.type = "button";
@@ -206,18 +213,41 @@ export function mountFlashcards(container) {
     masterBtn.style.color = "var(--success)";
     masterBtn.style.backgroundColor = "var(--card)";
     masterBtn.textContent = "Mastered ✓";
-    masterBtn.addEventListener("click", () => {
-      statuses[cardData.id] = "mastered";
-      saveFlashcards(statuses);
-      const updated = getFilteredIds();
-      if (currentIdx >= updated.length) currentIdx = 0;
-      isFlipped = false;
-      renderStage();
-    });
+    masterBtn.dataset.fcControl = "mastered";
+    masterBtn.addEventListener("click", () => rateCard(cardData.id, "mastered", "mastered"));
 
     rateGroup.append(reviewBtn, masterBtn);
     controls.append(navGroup, rateGroup);
     stage.append(topMeta, cardBtn, controls);
+
+    if (focusControl) {
+      const target = stage.querySelector(`[data-fc-control="${focusControl}"]`);
+      if (target) target.focus();
+    }
+  }
+
+  // Rates a card and always moves on to the card that followed it, whether or not the
+  // rated card stays in the current filter (no card is skipped, none repeats).
+  function rateCard(cardId, status, focusControl) {
+    const before = getFilteredIds();
+    const oldPos = before.indexOf(cardId);
+    statuses[cardId] = status;
+    saveFlashcards(statuses);
+
+    const after = getFilteredIds();
+    if (after.length > 0) {
+      const stillListed = after.indexOf(cardId);
+      if (stillListed >= 0) {
+        currentIdx = (stillListed + 1) % after.length;
+      } else {
+        // The rated card left the filtered list, so the card that followed it now sits at oldPos.
+        currentIdx = oldPos >= 0 && oldPos < after.length ? oldPos : 0;
+      }
+    } else {
+      currentIdx = 0;
+    }
+    isFlipped = false;
+    renderStage(focusControl);
   }
 
   for (const btn of filterBtns) {
@@ -240,6 +270,7 @@ export function mountFlashcards(container) {
   });
 
   resetBtn.addEventListener("click", () => {
+    if (!window.confirm("Reset all flashcard ratings? This cannot be undone.")) return;
     statuses = {};
     clearFlashcards();
     activeFilter = "all";

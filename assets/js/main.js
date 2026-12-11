@@ -9,22 +9,58 @@ import { renderQuizList } from "./components/quiz.js";
 import { renderCheatSheet } from "./components/cheat-sheet.js";
 
 const STUDY_STEPS = [
-  { step: "syllabus", route: "syllabus", subtopic: null, label: "1. Exam Syllabus" },
-  { step: "deep-dives/finops", route: "deep-dives", subtopic: "finops", label: "2. Business & FinOps" },
-  { step: "deep-dives/migration", route: "deep-dives", subtopic: "migration", label: "3. Migration Strategy" },
-  { step: "deep-dives/resilience", route: "deep-dives", subtopic: "resilience", label: "4. HA, DR & Latency" },
-  { step: "deep-dives/compute", route: "deep-dives", subtopic: "compute", label: "5. Compute Selection" },
-  { step: "deep-dives/networking", route: "deep-dives", subtopic: "networking", label: "6. Hybrid Networking" },
-  { step: "deep-dives/security", route: "deep-dives", subtopic: "security", label: "7. Security & KMS" },
-  { step: "deep-dives/delivery", route: "deep-dives", subtopic: "delivery", label: "8. CI/CD & Migrations" },
-  { step: "deep-dives/sre", route: "deep-dives", subtopic: "sre", label: "9. SRE & Cloud Ops" },
-  { step: "wizards", route: "wizards", subtopic: null, label: "10. Wizards & Matrices" },
-  { step: "cases", route: "cases", subtopic: null, label: "11. Official Case Studies" },
-  { step: "flashcards", route: "flashcards", subtopic: null, label: "12. Contrast Flashcards" },
-  { step: "practice", route: "practice", subtopic: null, label: "13. Practice Scenarios" }
+  { step: "syllabus", route: "syllabus", subtopic: null, label: "1. Exam Syllabus", title: "Exam Syllabus" },
+  { step: "deep-dives/finops", route: "deep-dives", subtopic: "finops", label: "2. Business & FinOps", title: "Business & FinOps" },
+  { step: "deep-dives/migration", route: "deep-dives", subtopic: "migration", label: "3. Migration Strategy", title: "Migration Strategy" },
+  { step: "deep-dives/resilience", route: "deep-dives", subtopic: "resilience", label: "4. HA, DR & Latency", title: "HA, DR & Latency" },
+  { step: "deep-dives/compute", route: "deep-dives", subtopic: "compute", label: "5. Compute Selection", title: "Compute Selection" },
+  { step: "deep-dives/networking", route: "deep-dives", subtopic: "networking", label: "6. Hybrid Networking", title: "Hybrid Networking" },
+  { step: "deep-dives/security", route: "deep-dives", subtopic: "security", label: "7. Security & KMS", title: "Security & KMS" },
+  { step: "deep-dives/delivery", route: "deep-dives", subtopic: "delivery", label: "8. CI/CD & Migrations", title: "CI/CD & Migrations" },
+  { step: "deep-dives/sre", route: "deep-dives", subtopic: "sre", label: "9. SRE & Cloud Ops", title: "SRE & Cloud Ops" },
+  { step: "wizards", route: "wizards", subtopic: null, label: "10. Wizards & Matrices", title: "Wizards & Matrices" },
+  { step: "cases", route: "cases", subtopic: null, label: "11. Official Case Studies", title: "Official Case Studies" },
+  { step: "flashcards", route: "flashcards", subtopic: null, label: "12. Contrast Flashcards", title: "Contrast Flashcards" },
+  { step: "practice", route: "practice", subtopic: null, label: "13. Practice Scenarios", title: "Practice Scenarios" }
 ];
 
 const ROUTES = ["syllabus", "deep-dives", "wizards", "cases", "flashcards", "practice"];
+const SITE_TITLE = "PCA Study Guide";
+
+const prefersReducedMotion = () =>
+  Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+// Maps any hash (valid or not) to a known study step. Unknown routes fall back to the
+// syllabus; unknown deep-dive subtopics fall back to the first deep dive.
+function resolveStep(rawHash) {
+  const raw = (rawHash || "").replace(/^#/, "");
+  const exact = STUDY_STEPS.find((s) => s.step === raw);
+  if (exact) return exact;
+  const [route] = raw.split("/");
+  if (route === "deep-dives") return STUDY_STEPS.find((s) => s.route === "deep-dives");
+  return STUDY_STEPS[0];
+}
+
+// Runs one view's mount function in isolation so a failure in one view
+// does not prevent navigation and the remaining views from working.
+function safeMount(name, viewEl, fn) {
+  try {
+    return fn();
+  } catch (err) {
+    console.error(`Failed to render "${name}" view`, err);
+    if (viewEl) {
+      viewEl.innerHTML = "";
+      const h1 = document.createElement("h1");
+      h1.className = "text-2xl font-bold";
+      h1.textContent = "This section failed to load";
+      const p = document.createElement("p");
+      p.className = "text-sm text-[var(--muted-foreground)]";
+      p.textContent = "Try reloading the page. Other sections remain available from the navigation.";
+      viewEl.append(h1, p);
+    }
+    return null;
+  }
+}
 
 function initThemeToggle() {
   const btn = document.getElementById("theme-toggle-btn");
@@ -51,7 +87,7 @@ function initThemeToggle() {
 }
 
 function bootstrap() {
-  initThemeToggle();
+  safeMount("theme", null, initThemeToggle);
 
   const readinessLabel = document.getElementById("readiness-label");
   const readinessBar = document.getElementById("readiness-bar");
@@ -69,48 +105,58 @@ function bootstrap() {
     readinessLabel.textContent = `${checked}/${total} • ${pct}%`;
     readinessBar.style.width = `${pct}%`;
     readinessBarWrap.setAttribute("aria-valuenow", String(pct));
+    readinessBarWrap.setAttribute("aria-valuetext", `${checked} of ${total} topics checked (${pct}%)`);
   };
 
-  const deepDivesApi = mountDeepDives(viewEls["deep-dives"]);
+  let renderedStepKey = null;
 
-  function renderFooterNav(activeStepKey) {
-    const idx = STUDY_STEPS.findIndex((s) => s.step === activeStepKey);
+  function focusViewHeading(route) {
+    const heading = viewEls[route] && viewEls[route].querySelector("h1");
+    if (!heading) return;
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+  }
+
+  function renderFooterNav(activeStep) {
+    const idx = STUDY_STEPS.indexOf(activeStep);
     const prev = idx > 0 ? STUDY_STEPS[idx - 1] : null;
     const next = idx >= 0 && idx < STUDY_STEPS.length - 1 ? STUDY_STEPS[idx + 1] : null;
 
-    footerEl.innerHTML = "";
-    if (prev) {
-      const prevBtn = document.createElement("button");
-      prevBtn.type = "button";
-      prevBtn.className = "text-left px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--sidebar)] cursor-pointer transition-colors";
-      prevBtn.innerHTML = `<span class="block text-xs text-[var(--muted-foreground)]">← Previous</span><span class="text-sm font-semibold text-[var(--foreground)]">${prev.label}</span>`;
-      prevBtn.addEventListener("click", () => navigateTo(prev.route, { subtopic: prev.subtopic, scrollTop: true }));
-      footerEl.appendChild(prevBtn);
-    } else {
-      footerEl.appendChild(document.createElement("span"));
-    }
+    const makeBtn = (target, direction) => {
+      const btn = document.createElement("a");
+      btn.href = `#${target.step}`;
+      btn.className = `${direction === "prev" ? "text-left" : "text-right"} px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--sidebar)] cursor-pointer transition-colors no-underline`;
+      const hint = document.createElement("span");
+      hint.className = "block text-xs text-[var(--muted-foreground)]";
+      hint.textContent = direction === "prev" ? "← Previous" : "Next →";
+      const label = document.createElement("span");
+      label.className = `text-sm font-semibold ${direction === "prev" ? "text-[var(--foreground)]" : "text-[var(--primary)]"}`;
+      label.textContent = target.label;
+      btn.append(hint, label);
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        goTo(target);
+      });
+      return btn;
+    };
 
-    if (next) {
-      const nextBtn = document.createElement("button");
-      nextBtn.type = "button";
-      nextBtn.className = "text-right px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--sidebar)] cursor-pointer transition-colors";
-      nextBtn.innerHTML = `<span class="block text-xs text-[var(--muted-foreground)]">Next →</span><span class="text-sm font-semibold text-[var(--primary)]">${next.label}</span>`;
-      nextBtn.addEventListener("click", () => navigateTo(next.route, { subtopic: next.subtopic, scrollTop: true }));
-      footerEl.appendChild(nextBtn);
-    }
+    footerEl.innerHTML = "";
+    footerEl.appendChild(prev ? makeBtn(prev, "prev") : document.createElement("span"));
+    if (next) footerEl.appendChild(makeBtn(next, "next"));
   }
 
-  function navigateTo(route, { updateHash = true, subtopic = null, scrollTop = false } = {}) {
-    const targetRoute = ROUTES.includes(route) ? route : "syllabus";
-    const resolvedSub = targetRoute === "deep-dives" ? (subtopic || "finops") : null;
-    const activeStepKey = targetRoute === "deep-dives" ? `deep-dives/${resolvedSub}` : targetRoute;
+  // Renders a resolved study step. Idempotent: rendering the same step twice is a no-op
+  // (hashchange and popstate can both fire for one history traversal).
+  function renderStep(step, { moveFocus = false, scrollTop = false } = {}) {
+    if (step.step === renderedStepKey) return;
+    renderedStepKey = step.step;
 
     for (const r of ROUTES) {
-      viewEls[r].hidden = r !== targetRoute;
+      viewEls[r].hidden = r !== step.route;
     }
 
     for (const link of navLinks) {
-      if (link.dataset.navStep === activeStepKey) {
+      if (link.dataset.navStep === step.step) {
         link.setAttribute("aria-current", "page");
         link.scrollIntoView({ block: "nearest", inline: "nearest" });
       } else {
@@ -118,42 +164,76 @@ function bootstrap() {
       }
     }
 
-    if (targetRoute === "deep-dives") {
-      deepDivesApi.openTopic(resolvedSub);
+    if (step.route === "deep-dives" && deepDivesApi) {
+      deepDivesApi.openTopic(step.subtopic);
     }
 
-    renderFooterNav(activeStepKey);
+    renderFooterNav(step);
+    document.title = `${step.title} — ${SITE_TITLE}`;
 
-    if (updateHash) {
-      const nextHash = `#${activeStepKey}`;
-      if (window.location.hash !== nextHash) {
-        history.replaceState(null, "", nextHash);
-      }
-    }
-
+    if (moveFocus) focusViewHeading(step.route);
     if (scrollTop) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
     }
   }
 
-  syllabusApi = mountSyllabus(viewEls["syllabus"], {
-    onProgressChange: updateReadiness,
-    onOpenDeepDive: (topicId) => navigateTo("deep-dives", { subtopic: topicId, scrollTop: true })
-  });
+  // User-initiated navigation: adds a history entry so Back/Forward work.
+  function goTo(step) {
+    const nextHash = `#${step.step}`;
+    if (window.location.hash !== nextHash) {
+      history.pushState(null, "", nextHash);
+    }
+    renderStep(step, { moveFocus: true, scrollTop: true });
+  }
+
+  // Location-driven render (initial load, Back/Forward, manual hash edits).
+  // Invalid hashes are normalised in place with replaceState.
+  function syncFromLocation({ moveFocus }) {
+    const step = resolveStep(window.location.hash);
+    const canonical = `#${step.step}`;
+    if (window.location.hash && window.location.hash !== canonical) {
+      history.replaceState(null, "", canonical);
+    }
+    renderStep(step, { moveFocus, scrollTop: moveFocus });
+  }
+
+  const deepDivesApi = safeMount("deep-dives", viewEls["deep-dives"], () => mountDeepDives(viewEls["deep-dives"]));
+
+  syllabusApi = safeMount("syllabus", viewEls["syllabus"], () =>
+    mountSyllabus(viewEls["syllabus"], {
+      onProgressChange: updateReadiness,
+      onOpenDeepDive: (topicId) => goTo(resolveStep(`deep-dives/${topicId}`))
+    })
+  );
   updateReadiness();
 
   resetProgressBtn.addEventListener("click", () => {
+    if (!syllabusApi) return;
+    if (!window.confirm("Reset your syllabus checklist progress? This cannot be undone.")) return;
     clearProgress();
     syllabusApi.resetCheckboxes();
     updateReadiness();
   });
 
-  mountWizardsAndMatrices(viewEls["wizards"]);
-  mountCaseStudies(viewEls["cases"]);
-  mountFlashcards(viewEls["flashcards"]);
+  safeMount("wizards", viewEls["wizards"], () => mountWizardsAndMatrices(viewEls["wizards"]));
+  safeMount("cases", viewEls["cases"], () => mountCaseStudies(viewEls["cases"]));
+  safeMount("flashcards", viewEls["flashcards"], () => mountFlashcards(viewEls["flashcards"]));
+  safeMount("practice", viewEls["practice"], () => mountPractice(viewEls["practice"]));
 
-  // Practice Scenarios View
-  const practiceView = viewEls["practice"];
+  for (const link of navLinks) {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      goTo(resolveStep(link.dataset.navStep));
+    });
+  }
+
+  window.addEventListener("popstate", () => syncFromLocation({ moveFocus: true }));
+  window.addEventListener("hashchange", () => syncFromLocation({ moveFocus: true }));
+  syncFromLocation({ moveFocus: false });
+}
+
+function mountPractice(practiceView) {
   practiceView.innerHTML = `
     <article class="space-y-8">
       <header class="space-y-3 border-b border-[var(--card-border)] pb-6">
@@ -196,27 +276,6 @@ function bootstrap() {
     renderPractice();
   });
   renderPractice();
-
-  for (const link of navLinks) {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      const [r, sub] = link.dataset.navStep.split("/");
-      navigateTo(r, { subtopic: sub || null, scrollTop: true });
-    });
-  }
-
-  const syncFromHash = () => {
-    const raw = window.location.hash.replace(/^#/, "");
-    if (!raw) {
-      navigateTo("syllabus", { updateHash: false });
-      return;
-    }
-    const [route, subtopic] = raw.split("/");
-    navigateTo(route, { updateHash: false, subtopic: subtopic || null });
-  };
-
-  window.addEventListener("hashchange", syncFromHash);
-  syncFromHash();
 }
 
 bootstrap();

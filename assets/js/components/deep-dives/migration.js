@@ -4,13 +4,29 @@ import { renderResponsiveTable } from "../wizards.js";
 import { renderQuizList } from "../quiz.js";
 import { renderCheatSheet } from "../cheat-sheet.js";
 
+// Greedy word wrap into at most two lines of roughly maxChars characters.
+function wrapWords(text, maxChars) {
+  if (text.length <= maxChars) return [text];
+  const words = text.split(" ");
+  let first = "";
+  let i = 0;
+  while (i < words.length) {
+    const candidate = first ? `${first} ${words[i]}` : words[i];
+    if (candidate.length > maxChars && first) break;
+    first = candidate;
+    i++;
+  }
+  const rest = words.slice(i).join(" ");
+  return rest ? [first, rest] : [first];
+}
+
 export function renderMigrationDeepDive(target) {
   target.innerHTML = `
     <article class="space-y-10">
       <!-- 1. Page Header & Key Facts Strip -->
       <header class="space-y-5 border-b border-[var(--card-border)] pb-6">
         <div class="space-y-2">
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Migration Strategy &amp; Cutover Planning (Section 1.1)</h1>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Migration Strategy &amp; Cutover Planning (Section 1.4)</h1>
           <p class="prose-measure text-[var(--muted-foreground)]">
             <strong>The Big Idea:</strong> Google Cloud migrations follow four structured phases—<strong>Assess → Plan → Deploy → Optimize</strong>. Choose Lift-and-Shift, Replatform, Refactor, or Strangler Fig based on deadline pressure, licensing constraints, and outage tolerance.
           </p>
@@ -52,7 +68,7 @@ export function renderMigrationDeepDive(target) {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-3 border-b border-[var(--card-border)] text-xs">
           <label class="space-y-1 block">
             <span class="font-semibold text-[var(--muted-foreground)]">Business Driver</span>
-            <select id="mig-driver" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="mig-driver" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="urgent">Urgent DC lease expiry (&lt; 6 mo)</option>
               <option value="toil">Cut licensing &amp; OS patching toil</option>
               <option value="scale">Global cloud-native scale</option>
@@ -61,7 +77,7 @@ export function renderMigrationDeepDive(target) {
           </label>
           <label class="space-y-1 block">
             <span class="font-semibold text-[var(--muted-foreground)]">Cutover Pattern</span>
-            <select id="mig-cutover" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="mig-cutover" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="waves">Phased Waves (Strangler Fig)</option>
               <option value="bigbang">Big Bang (Single Window)</option>
               <option value="parallel">Parallel Run (Shadow / Dual)</option>
@@ -69,7 +85,7 @@ export function renderMigrationDeepDive(target) {
           </label>
           <label class="space-y-1 block">
             <span class="font-semibold text-[var(--muted-foreground)]">Data Volume &amp; WAN</span>
-            <select id="mig-transfer" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="mig-transfer" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="online1g">10 TB @ 1 Gbps (~22 hrs)</option>
               <option value="online10g">50 TB @ 10 Gbps Interconnect (~11 hrs)</option>
               <option value="offline500t">500 TB @ 100 Mbps (&gt; 1 yr over wire)</option>
@@ -81,7 +97,7 @@ export function renderMigrationDeepDive(target) {
           <svg id="mig-roadmap-svg" viewBox="0 0 700 205" class="w-full min-w-[560px] h-auto" role="img" aria-label="4-phase cloud migration roadmap and cutover plan"></svg>
         </div>
 
-        <div id="mig-diagnosis" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="mig-diagnosis" aria-live="polite" aria-atomic="true" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </section>
 
       <!-- 3. Visual Mental Maps: 2x2 Quadrant & 1-Week Crossover -->
@@ -226,7 +242,7 @@ export function renderMigrationDeepDive(target) {
       const x = 14 + idx * 172;
       const y = 24;
       const w = 152;
-      const h = 84;
+      const h = 98;
       const isHighlight = idx === 2;
       add("rect", {
         x, y, width: w, height: h, rx: 10,
@@ -234,12 +250,21 @@ export function renderMigrationDeepDive(target) {
         stroke: isHighlight ? driverMeta.color : "var(--border)",
         "stroke-width": isHighlight ? 2.2 : 1.5
       });
-      add("text", { x: x + w / 2, y: y + 26, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: isHighlight ? driverMeta.color : "var(--foreground)" }, ph.title);
-      add("text", { x: x + w / 2, y: y + 48, "text-anchor": "middle", "font-size": 12, fill: "var(--foreground)" }, ph.sub.length > 20 ? ph.sub.slice(0, 19) + "…" : ph.sub);
-      add("text", { x: x + w / 2, y: y + 68, "text-anchor": "middle", "font-size": 12, fill: "var(--muted-foreground)" }, ph.foot);
+      add("text", { x: x + w / 2, y: y + 24, "text-anchor": "middle", "font-size": 12, "font-weight": "700", fill: isHighlight ? driverMeta.color : "var(--foreground)" }, ph.title);
+      // Wrap long labels onto two lines at word boundaries instead of truncating them.
+      const subLines = wrapWords(ph.sub, 20);
+      const subText = add("text", { x: x + w / 2, y: subLines.length > 1 ? y + 44 : y + 51, "text-anchor": "middle", "font-size": 12, fill: "var(--foreground)" });
+      subLines.forEach((line, lineIdx) => {
+        const tspan = document.createElementNS(svgNS, "tspan");
+        tspan.setAttribute("x", String(x + w / 2));
+        if (lineIdx > 0) tspan.setAttribute("dy", "15");
+        tspan.textContent = line;
+        subText.appendChild(tspan);
+      });
+      add("text", { x: x + w / 2, y: y + 82, "text-anchor": "middle", "font-size": 12, fill: "var(--muted-foreground)" }, ph.foot);
 
       if (idx < phases.length - 1) {
-        add("text", { x: x + w + 10, y: y + 48, "text-anchor": "middle", "font-size": 14, fill: "var(--muted-foreground)" }, "→");
+        add("text", { x: x + w + 10, y: y + 55, "text-anchor": "middle", "font-size": 14, fill: "var(--muted-foreground)" }, "→");
       }
     });
 

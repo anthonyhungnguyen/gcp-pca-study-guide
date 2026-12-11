@@ -52,7 +52,7 @@ export function renderResilienceDeepDive(target) {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-3 border-b border-[var(--card-border)] text-xs">
           <label class="space-y-1 block">
             <span class="font-semibold text-[var(--muted-foreground)]">DR Architecture</span>
-            <select id="dr-pattern" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="dr-pattern" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="cold">Cold Standby (Backup &amp; Restore)</option>
               <option value="warm" selected>Warm Standby (Pilot Light)</option>
               <option value="hot">Hot Standby (Active-Passive)</option>
@@ -61,7 +61,7 @@ export function renderResilienceDeepDive(target) {
           </label>
           <label class="space-y-1 block">
             <span class="font-semibold text-[var(--muted-foreground)]">Simulated Failure Scope</span>
-            <select id="dr-failure" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="dr-failure" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="vm">Single VM / Pod Crash</option>
               <option value="zone">Entire Zone Outage</option>
               <option value="region" selected>Full Region Outage</option>
@@ -73,7 +73,7 @@ export function renderResilienceDeepDive(target) {
           <svg id="dr-timeline-svg" viewBox="0 0 700 220" class="w-full min-w-[540px] h-auto" role="img" aria-label="RPO and RTO timeline visualization during failure and failover"></svg>
         </div>
 
-        <div id="dr-diagnosis" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="dr-diagnosis" aria-live="polite" aria-atomic="true" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </section>
 
       <!-- 3. Visual Memory Map: Standby Cost vs Recovery Speed -->
@@ -180,11 +180,30 @@ export function renderResilienceDeepDive(target) {
     const p = patternMeta[patSel.value];
     const failure = failSel.value;
 
-    const isLocalHandled = failure !== "region" && patSel.value !== "cold";
-    const effRpoLabel = failure === "vm" ? "~0 (Local Replica)" : failure === "zone" && patSel.value !== "cold" ? "~0 (Regional HA)" : p.rpoLabel;
-    const effRtoLabel = failure === "vm" ? "Seconds (MIG/K8s Restart)" : failure === "zone" && patSel.value !== "cold" ? "< 1 min (Zonal HA)" : p.rtoLabel;
-    const effRpoW = failure === "region" ? p.rpoW : failure === "vm" ? 16 : patSel.value === "cold" ? p.rpoW : 16;
-    const effRtoW = failure === "region" ? p.rtoW : failure === "vm" ? 28 : patSel.value === "cold" ? p.rtoW : 36;
+    // Cold Standby has no in-region HA: any VM or zone fault is recovered from the last
+    // snapshot, so its effective RPO/RTO must match the "snapshot restore" note below.
+    const isCold = patSel.value === "cold";
+    const isLocalHandled = failure !== "region" && !isCold;
+    let effRpoLabel = p.rpoLabel;
+    let effRtoLabel = p.rtoLabel;
+    let effRpoW = p.rpoW;
+    let effRtoW = p.rtoW;
+    if (failure !== "region") {
+      if (isCold) {
+        effRtoLabel = failure === "vm" ? "Minutes–Hours (Scripted Restore)" : p.rtoLabel;
+        effRtoW = failure === "vm" ? 120 : p.rtoW;
+      } else if (failure === "vm") {
+        effRpoLabel = "~0 (Local Replica)";
+        effRtoLabel = "Seconds (MIG/K8s Restart)";
+        effRpoW = 16;
+        effRtoW = 28;
+      } else {
+        effRpoLabel = "~0 (Regional HA)";
+        effRtoLabel = "< 1 min (Zonal HA)";
+        effRpoW = 16;
+        effRtoW = 36;
+      }
+    }
 
     const svgNS = "http://www.w3.org/2000/svg";
     timelineSvg.innerHTML = "";
@@ -234,8 +253,8 @@ export function renderResilienceDeepDive(target) {
     const pathDesc = failure === "region"
       ? p.regionPath
       : failure === "zone"
-        ? (patSel.value === "cold" ? "Without Regional HA, even a zone outage forces manual restore from snapshots." : "Regional MIG / Regional GKE / Cloud SQL HA automatically promotes a healthy zone in the same region.")
-        : (patSel.value === "cold" ? "Single VM crash requires manual/scripted restore if not in a MIG." : "MIG health check or Kubernetes ReplicaSet restarts/replaces the crashed instance in seconds.");
+        ? (isCold ? "Without Regional HA, even a zone outage forces manual restore from snapshots." : "Regional MIG / Regional GKE / Cloud SQL HA automatically promotes a healthy zone in the same region.")
+        : (isCold ? "Without Regional HA, a crashed VM is rebuilt from its last snapshot by a manual or scripted restore." : "MIG health check or Kubernetes ReplicaSet restarts/replaces the crashed instance in seconds.");
 
     diagnosis.innerHTML = `
       <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs">

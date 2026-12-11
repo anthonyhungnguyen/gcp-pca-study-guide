@@ -1,7 +1,7 @@
 export const PRACTICE_QUESTIONS = [
   {
-    domain: "Section 1 • Databases (Cymbal Retail)",
-    prompt: "Cymbal Retail needs a globally distributed transactional database for real-time omnichannel inventory across North America, Europe, and Asia with strict external consistency, SQL semantics, and 99.999% availability. Which database should you recommend?",
+    domain: "Section 1 • Databases",
+    prompt: "A global retailer needs a globally distributed transactional database for real-time inventory across North America, Europe, and Asia with strict external consistency, SQL semantics, and 99.999% availability. Which database should you recommend?",
     options: [
       "Cloud SQL for PostgreSQL with cross-region read replicas",
       "Cloud Spanner with a multi-region configuration",
@@ -12,8 +12,8 @@ export const PRACTICE_QUESTIONS = [
     rationale: "Cloud Spanner provides global ACID transactions with external consistency, standard SQL, horizontal scalability, and a 99.999% multi-region SLA. Cloud SQL is single-region for writes, Bigtable lacks multi-row SQL ACID, and Firestore is document NoSQL."
   },
   {
-    domain: "Section 2 • Hybrid Networking (EHR Healthcare)",
-    prompt: "EHR Healthcare is migrating latency-sensitive workloads from an on-premises colocation facility to Google Cloud. They require a dedicated 10 Gbps private connection with a 99.99% SLA and cannot send PHI traffic over the public internet. What should you provision?",
+    domain: "Section 2 • Hybrid Networking",
+    prompt: "A healthcare SaaS provider is migrating latency-sensitive workloads from an on-premises colocation facility to Google Cloud. They require a dedicated 10 Gbps private connection with a 99.99% SLA and cannot send PHI traffic over the public internet. What should you provision?",
     options: [
       "Single Cloud VPN tunnel with Cloud Router",
       "HA Cloud VPN over the public internet with IPSec",
@@ -36,8 +36,8 @@ export const PRACTICE_QUESTIONS = [
     rationale: "VPC Service Controls builds a service-level perimeter preventing data exfiltration from Cloud Storage/BigQuery to unauthorized projects, Cloud DLP redacts/tokenizes PII, and Model Armor protects Gemini endpoints from prompt injection and unsafe responses."
   },
   {
-    domain: "Section 1 • Telemetry Pipeline (KnightMotives Automotive)",
-    prompt: "KnightMotives ingests millions of vehicle sensor events per second globally, requiring sub-10ms time-series lookups for live fleet diagnostics alongside petabyte-scale SQL analytics for R&D. Which pipeline fits best?",
+    domain: "Section 1 • Telemetry Pipeline",
+    prompt: "A connected-vehicle platform ingests millions of vehicle sensor events per second globally, requiring sub-10ms time-series lookups for live fleet diagnostics alongside petabyte-scale SQL analytics for R&D. Which pipeline fits best?",
     options: [
       "Pub/Sub → Cloud Run → Cloud SQL",
       "Pub/Sub → Dataflow → Cloud Bigtable (live telemetry) and BigQuery (R&D analytics)",
@@ -60,13 +60,13 @@ export const PRACTICE_QUESTIONS = [
     rationale: "Workload Identity Federation exchanges external OIDC tokens (e.g., from GitHub Actions) for short-lived Google Cloud credentials via service account impersonation, eliminating static JSON keys."
   },
   {
-    domain: "Section 1 • Compute & Media (Altostrat Media)",
-    prompt: "Altostrat Media processes unpredictable bursts of non-urgent 4K video transcoding jobs that can safely be checkpointed and restarted, and wants to minimize compute spend and cluster management overhead. Which architecture is most cost-effective?",
+    domain: "Section 1 • Compute & Media",
+    prompt: "A media company processes unpredictable bursts of non-urgent 4K video transcoding jobs that can safely be checkpointed and restarted, and wants to minimize compute spend and cluster management overhead. Which architecture is most cost-effective?",
     options: [
       "Cloud Batch using Spot VMs with checkpointing to Cloud Storage",
       "Always-on Compute Engine n2-standard-32 instances without preemptible pricing",
       "GKE Standard with static dedicated GPU node pools running 24/7",
-      "Cloud Run Functions with a 15-minute execution limit"
+      "One Cloud Run function invocation per video, with no checkpointing"
     ],
     answer: 0,
     rationale: "Cloud Batch natively provisions and tears down compute per job and supports Spot VMs (up to ~60–91% savings) for fault-tolerant batch workloads like media transcoding."
@@ -271,7 +271,7 @@ export const SRE_QUESTIONS = [
     prompt: "Your Cloud Logging bill spiked because chatty debug logs from GKE microservices are being ingested alongside critical audit logs. How do you cut costs while keeping 7-year compliance retention for audit logs?",
     options: [
       "Disable Admin Activity Audit Logs",
-      "Add a Cloud Logging Exclusion Filter on the _Default bucket for debug logs, and route audit logs via a Log Sink to a Cloud Storage Archive bucket with Object Retention",
+      "Add an exclusion filter on the _Default log sink for debug logs, and route audit logs via a Log Sink to a Cloud Storage Archive bucket with Object Retention",
       "Delete Cloud Monitoring dashboards",
       "Switch from GKE Autopilot to Compute Engine"
     ],

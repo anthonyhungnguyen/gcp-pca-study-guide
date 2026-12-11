@@ -5,6 +5,7 @@
   --card: #ffffff;
   --sidebar: #f3f6fa;
   --border: #cbd5e1;
+  --input-border: #64748b; /* form-control outlines: >= 3:1 against card and sidebar */
   --card-border: #e2e8f0;
   --foreground: #0f172a;
   --muted-foreground: #475569;
@@ -33,6 +34,7 @@
     --card: #111827;
     --sidebar: #162033;
     --border: #334155;
+    --input-border: #718096;
     --card-border: #1e293b;
     --foreground: #f1f5f9;
     --muted-foreground: #94a3b8;
@@ -66,6 +68,7 @@
   --card: #111827;
   --sidebar: #162033;
   --border: #334155;
+  --input-border: #718096;
   --card-border: #1e293b;
   --foreground: #f1f5f9;
   --muted-foreground: #94a3b8;
@@ -122,7 +125,12 @@ a {
   filter: blur(6px);
   user-select: none;
   cursor: pointer;
-  transition: filter 0.15s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cheat-blurred {
+    transition: filter 0.15s ease;
+  }
 }
 
 .cheat-blurred.revealed {
@@ -344,21 +352,49 @@ details:not([open])::details-content {
     margin-block-end: 0.25rem;
   }
 
-  .pca-table td:nth-child(2)::before { content: var(--col-2); }
-  .pca-table td:nth-child(3)::before { content: var(--col-3); }
-  .pca-table td:nth-child(4)::before { content: var(--col-4); }
-  .pca-table td:nth-child(5)::before { content: var(--col-5); }
+  /* Every stacked cell is labelled from its data-label (set by renderResponsiveTable). */
+  .pca-table td[data-label]::before {
+    content: attr(data-label);
+  }
 }
 
 @media print {
-  header,
+  /* Hide only the site top bar and navigation; view headers (H1s) stay. */
+  body > header,
   nav,
   .no-print {
     display: none !important;
   }
 
-  body {
-    background: #ffffff;
-    color: #000000;
+  /* Force light tokens regardless of the chosen or system theme so print is dark-on-white. */
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --background: #ffffff;
+    --content: #ffffff;
+    --card: #ffffff;
+    --sidebar: #f3f6fa;
+    --border: #cbd5e1;
+    --input-border: #64748b;
+    --card-border: #e2e8f0;
+    --foreground: #0f172a;
+    --muted-foreground: #475569;
+    --placeholder: #64748b;
+    --primary: #1558d6;
+    --primary-foreground: #ffffff;
+    --secondary: #e2e8f0;
+    --secondary-foreground: #0f172a;
+    --accent: #1558d6;
+    --link: #1558d6;
+    --success: #166534;
+    --warning: #92400e;
+    --error: #b91c1c;
+    --chart-1: #1558d6;
+    --chart-2: #115e59;
+    --chart-3: #92400e;
+    --chart-4: #6d28d9;
+    --chart-5: #be185d;
+    --chart-6: #166534;
   }
 }

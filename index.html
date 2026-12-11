@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Google Cloud PCA — Study Guide</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
 
@@ -16,14 +16,14 @@
         <a href="#syllabus" class="font-bold text-sm sm:text-base tracking-tight text-[var(--foreground)] truncate hover:text-[var(--primary)]">
           Google Cloud PCA Study Guide
         </a>
-        <a href="https://cloud.google.com/learn/certification/guides/cloud-architect" target="_blank" rel="noopener noreferrer" class="hidden md:inline-block text-xs font-medium text-[var(--link)] hover:underline shrink-0">
-          Official Guide ↗
+        <a href="https://cloud.google.com/learn/certification/cloud-architect" target="_blank" rel="noopener noreferrer" class="hidden md:inline-block text-xs font-medium text-[var(--link)] hover:underline shrink-0">
+          Official Guide ↗<span class="sr-only"> (opens in a new tab)</span>
         </a>
       </div>
 
       <div class="flex items-center gap-3 shrink-0">
         <div class="hidden sm:flex items-center gap-2.5 text-xs">
-          <span id="readiness-label" class="font-semibold tabular-nums text-[var(--muted-foreground)]">0/17 • 0%</span>
+          <span id="readiness-label" class="font-semibold tabular-nums text-[var(--muted-foreground)]"></span>
           <div id="readiness-bar-wrap" class="w-24 h-2 rounded-full bg-[var(--sidebar)] border border-[var(--card-border)] overflow-hidden" role="progressbar" aria-label="Study readiness progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div id="readiness-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%;"></div>
           </div>
