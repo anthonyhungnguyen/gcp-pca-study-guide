@@ -1,4 +1,17 @@
+import { REQUIREMENTS_GOALS } from "./labs/requirements.js";
+import { STORAGE_GOALS } from "./labs/storage.js";
+import { CLOUDNET_GOALS } from "./labs/cloudnet.js";
+import { AI_GOALS } from "./labs/ai.js";
+
 export const DEEP_DIVES = [
+  {
+    id: "requirements",
+    title: "Requirements & Well-Architected Design",
+    sectionRef: "Sections 1.1, 1.2 & 1.5",
+    status: "active",
+    summary: "Use cases, functional vs. non-functional requirements, KPIs and ROI, integration patterns, design trade-offs, the Well-Architected Framework, Gemini Cloud Assist, and future-proofing.",
+    goals: REQUIREMENTS_GOALS
+  },
   {
     id: "finops",
     title: "Business Goals & FinOps",
@@ -46,6 +59,30 @@ export const DEEP_DIVES = [
       "Spot the requirements that force GKE Standard over Autopilot",
       "Know the runtime limits that rule a platform out"
     ]
+  },
+  {
+    id: "storage",
+    title: "Storage, Databases & Data Processing",
+    sectionRef: "Section 1.3",
+    status: "active",
+    summary: "Object, file, block and database storage choices, plus Dataflow vs. Dataproc vs. BigQuery for data processing.",
+    goals: STORAGE_GOALS
+  },
+  {
+    id: "cloudnet",
+    title: "Cloud-Native Networking & Load Balancing",
+    sectionRef: "Section 1.3",
+    status: "active",
+    summary: "VPC basics, firewall rules and policies, load balancer selection, and GKE / Cloud Run container networking.",
+    goals: CLOUDNET_GOALS
+  },
+  {
+    id: "ai",
+    title: "Google Cloud AI & ML Solutions",
+    sectionRef: "Section 1.3",
+    status: "active",
+    summary: "Prebuilt AI APIs vs. Gemini prompting vs. RAG vs. tuning vs. custom training, Model Garden, agents, and AI Hypercomputer.",
+    goals: AI_GOALS
   },
   {
     id: "networking",

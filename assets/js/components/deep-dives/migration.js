@@ -148,6 +148,26 @@ export function renderMigrationDeepDive(target) {
             </ul>
           </div>
         </div>
+
+        <div class="prose-measure space-y-2 text-sm">
+          <h3 class="text-base font-semibold">Planning Dependencies, Network, Testing &amp; Integration</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
+            <li><strong class="text-[var(--foreground)]">Dependency planning:</strong> group apps that call each other or share a database into one migration wave, so no wave breaks a live dependency.</li>
+            <li><strong class="text-[var(--foreground)]">Network planning:</strong> agree non-overlapping IP ranges, hybrid connectivity and DNS before the first wave (see the <a href="#deep-dives/networking" class="font-medium text-[var(--link)] hover:underline">Hybrid Networking</a> lab).</li>
+            <li><strong class="text-[var(--foreground)]">Integrating with existing systems:</strong> during the hybrid period, cloud and on-premises systems must keep talking. Put a stable API or messaging layer between them so either side can move without breaking the other.</li>
+            <li><strong class="text-[var(--foreground)]">Workload testing:</strong> run functional and load tests in the target environment, compare against the baseline you measured on premises, and rehearse rollback before cutover.</li>
+          </ul>
+        </div>
+
+        <div class="prose-measure space-y-2 text-sm">
+          <h3 class="text-base font-semibold">Software License &amp; Financial Impact</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
+            <li><strong class="text-[var(--foreground)]">License-included (on-demand):</strong> prebuilt Windows Server and SQL Server images; Google handles licensing and you pay an hourly fee covering compute and license. Images based on premium images are not eligible for BYOL.</li>
+            <li><strong class="text-[var(--foreground)]">Bring your own license (BYOL):</strong> you must bring your own media. Physical-core or physical-processor licenses with dedicated-hardware requirements must run on license-compliant dedicated hardware such as sole-tenant nodes (for example Windows Server under Outsourcing Software Management Rights).</li>
+            <li><strong class="text-[var(--foreground)]">No sole-tenancy needed:</strong> Linux BYOS (RHEL or SLES) and Microsoft applications. SQL Server is typically eligible for BYOL with License Mobility, which requires active Software Assurance.</li>
+            <li><strong class="text-[var(--foreground)]">Financial impact:</strong> BYOL might save money over on-demand licensing for long-term, stable workloads, but factor in any sole-tenant node cost. Use Migration Center cost estimates and TCO reports to compare target options before deciding.</li>
+          </ul>
+        </div>
       </section>
 
       <!-- 4. Quick Recall Check -->

@@ -7,8 +7,16 @@ import { renderNetworkingDeepDive } from "./deep-dives/networking.js";
 import { renderSecurityDeepDive } from "./deep-dives/security.js";
 import { renderDeliveryDeepDive } from "./deep-dives/delivery.js";
 import { renderSreDeepDive } from "./deep-dives/sre.js";
+import { renderRequirementsDeepDive } from "./deep-dives/requirements.js";
+import { renderStorageDeepDive } from "./deep-dives/storage.js";
+import { renderCloudNetDeepDive } from "./deep-dives/cloudnet.js";
+import { renderAiDeepDive } from "./deep-dives/ai.js";
 
 const RENDERERS = {
+  requirements: renderRequirementsDeepDive,
+  storage: renderStorageDeepDive,
+  cloudnet: renderCloudNetDeepDive,
+  ai: renderAiDeepDive,
   finops: renderFinopsDeepDive,
   migration: renderMigrationDeepDive,
   resilience: renderResilienceDeepDive,

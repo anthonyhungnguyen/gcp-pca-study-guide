@@ -108,6 +108,15 @@ export function renderResilienceDeepDive(target) {
               <li><strong class="text-[var(--foreground)]">Caching Near Users:</strong> Place static/API responses in <strong>Cloud CDN</strong> and hot session/read lookups in <strong>Memorystore</strong>.</li>
             </ul>
           </div>
+          <div class="space-y-2.5">
+            <h3 class="text-base font-semibold">Backup &amp; Recovery</h3>
+            <ul class="prose-measure list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Backup and DR Service:</strong> Centralized managed backup for Compute Engine, Persistent Disk, Filestore, Cloud SQL and AlloyDB; backup vaults hold immutable, indelible backups.</li>
+              <li><strong class="text-[var(--foreground)]">Disk Snapshots:</strong> Incremental and stored separately from the source disk; use a snapshot schedule. Globally scoped snapshots (the default) can restore to a new disk in any region or project.</li>
+              <li><strong class="text-[var(--foreground)]">Cloud SQL:</strong> Automated backups support point-in-time recovery (PITR). A PITR always creates a new instance; it never overwrites the existing one.</li>
+              <li><strong class="text-[var(--foreground)]">Cloud Storage:</strong> Object Versioning keeps overwritten or deleted objects as noncurrent versions but does not protect against bucket deletion. Google recommends soft delete, which can also recover objects from a deleted bucket.</li>
+            </ul>
+          </div>
         </div>
       </section>
 

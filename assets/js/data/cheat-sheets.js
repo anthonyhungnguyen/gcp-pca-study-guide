@@ -1,4 +1,13 @@
+import { REQUIREMENTS_CHEAT_SHEET } from "./labs/requirements.js";
+import { STORAGE_CHEAT_SHEET } from "./labs/storage.js";
+import { CLOUDNET_CHEAT_SHEET } from "./labs/cloudnet.js";
+import { AI_CHEAT_SHEET } from "./labs/ai.js";
+
 export const CHEAT_SHEETS = {
+  requirements: REQUIREMENTS_CHEAT_SHEET,
+  storage: STORAGE_CHEAT_SHEET,
+  cloudnet: CLOUDNET_CHEAT_SHEET,
+  ai: AI_CHEAT_SHEET,
   syllabus: {
     title: "Exam Blueprint & High-Yield Focus",
     leftHeader: "Exam Section",
