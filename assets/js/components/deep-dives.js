@@ -19,6 +19,41 @@ const RENDERERS = {
   sre: renderSreDeepDive
 };
 
+// Puts "what you'll learn" under the lab header and moves the lab's quiz up to just
+// after it, so learners try the questions first (pretesting) and then read.
+function addLearningScaffold(bodyEl, topic) {
+  const header = bodyEl.querySelector("article > header");
+  if (!header || !Array.isArray(topic.goals) || topic.goals.length === 0) return;
+
+  const goalsEl = document.createElement("section");
+  goalsEl.className = "bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-5 space-y-2";
+  goalsEl.setAttribute("aria-labelledby", `${topic.id}-goals-heading`);
+  const goalsHeading = document.createElement("h2");
+  goalsHeading.id = `${topic.id}-goals-heading`;
+  goalsHeading.className = "text-base font-bold";
+  goalsHeading.textContent = "After this lab you should be able to:";
+  const goalsList = document.createElement("ol");
+  goalsList.className = "list-decimal pl-5 space-y-1 text-sm text-[var(--foreground)]";
+  for (const goal of topic.goals) {
+    const li = document.createElement("li");
+    li.textContent = goal;
+    goalsList.appendChild(li);
+  }
+  goalsEl.append(goalsHeading, goalsList);
+  header.after(goalsEl);
+
+  const quizSection = bodyEl.querySelector('[id$="-quiz-container"]')?.closest("section");
+  if (!quizSection) return;
+  const quizHeading = quizSection.querySelector("h2");
+  if (quizHeading) quizHeading.textContent = "Quick Check: try these first";
+  const quizIntro = quizHeading?.nextElementSibling;
+  if (quizIntro?.tagName === "P") {
+    quizIntro.textContent = "Answer before reading. Guessing is fine: each answer is explained, and the sections below cover every question.";
+  }
+  quizSection.classList.remove("pt-8", "border-t");
+  goalsEl.after(quizSection);
+}
+
 export function mountDeepDives(container) {
   let activeTopicId = null;
 
@@ -31,6 +66,7 @@ export function mountDeepDives(container) {
     activeTopicId = found.id;
     try {
       RENDERERS[found.id](bodyEl);
+      addLearningScaffold(bodyEl, found);
     } catch (err) {
       console.error(`Failed to render deep dive "${found.id}"`, err);
       bodyEl.innerHTML = "";

@@ -7,7 +7,7 @@ Interactive study guide covering the [Google Cloud Professional Cloud Architect 
 ## Study Views
 
 - **Exam Syllabus (`#syllabus`):** Domain weight distribution, topic search filter, Expand/Collapse All controls, and persistent progress checklists with 27 topics covering every official subsection (1.1–6.6).
-- **Deep Dives (`#deep-dives`):** Eight interactive deep-dive labs covering Sections 1–6:
+- **Deep Dives (`#deep-dives`):** Eight interactive deep-dive labs covering Sections 1–6. Each lab opens with three learning goals and a short quick check to try before reading:
   - **Business Goals & FinOps (Section 1.1):** 24-hour CUD/SUD/Spot load-curve visual, Build vs. Buy vs. Modify, TCO governance, discount simulator, and 5-step rightsizing playbook.
   - **Migration Strategy (Section 1.4):** 4-phase Assess → Plan → Deploy → Optimize planner, Lift-and-Shift vs. Replatform vs. Refactor vs. Strangler Fig matrix, cutover waves, and data transfer thresholds.
   - **HA, DR & Latency (Section 1.2):** Interactive RTO/RPO failover simulator, Cold/Warm/Hot/Active-Active cost vs. speed map, zonal/regional/multi-regional failover, and Cloud Run/MIG elasticity.
@@ -17,7 +17,7 @@ Interactive study guide covering the [Google Cloud Professional Cloud Architect 
   - **CI/CD, Migrations & Implementation (Sections 4 & 5):** Progressive delivery traffic visualizer (Canary, Blue/Green, Rolling) and DMS/Datastream/Transfer tooling matrix.
   - **SRE & Well-Architected Operations (Sections 6.1 & 6.2):** Interactive SLO & error budget burn calculator and Cloud Operations suite matrix.
 - **Wizards & Matrices (`#wizards`):** Interactive branching pickers for Databases & Storage, Compute, and Hybrid Networking & Security with live visual path trails, 4 case-study presets, and responsive comparison tables.
-- **Case Studies (`#cases`):** Existing environment and business/technical requirements paraphrased from Google's official v6.1 case studies (with links to the PDFs), plus study-note stacks and exam traps for **Altostrat Media**, **Cymbal Retail**, **EHR Healthcare**, and **KnightMotives Automotive**.
+- **Case Studies (`#cases`):** Bulleted environment and business/technical needs paraphrased from Google's official v6.1 case studies (with links to the PDFs), plus "Most likely tested" and "Watch out" study notes for **Altostrat Media**, **Cymbal Retail**, **EHR Healthcare**, and **KnightMotives Automotive**.
 - **Contrast Flashcards (`#flashcards`):** 16 high-yield `A vs. B` contrast cards with flip-to-reveal and persisted `Needs Review / Mastered` tracking.
 - **Practice Scenarios (`#practice`):** Eight cross-domain multiple-choice architecture scenarios with immediate explanations and live score tracking.
 - **Per-Page Quick Cheat Sheets & Recall Mode:** Every view and deep-dive lab includes a collapsible Quick Cheat Sheet with **Recall Mode (Blur)** row-by-row self-testing, **Copy Markdown**, and **Print** actions.
