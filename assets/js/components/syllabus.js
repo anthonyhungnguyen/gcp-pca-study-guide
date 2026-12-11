@@ -38,10 +38,10 @@ export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <label class="flex items-center gap-2.5 flex-1 min-w-0">
             <span class="text-xs font-semibold text-[var(--muted-foreground)] shrink-0">Filter topics:</span>
-            <input id="topic-filter" type="search" placeholder="e.g. Spanner, KMS, Interconnect, SLO, Gemini..." class="w-full max-w-md px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)]" />
+            <input id="topic-filter" type="search" placeholder="e.g. Spanner, KMS, Interconnect, SLO, Gemini..." class="w-full max-w-md px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)] placeholder:text-[var(--placeholder)]" />
           </label>
           <div class="flex items-center gap-2.5 shrink-0">
-            <span id="filter-count" class="text-xs text-[var(--muted-foreground)] tabular-nums hidden"></span>
+            <span id="filter-count" class="text-xs text-[var(--muted-foreground)] tabular-nums" aria-live="polite" aria-atomic="true"></span>
             <button type="button" commandfor="sections-accordion" command="--toggle-all" aria-expanded="false" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">
               <span class="label-expand">Expand all</span>
               <span class="label-collapse">Collapse all</span>
@@ -95,6 +95,8 @@ export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
         const span = document.createElement("span");
         span.className = "prose-measure flex-1 min-w-0";
         span.innerHTML = `<strong class="text-[var(--foreground)]">${topic.title}:</strong> <span class="text-[var(--muted-foreground)]">${topic.detail}</span>`;
+        // Filter on topic title + detail only (not on button labels such as "Deep Dive").
+        label.dataset.search = span.textContent.toLowerCase();
 
         if (topic.deepDiveId) {
           const jumpBtn = document.createElement("button");
@@ -157,7 +159,7 @@ export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
       const items = Array.from(card.querySelectorAll(".topic-item"));
       let cardMatches = 0;
       for (const item of items) {
-        const match = !q || item.textContent.toLowerCase().includes(q);
+        const match = !q || (item.dataset.search || "").includes(q);
         item.classList.toggle("hidden", !match);
         if (match) {
           cardMatches++;
@@ -168,12 +170,9 @@ export function mountSyllabus(container, { onProgressChange, onOpenDeepDive }) {
       if (q.length > 0 && cardMatches > 0) card.open = true;
     }
 
-    if (q.length > 0) {
-      filterCount.textContent = `${visibleCount} match${visibleCount === 1 ? "" : "es"}`;
-      filterCount.classList.remove("hidden");
-    } else {
-      filterCount.classList.add("hidden");
-    }
+    filterCount.textContent = q.length > 0
+      ? `${visibleCount} match${visibleCount === 1 ? "" : "es"}`
+      : "";
   });
 
   const checkboxes = Array.from(container.querySelectorAll(".topic-check"));

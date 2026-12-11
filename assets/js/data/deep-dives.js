@@ -9,7 +9,7 @@ export const DEEP_DIVES = [
   {
     id: "migration",
     title: "Migration Strategy",
-    sectionRef: "Section 1.1",
+    sectionRef: "Section 1.4",
     status: "active",
     summary: "Assess → Plan → Deploy → Optimize, Lift-and-Shift vs. Replatform vs. Refactor vs. Strangler Fig, cutover waves, and data transfer thresholds."
   },
@@ -23,7 +23,7 @@ export const DEEP_DIVES = [
   {
     id: "compute",
     title: "Compute Selection",
-    sectionRef: "Section 1.2",
+    sectionRef: "Section 1.3",
     status: "active",
     summary: "Compute Engine, GKE Autopilot vs. Standard, Cloud Run, Cloud Run Functions, and Cloud Batch selection trade-offs."
   },
@@ -51,7 +51,7 @@ export const DEEP_DIVES = [
   {
     id: "sre",
     title: "SRE & Well-Architected Operations",
-    sectionRef: "Section 6.1",
+    sectionRef: "Sections 6.1 & 6.2",
     status: "active",
     summary: "SLIs, SLOs, error budgets, Cloud Operations suite, log sinks/exclusions, and blameless postmortems."
   }

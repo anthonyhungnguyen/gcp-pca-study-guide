@@ -60,6 +60,10 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   copyBtn.className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer";
   copyBtn.textContent = "Copy Markdown";
 
+  const copyStatus = document.createElement("span");
+  copyStatus.className = "sr-only";
+  copyStatus.setAttribute("aria-live", "polite");
+
   const recallBtn = document.createElement("button");
   recallBtn.type = "button";
   recallBtn.setAttribute("aria-pressed", "false");
@@ -93,8 +97,10 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
       ta.remove();
     }
     copyBtn.textContent = copied ? "Copied!" : "Copy failed";
+    copyStatus.textContent = copied ? "Cheat sheet copied to clipboard as Markdown." : "Copy failed.";
     setTimeout(() => {
       copyBtn.textContent = "Copy Markdown";
+      copyStatus.textContent = "";
     }, 1800);
   });
 
@@ -104,7 +110,7 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   printBtn.textContent = "Print";
   printBtn.addEventListener("click", () => window.print());
 
-  btnGroup.append(recallBtn, copyBtn, printBtn);
+  btnGroup.append(recallBtn, copyBtn, printBtn, copyStatus);
   actionRow.append(hint, btnGroup);
 
   const listWrap = document.createElement("div");
@@ -121,7 +127,35 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   headerRow.append(hLeft, hRight);
   listWrap.appendChild(headerRow);
 
+  // Each answer cell becomes a keyboard-operable toggle while Recall Mode is on. Blurred
+  // answer text is hidden from assistive tech until revealed, so screen-reader users get
+  // the same self-test as sighted users.
   const answerCells = [];
+  let recallOn = false;
+
+  function setCellState(cell, { blurred, revealed }) {
+    const { answerEl, hintEl } = cell;
+    const hidden = blurred && !revealed;
+    answerEl.classList.toggle("cheat-blurred", blurred);
+    answerEl.classList.toggle("revealed", blurred && revealed);
+    if (hidden) answerEl.setAttribute("aria-hidden", "true");
+    else answerEl.removeAttribute("aria-hidden");
+    hintEl.textContent = hidden ? "Answer hidden. Press Enter or Space to reveal." : "";
+
+    if (blurred) {
+      cell.el.setAttribute("role", "button");
+      cell.el.tabIndex = 0;
+      cell.el.setAttribute("aria-expanded", String(revealed));
+      cell.el.classList.add("cursor-pointer");
+    } else {
+      cell.el.removeAttribute("role");
+      cell.el.removeAttribute("tabindex");
+      cell.el.removeAttribute("aria-expanded");
+      cell.el.classList.remove("cursor-pointer");
+    }
+    cell.revealed = revealed;
+  }
+
   for (const [left, right] of sheet.rows) {
     const rowEl = document.createElement("div");
     rowEl.className = "grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 py-2.5 text-sm";
@@ -131,14 +165,28 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
     colLeft.textContent = left;
 
     const colRight = document.createElement("div");
-    colRight.className = "sm:col-span-8 text-[var(--muted-foreground)]";
-    colRight.textContent = right;
-    colRight.addEventListener("click", () => {
-      if (colRight.classList.contains("cheat-blurred")) {
-        colRight.classList.toggle("revealed");
+    colRight.className = "sm:col-span-8 text-[var(--muted-foreground)] rounded";
+
+    const answerEl = document.createElement("span");
+    answerEl.textContent = right;
+    const hintEl = document.createElement("span");
+    hintEl.className = "sr-only";
+    colRight.append(answerEl, hintEl);
+
+    const cell = { el: colRight, answerEl, hintEl, revealed: false };
+    const toggleReveal = () => {
+      if (!recallOn) return;
+      setCellState(cell, { blurred: true, revealed: !cell.revealed });
+    };
+    colRight.addEventListener("click", toggleReveal);
+    colRight.addEventListener("keydown", (event) => {
+      if (!recallOn) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleReveal();
       }
     });
-    answerCells.push(colRight);
+    answerCells.push(cell);
 
     rowEl.append(colLeft, colRight);
     listWrap.appendChild(rowEl);
@@ -151,9 +199,9 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
     recallBtn.style.color = next ? "var(--primary-foreground)" : "var(--secondary-foreground)";
     recallBtn.style.borderColor = next ? "var(--primary)" : "var(--border)";
     recallBtn.textContent = next ? "Recall Mode: On (Click row)" : "Recall Mode (Blur)";
+    recallOn = next;
     for (const cell of answerCells) {
-      cell.classList.remove("revealed");
-      cell.classList.toggle("cheat-blurred", next);
+      setCellState(cell, { blurred: next, revealed: false });
     }
   });
 

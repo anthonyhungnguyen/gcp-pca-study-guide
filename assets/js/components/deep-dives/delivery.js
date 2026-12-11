@@ -52,7 +52,7 @@ export function renderDeliveryDeepDive(target) {
         <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 pb-3 border-b border-[var(--card-border)] text-xs">
           <label class="flex items-center gap-2 min-w-0">
             <span class="font-semibold text-[var(--muted-foreground)]">Deployment Strategy:</span>
-            <select id="delivery-strategy" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="delivery-strategy" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="canary">Canary (Cloud Deploy / Load Balancer Split)</option>
               <option value="bluegreen">Blue/Green (Instant Cutover)</option>
               <option value="rolling">Rolling Update (MIG / K8s Deployment)</option>
@@ -69,7 +69,7 @@ export function renderDeliveryDeepDive(target) {
           <svg id="delivery-rollout-svg" viewBox="0 0 680 190" class="w-full min-w-[520px] h-auto" role="img" aria-label="Deployment traffic split between stable v1 and new v2"></svg>
         </div>
 
-        <div id="delivery-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="delivery-metrics" aria-live="polite" aria-atomic="true" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </section>
 
       <!-- 3. Migration Tooling & API Rules -->

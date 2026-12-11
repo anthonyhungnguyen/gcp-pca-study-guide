@@ -10,7 +10,7 @@ export function renderComputeDeepDive(target) {
       <!-- 1. Page Header & Key Facts Strip -->
       <header class="space-y-5 border-b border-[var(--card-border)] pb-6">
         <div class="space-y-2">
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Compute Selection (Section 1.2)</h1>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Compute Selection (Section 1.3)</h1>
           <p class="prose-measure text-[var(--muted-foreground)]">
             <strong>The Big Idea:</strong> Always pick the highest-abstraction GCP compute service that satisfies your OS control, Kubernetes API, timeout, and GPU/licensing constraints—paying only for control you genuinely need.
           </p>
@@ -52,7 +52,7 @@ export function renderComputeDeepDive(target) {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <label class="space-y-1 block">
             <span class="font-semibold text-[var(--muted-foreground)]">Workload Shape</span>
-            <select id="cmp-workload" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="cmp-workload" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="http-api" selected>Stateless HTTP / gRPC Container API</option>
               <option value="event-glue">Lightweight Pub/Sub or Storage Event Hook</option>
               <option value="microservices">Multi-Service Kubernetes Platform</option>
@@ -62,7 +62,7 @@ export function renderComputeDeepDive(target) {
           </label>
           <label class="space-y-1 block">
             <span class="font-semibold text-[var(--muted-foreground)]">Control vs. Ops Priority</span>
-            <select id="cmp-ops" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="cmp-ops" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="minimal" selected>Minimal Ops (No Node or Cluster Patching)</option>
               <option value="k8s-managed">Kubernetes API Without Node Management</option>
               <option value="full-control">Privileged DaemonSets, Kernel, or Full OS</option>
@@ -70,7 +70,7 @@ export function renderComputeDeepDive(target) {
           </label>
           <label class="space-y-1 block">
             <span class="font-semibold text-[var(--muted-foreground)]">Runtime &amp; Traffic Profile</span>
-            <select id="cmp-traffic" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="cmp-traffic" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="bursty" selected>Spiky / Idle Overnight (Scale-to-Zero)</option>
               <option value="steady">Steady 24/7 Production Service Traffic</option>
               <option value="long-batch">Hours–Days Job Queue / Spot Fault-Tolerant</option>
@@ -82,7 +82,7 @@ export function renderComputeDeepDive(target) {
           <svg id="compute-matcher-svg" viewBox="0 0 700 220" class="w-full min-w-[560px] h-auto" role="img" aria-label="GCP compute abstraction ladder highlighting recommended platform"></svg>
         </div>
 
-        <dl id="compute-diagnosis" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[var(--card-border)]"></dl>
+        <dl id="compute-diagnosis" aria-live="polite" aria-atomic="true" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[var(--card-border)]"></dl>
       </section>
 
       <!-- 3. Visual Memory Map: Control vs Operational Simplicity -->
@@ -130,7 +130,7 @@ export function renderComputeDeepDive(target) {
               Serverless execution splits by interface, request concurrency, and job duration:
             </p>
             <ul class="space-y-2 text-[var(--muted-foreground)] list-disc list-inside">
-              <li><strong class="text-[var(--foreground)]">Cloud Run (Services &amp; Jobs):</strong> Bring any OCI container; HTTP requests handle concurrent requests up to 60 min (set <code class="px-1 py-0.5 rounded bg-[var(--muted)]">min-instances &gt;= 1</code> to avoid cold starts); Cloud Run Jobs run containerized tasks up to 24 hours.</li>
+              <li><strong class="text-[var(--foreground)]">Cloud Run (Services &amp; Jobs):</strong> Bring any OCI container; HTTP requests handle concurrent requests up to 60 min (set <code class="px-1 py-0.5 rounded bg-[var(--secondary)]">min-instances &gt;= 1</code> to avoid cold starts); Cloud Run Jobs run containerized tasks up to 24 hours.</li>
               <li><strong class="text-[var(--foreground)]">Cloud Run Functions (2nd gen):</strong> Built on Cloud Run infrastructure for single-purpose event glue (Pub/Sub, Cloud Storage, Eventarc) without managing a Dockerfile (HTTP up to 60 min; event triggers up to 9 min).</li>
               <li><strong class="text-[var(--foreground)]">Cloud Batch:</strong> Managed batch scheduler for HPC/MPI, multi-GPU nodes, massive Spot VM task arrays, and multi-day jobs—auto-provisions VMs per job and deletes them when the queue empties.</li>
             </ul>
@@ -145,7 +145,7 @@ export function renderComputeDeepDive(target) {
             <h2 class="text-lg font-bold">Quick Recall Check: Compute Selection</h2>
             <p class="text-sm text-[var(--muted-foreground)]">Test yourself on PCA compute trade-offs without looking back.</p>
           </div>
-          <span id="compute-quiz-score" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--muted)] text-[var(--foreground)]">Score: 0 / ${COMPUTE_QUESTIONS.length}</span>
+          <span id="compute-quiz-score" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">Score: 0 / ${COMPUTE_QUESTIONS.length}</span>
         </div>
         <div id="compute-quiz-container" class="space-y-4"></div>
       </section>

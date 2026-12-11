@@ -2,21 +2,35 @@ const PROGRESS_KEY = "pca_study_guide_progress_v1";
 const THEME_KEY = "pca_study_guide_theme_v1";
 const FLASHCARDS_KEY = "pca_study_guide_flashcards_v1";
 
-export function loadProgress() {
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function loadObject(key) {
   try {
-    const raw = localStorage.getItem(PROGRESS_KEY);
-    return raw ? JSON.parse(raw) : {};
+    const raw = localStorage.getItem(key);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return isPlainObject(parsed) ? parsed : {};
   } catch {
     return {};
   }
 }
 
-export function saveProgress(state) {
+function saveObject(key, state) {
   try {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(state));
+    localStorage.setItem(key, JSON.stringify(state));
   } catch {
-    // Ignore storage restrictions
+    // Ignore storage restrictions (private mode, quota)
   }
+}
+
+export function loadProgress() {
+  return loadObject(PROGRESS_KEY);
+}
+
+export function saveProgress(state) {
+  saveObject(PROGRESS_KEY, state);
 }
 
 export function clearProgress() {
@@ -41,20 +55,11 @@ export function saveTheme(theme) {
 }
 
 export function loadFlashcards() {
-  try {
-    const raw = localStorage.getItem(FLASHCARDS_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
-  }
+  return loadObject(FLASHCARDS_KEY);
 }
 
 export function saveFlashcards(state) {
-  try {
-    localStorage.setItem(FLASHCARDS_KEY, JSON.stringify(state));
-  } catch {
-    // Ignore storage restrictions
-  }
+  saveObject(FLASHCARDS_KEY, state);
 }
 
 export function clearFlashcards() {

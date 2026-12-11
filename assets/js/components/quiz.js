@@ -1,4 +1,11 @@
+const letter = (idx) => String.fromCharCode(65 + idx);
+
 export function renderQuizList({ container, scoreEl, questions, answersState }) {
+  if (scoreEl) {
+    scoreEl.setAttribute("aria-live", "polite");
+    scoreEl.setAttribute("aria-atomic", "true");
+  }
+
   function updateScore() {
     if (!scoreEl) return;
     const correct = answersState.reduce((acc, ans, idx) => acc + (ans === questions[idx].answer ? 1 : 0), 0);
@@ -24,26 +31,53 @@ export function renderQuizList({ container, scoreEl, questions, answersState }) 
 
     const promptEl = document.createElement("p");
     promptEl.className = "prose-measure font-medium text-[var(--foreground)]";
+    promptEl.id = `${container.id || "quiz"}-q${qIdx}-prompt`;
     promptEl.textContent = q.prompt;
 
     const optionsList = document.createElement("div");
     optionsList.className = "space-y-2 max-w-[70ch]";
+    optionsList.setAttribute("role", "group");
+    optionsList.setAttribute("aria-labelledby", promptEl.id);
 
+    // Feedback is a polite live region so the result is announced without moving focus.
     const feedback = document.createElement("div");
-    feedback.className = "hidden max-w-[70ch] text-sm p-3.5 rounded-lg border bg-[var(--sidebar)]";
+    feedback.className = "max-w-[70ch] text-sm rounded-lg";
+    feedback.setAttribute("aria-live", "polite");
+    feedback.setAttribute("aria-atomic", "true");
 
+    const optionButtons = [];
+
+    // Locks the question after the first answer and marks correct/incorrect with text and
+    // an icon, not color alone. Options use aria-disabled (not disabled) so keyboard focus
+    // stays on the chosen option instead of falling back to <body>.
     function applyFeedback(optIdx) {
       const isCorrect = optIdx === q.answer;
-      Array.from(optionsList.children).forEach((child, cIdx) => {
-        child.style.borderColor = "";
+      optionButtons.forEach(({ btn, markEl, srEl }, cIdx) => {
+        btn.setAttribute("aria-disabled", "true");
+        btn.classList.remove("cursor-pointer", "hover:bg-[var(--sidebar)]");
+        btn.classList.add("cursor-default");
+        btn.style.borderColor = "";
+        btn.style.borderWidth = "";
+        markEl.textContent = "";
+        srEl.textContent = "";
         if (cIdx === q.answer) {
-          child.style.borderColor = "var(--success)";
-        } else if (cIdx === optIdx && !isCorrect) {
-          child.style.borderColor = "var(--error)";
+          btn.style.borderColor = "var(--success)";
+          btn.style.borderWidth = "2px";
+          markEl.textContent = "✓";
+          markEl.style.color = "var(--success)";
+          srEl.textContent = cIdx === optIdx ? " (your answer, correct)" : " (correct answer)";
+        } else if (cIdx === optIdx) {
+          btn.style.borderColor = "var(--error)";
+          btn.style.borderWidth = "2px";
+          markEl.textContent = "✗";
+          markEl.style.color = "var(--error)";
+          srEl.textContent = " (your answer, incorrect)";
+        } else {
+          btn.style.opacity = "0.75";
         }
       });
 
-      feedback.classList.remove("hidden");
+      feedback.className = "max-w-[70ch] text-sm p-3.5 rounded-lg border bg-[var(--sidebar)]";
       feedback.style.borderColor = isCorrect ? "var(--success)" : "var(--error)";
       feedback.innerHTML = "";
 
@@ -51,8 +85,8 @@ export function renderQuizList({ container, scoreEl, questions, answersState }) 
       status.className = "font-semibold mb-1";
       status.style.color = isCorrect ? "var(--success)" : "var(--error)";
       status.textContent = isCorrect
-        ? "Correct!"
-        : `Not quite — Correct answer is ${String.fromCharCode(65 + q.answer)}.`;
+        ? `✓ Correct! The answer is ${letter(q.answer)}.`
+        : `✗ Not quite. You chose ${letter(optIdx)}; the correct answer is ${letter(q.answer)}.`;
 
       const rationale = document.createElement("div");
       rationale.className = "text-[var(--foreground)]";
@@ -67,18 +101,29 @@ export function renderQuizList({ container, scoreEl, questions, answersState }) 
 
       const letterEl = document.createElement("span");
       letterEl.className = "font-semibold text-[var(--muted-foreground)] shrink-0";
-      letterEl.textContent = `${String.fromCharCode(65 + optIdx)}.`;
+      letterEl.textContent = `${letter(optIdx)}.`;
 
       const textEl = document.createElement("span");
+      textEl.className = "flex-1";
       textEl.textContent = optText;
-      btn.append(letterEl, textEl);
+
+      const srEl = document.createElement("span");
+      srEl.className = "sr-only";
+
+      const markEl = document.createElement("span");
+      markEl.className = "font-bold shrink-0";
+      markEl.setAttribute("aria-hidden", "true");
+
+      btn.append(letterEl, textEl, srEl, markEl);
 
       btn.addEventListener("click", () => {
+        if (answersState[qIdx] !== null && answersState[qIdx] !== undefined) return;
         answersState[qIdx] = optIdx;
         applyFeedback(optIdx);
         updateScore();
       });
 
+      optionButtons.push({ btn, markEl, srEl });
       optionsList.appendChild(btn);
     });
 

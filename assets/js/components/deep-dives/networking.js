@@ -52,7 +52,7 @@ export function renderNetworkingDeepDive(target) {
         <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 pb-3 border-b border-[var(--card-border)] text-xs">
           <label class="flex items-center gap-2 min-w-0">
             <span class="font-semibold text-[var(--muted-foreground)]">Hybrid Link:</span>
-            <select id="net-link-select" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="net-link-select" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="dedicated">Dedicated Interconnect (10/100 Gbps)</option>
               <option value="partner">Partner Interconnect (Carrier L2/L3)</option>
               <option value="vpn">HA Cloud VPN (IPsec Internet)</option>
@@ -60,7 +60,7 @@ export function renderNetworkingDeepDive(target) {
           </label>
           <label class="flex items-center gap-2 min-w-0">
             <span class="font-semibold text-[var(--muted-foreground)]">Multi-VPC Pattern:</span>
-            <select id="net-vpc-select" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="net-vpc-select" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="shared">Shared VPC (Single Org)</option>
               <option value="peering">VPC Network Peering</option>
               <option value="ncc">Network Connectivity Center (NCC)</option>
@@ -76,7 +76,7 @@ export function renderNetworkingDeepDive(target) {
           <svg id="net-topology-svg" viewBox="0 0 720 230" class="w-full min-w-[560px] h-auto" role="img" aria-label="Hybrid networking and multi-VPC topology diagram"></svg>
         </div>
 
-        <div id="net-diagnosis" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="net-diagnosis" aria-live="polite" aria-atomic="true" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </section>
 
       <!-- 3. Comparison Matrix & Core Rules -->

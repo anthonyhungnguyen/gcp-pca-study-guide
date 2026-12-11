@@ -74,7 +74,7 @@ export const WIZARD_TREES = {
         service: "Cloud Bigtable",
         why: "Handles millions of writes/sec at sub-10ms latency for append-heavy IoT telemetry, time-series, and AdTech workloads.",
         distractor: "Cloud SQL or Firestore — cannot sustain millions of concurrent time-series writes/sec without hotspotting or massive cost.",
-        signals: "IoT telemetry, time-series, sub-10ms at massive QPS, HBase API, KnightMotives"
+        signals: "IoT telemetry, time-series, sub-10ms at massive QPS, HBase API"
       },
       leaf_firestore: {
         service: "Firestore",
@@ -127,7 +127,7 @@ export const WIZARD_TREES = {
         service: "Cloud Batch (+ Spot VMs)",
         why: "Fully managed batch scheduler that provisions and tears down VMs per job—pair with Spot VMs for 60%–91% savings on checkpointed transcoding or HPC.",
         distractor: "Always-on GKE Standard cluster — wastes money keeping idle nodes running between batch bursts.",
-        signals: "video transcoding, HPC, parallel batch, Spot VMs, Altostrat Media"
+        signals: "video transcoding, HPC, parallel batch, Spot VMs"
       },
       leaf_functions: {
         service: "Cloud Run Functions",
@@ -187,7 +187,7 @@ export const WIZARD_TREES = {
         service: "Dedicated Interconnect",
         why: "Direct physical 10/100 Gbps fiber at a Google colocation facility delivers lowest latency, private RFC 1918 routing, and reduced Cloud egress fees.",
         distractor: "HA Cloud VPN — traverses the public internet and caps out at ~3 Gbps per tunnel.",
-        signals: "10/100 Gbps, Google colocation facility, PHI/PCI off public internet, EHR Healthcare"
+        signals: "10/100 Gbps, Google colocation facility, PHI/PCI off public internet, EHR Healthcare (secure on-prem link)"
       },
       leaf_part_interconnect: {
         service: "Partner Interconnect",
@@ -230,8 +230,8 @@ export const WIZARD_TREES = {
 };
 
 export const WIZARD_PRESETS = {
-  cymbal: { label: "Cymbal Retail Inventory → Spanner", domain: "db", path: ["q1", "q2", "q3"], leaf: "leaf_spanner" },
-  knight: { label: "KnightMotives Telemetry → Bigtable", domain: "db", path: ["q1", "q2", "q4"], leaf: "leaf_bigtable" },
-  altostrat: { label: "Altostrat Transcoding → Cloud Batch + Spot", domain: "compute", path: ["c1"], leaf: "leaf_batch" },
-  ehr: { label: "EHR HIPAA Perimeter → VPC-SC", domain: "netsec", path: ["n1", "n3"], leaf: "leaf_vpcsc" }
+  cymbal: { label: "Cymbal MySQL / SQL Server catalog DBs → Cloud SQL", domain: "db", path: ["q1", "q2", "q3"], leaf: "leaf_cloudsql" },
+  knight: { label: "KnightMotives siloed data → BigQuery platform", domain: "db", path: ["q1"], leaf: "leaf_bigquery" },
+  altostrat: { label: "Altostrat media library → Cloud Storage (Autoclass)", domain: "db", path: ["q1"], leaf: "leaf_gcs" },
+  ehr: { label: "EHR secure on-prem link → Dedicated Interconnect", domain: "netsec", path: ["n1", "n2"], leaf: "leaf_ded_interconnect" }
 };

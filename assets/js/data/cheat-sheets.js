@@ -4,12 +4,12 @@ export const CHEAT_SHEETS = {
     leftHeader: "Exam Section",
     rightHeader: "Weight & Core Focus",
     rows: [
-      ["Section 1: Designing & Planning Architecture", "~24–25% — Build/Buy/Modify, FinOps (CUD/SUD/Spot), HA/DR (RTO/RPO), Compute/DB/Network selection, Vertex AI / GenAI."],
-      ["Section 2: Managing & Provisioning Infra", "~15–17.5% — Dedicated/Partner Interconnect, HA VPN, Cloud Router, PSC, Storage lifecycle, MIGs, Terraform / Infra Manager."],
-      ["Section 3: Designing for Security & Compliance", "~17.5% — Org hierarchy, IAM + WIF, VPC-SC, Cloud KMS (CMEK/EKM/CSEK), Cloud Armor, IAP, DLP, Model Armor, HIPAA/PCI."],
-      ["Section 4: Optimizing Technical & Business Processes", "~15–18% — Cloud Build, Cloud Deploy (canary/blue-green), load/chaos/DR testing, FinOps governance, BIA."],
-      ["Section 5: Managing Implementation", "~11–12.5% — Apigee vs. API Gateway, DMS/Datastream/Migrate to VMs, gcloud CLI, Gemini Cloud Assist, Support/TAM."],
-      ["Section 6: Operations Excellence", "~12.5–14% — Well-Architected Operational Excellence, Cloud Monitoring/Logging/Trace/Profiler, SLIs/SLOs/Error Budgets."]
+      ["Section 1: Designing & Planning Architecture", "~25% — Business & technical requirements, Well-Architected Framework, HA/DR & backup, network/storage/compute & AI design, migration planning (Migration Center), future improvements."],
+      ["Section 2: Managing & Provisioning Infra", "~17.5% — Hybrid/multicloud networking, storage & compute configuration (Spot, serverless, VMware Engine), Agent Platform / Vertex AI ML workflows, prebuilt AI APIs & Model Garden."],
+      ["Section 3: Designing for Security & Compliance", "~17.5% — IAM & hierarchy, separation of duties, VPC-SC, CMEK, IAP / Chrome Enterprise Premium / WIF, supply chain, Model Armor & Sensitive Data Protection, compliance & audit logs."],
+      ["Section 4: Optimizing Technical & Business Processes", "~15% — SDLC, CI/CD, testing & validation, RCA, service catalog, DR; stakeholder & change management, skills readiness, CapEx/OpEx cost optimization."],
+      ["Section 5: Managing Implementation", "~12.5% — Advising teams (deployment, Apigee, testing, migration tooling, Gemini Cloud Assist); programmatic access (Cloud Shell, Cloud Code, gcloud/bq, emulators, Terraform, client libraries)."],
+      ["Section 6: Operations Excellence", "~12.5% — Well-Architected operational excellence, observability (monitoring, logging, profiling, alerting), release management, support, quality control, chaos/load/penetration testing."]
     ],
     traps: [
       "Case studies (Altostrat, Cymbal, EHR, KnightMotives) account for ~20–30% of questions—match every answer to their stated constraints.",
@@ -22,9 +22,9 @@ export const CHEAT_SHEETS = {
     leftHeader: "Pricing / FinOps Mechanism",
     rightHeader: "When to Pick & Key Rule",
     rows: [
-      ["Sustained Use Discounts (SUDs)", "Automatic up to ~30% off for N1/N2/N2D/C2/M1/M2 running most of the month. Zero commitment; excludes E2 & Spot."],
-      ["Compute Flexible CUDs (Spend-based)", "$/hr commitment (~28% 1-yr / ~46% 3-yr). Automatically pools across billing account, regions, VM families, GKE & Cloud Run."],
-      ["Resource-based CUDs", "Up to ~57% off (~70% M-series) locked to 1 region & family. Enable Discount Sharing to pool across projects."],
+      ["Sustained Use Discounts (SUDs)", "Automatic, no commitment: up to 30% for N1/M1/M2 and up to 20% for N2/N2D/C2 running most of the month. Excludes E2 & Spot."],
+      ["Compute Flexible CUDs (Spend-based)", "$/hr commitment (~28% 1-yr / ~46% 3-yr for most families; G2 21%/43%, request-based Cloud Run 17%). Automatically pools across billing account, regions, VM families, GKE & Cloud Run."],
+      ["Resource-based CUDs", "Up to 55% off (70% for memory-optimized) locked to 1 region & family. Enable Discount Sharing to pool across projects."],
       ["G2 GPU VMs (NVIDIA L4)", "Eligible for both! Resource-based CUDs require mandatory attached reservations; Flexible CUDs cover G2 without reservations."],
       ["Spot VMs", "60%–91% off excess capacity with 30-sec preemption notice and no SLA. Best for Cloud Batch, transcoding, HPC, CI runners."],
       ["Build vs. Buy vs. Modify", "Buy = non-differentiating (Managed/SaaS); Modify = replatform/RAG/BYOL Sole-Tenant Nodes; Build = core competitive IP."]
@@ -71,7 +71,7 @@ export const CHEAT_SHEETS = {
     ]
   },
   compute: {
-    title: "Compute Selection (Section 1.2)",
+    title: "Compute Selection (Section 1.3)",
     leftHeader: "Workload Cue / Constraint",
     rightHeader: "Winning GCP Compute & Why",
     rows: [
@@ -150,7 +150,7 @@ export const CHEAT_SHEETS = {
       ["SLI / SLO / SLA / Error Budget", "SLI = measured ratio; SLO = internal target; SLA = external contract (looser than SLO); Error Budget = 100% − SLO."],
       ["30-Day Error Budget Math", "99% = 432 min • 99.5% = 216 min • 99.9% = 43.2 min • 99.95% = 21.6 min • 99.99% = 4.32 min • 99.999% = 26 sec."],
       ["Cloud Monitoring", "Dashboards, uptime checks, MQL/PromQL, and multi-window SLO error-budget burn-rate alerts."],
-      ["Cloud Logging", "Log Router Sinks (archive to GCS/BigQuery/PubSub) + Exclusion Filters on _Default bucket to drop noisy debug logs."],
+      ["Cloud Logging", "Log Router Sinks (archive to GCS/BigQuery/PubSub) + exclusion filters on the _Default sink to drop noisy debug logs."],
       ["Cloud Trace vs. Cloud Profiler", "Cloud Trace isolates slow microservice hops (p99 latency); Cloud Profiler finds hot CPU/heap code inside a process (<0.5% overhead)."],
       ["Error Reporting", "Automatically groups unhandled exceptions and stack traces across GKE, Cloud Run, and App Engine."]
     ],
@@ -183,17 +183,17 @@ export const CHEAT_SHEETS = {
   cases: {
     title: "All 4 Official Case Studies at a Glance",
     leftHeader: "Case Study & Core Focus",
-    rightHeader: "Go-To GCP Stack & #1 Exam Trap",
+    rightHeader: "Requirements, Study Stack & #1 Trap",
     rows: [
-      ["Altostrat Media (Media & Global Delivery)", "Stack: GCS (Autoclass) + Cloud CDN + Global Ext App LB + Transcoder/Cloud Batch (Spot) + Cloud KMS (CMEK) + Signed URLs. Trap: Never leave buckets public; protect DRM/IP."],
-      ["Cymbal Retail (Omnichannel & POS)", "Stack: GKE Enterprise + Interconnect/VPN + Cloud Spanner/AlloyDB + Pub/Sub + Dataflow + BigQuery + Cloud DLP. Trap: Keep POS resilient to store outages + isolate PCI scope."],
-      ["EHR Healthcare (Multi-Colo & HIPAA)", "Stack: Assured Workloads (HIPAA) + VPC-SC + CMEK + Dedicated/Partner Interconnect + Cloud SQL/AlloyDB/Spanner + Audit Logs. Trap: Enforce VPC-SC PHI perimeter & Data Access logs."],
-      ["KnightMotives Automotive (Connected Fleet)", "Stack: Pub/Sub + Dataflow + Cloud Bigtable (live telemetry) + BigQuery (R&D SQL) + Vertex AI + Apigee/mTLS. Trap: Never route millions of IoT writes/sec into Cloud SQL."]
+      ["Altostrat Media (Media · Gen AI)", "Needs: gen-AI summaries, metadata, chat & harmful-content detection; hybrid Kubernetes; storage cost; explainable AI. Study stack: Gemini/Vertex AI + Model Armor + GKE Enterprise + Cloud Storage Autoclass. Trap: extend the existing GKE/GCS/BigQuery estate."],
+      ["Cymbal Retail (Online Retail · Gen AI)", "Needs: gen-AI catalog attributes & images, conversational product discovery, human review, lower call-center & data-center costs. Study stack: Gemini + Imagen + Vertex AI Search for commerce + Contact Center AI + DMS. Trap: online-only (no stores); never auto-publish AI content."],
+      ["EHR Healthcare (Healthcare SaaS · Hybrid)", "Needs: 99.9% availability, fast insurer onboarding, multiple container environments, secure hybrid link, consistent logging/alerting, Active Directory users. Study stack: Interconnect + GKE Enterprise + DMS/Cloud SQL + Apigee + Cloud Logging/Monitoring. Trap: legacy insurer integrations stay on-premises."],
+      ["KnightMotives Automotive (Automotive · AI & Hybrid)", "Needs: AI experience across all models, reliable build-to-order & dealer tools, data monetization, EU data protection, security after breaches, hybrid modernization. Study stack: Interconnect/NCC + BigQuery + Vertex AI / AI Hypercomputer + Security Command Center + EU residency controls. Trap: not just telemetry; de-identify data before monetizing."]
     ],
     traps: [
       "Use the exam split-screen to double-check explicit numbers (RTO/RPO, latency, budget, compliance frameworks) before eliminating options.",
-      "EHR Healthcare & Cymbal Retail both heavily test encryption (CMEK), auditability, and zero-trust hybrid links.",
-      "Altostrat Media & KnightMotives heavily test decoupling spiky batch/streaming ingestion with Cloud Batch/Spot and Pub/Sub + Dataflow."
+      "EHR Healthcare & KnightMotives both stress hybrid links to on-premises sites; KnightMotives adds EU data protection and breach-driven security.",
+      "Altostrat Media & Cymbal Retail are generative-AI cases: expect Gemini/Vertex AI, Model Armor, human review and responsible-AI (explainability, harmful content) answers."
     ]
   },
   practice: {

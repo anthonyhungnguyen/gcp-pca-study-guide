@@ -53,9 +53,9 @@ export const FINOPS_DISCOUNT_TABLE = {
   headers: ["Model", "Typical Savings", "Commitment & Scope", "Eligibility & Stacking Rules", "Best PCA Workload Fit"],
   rows: [
     ["On-Demand", "0% (list price)", "None; per-second billing (1-min min)", "Applies to all Compute Engine & serverless tiers", "Short-lived spikes, PoCs, unpredictable dev/test"],
-    ["Sustained Use Discounts (SUDs)", "Up to ~30% (100% monthly run)", "Automatic per-project / billing month; no contract", "N1, N2, N2D, C2, M1, M2. Excludes E2 & Spot. Applies only to usage above CUDs.", "Uncommitted long-running workloads where capacity may change"],
-    ["Flexible CUDs (Spend-based)", "~28% (1-yr) / ~46% (3-yr)", "$/hr spend commitment; pooled across billing account", "Covers E2, N1, N2, N2D, C2, C2D, C3, C4 across regions & families", "Steady spend with evolving VM families, GKE migrations, or shifting regions"],
-    ["Resource-based CUDs", "Up to ~57% (up to ~70% on M-series)", "vCPU / RAM / GPU / Local SSD in 1 region & family (1 or 3 yr)", "Project-scoped by default—turn on Discount Sharing for billing account pooling", "Highly predictable 24/7 baseline (SAP HANA, core DBs, static prod clusters)"],
+    ["Sustained Use Discounts (SUDs)", "Up to 30% (N1/M1/M2) or 20% (N2/N2D/C2) at 100% monthly run", "Automatic per-project / billing month; no contract", "N1, N2, N2D, C2, M1, M2. Excludes E2 & Spot. Applies only to usage above CUDs.", "Uncommitted long-running workloads where capacity may change"],
+    ["Flexible CUDs (Spend-based)", "~28% (1-yr) / ~46% (3-yr) for most families; lower for some (G2 21%/43%, request-based Cloud Run 17%)", "$/hr spend commitment; pooled across billing account", "Covers E2, N1, N2, N2D, C2, C2D, C3, C4 across regions & families", "Steady spend with evolving VM families, GKE migrations, or shifting regions"],
+    ["Resource-based CUDs", "Up to 55% (up to 70% on memory-optimized M-series)", "vCPU / RAM / GPU / Local SSD in 1 region & family (1 or 3 yr)", "Project-scoped by default—turn on Discount Sharing for billing account pooling", "Highly predictable 24/7 baseline (SAP HANA, core DBs, static prod clusters)"],
     ["Spot VMs", "60%–91% off", "None; preemptible with 30-sec warning", "No SLA, no live migration, no SUD/CUD stacking", "Stateless/checkpointed batch, Cloud Batch transcoding, HPC, CI runners"]
   ]
 };

@@ -26,11 +26,19 @@ export function mountDeepDives(container) {
   const bodyEl = container.querySelector("#deep-dive-body");
 
   function selectTopic(topicId) {
-    const found = DEEP_DIVES.find((d) => d.id === topicId) || DEEP_DIVES[0];
+    const found = DEEP_DIVES.find((d) => d.id === topicId && RENDERERS[d.id]) || DEEP_DIVES[0];
     if (activeTopicId === found.id) return;
     activeTopicId = found.id;
-    const renderFn = RENDERERS[found.id] || renderFinopsDeepDive;
-    renderFn(bodyEl);
+    try {
+      RENDERERS[found.id](bodyEl);
+    } catch (err) {
+      console.error(`Failed to render deep dive "${found.id}"`, err);
+      bodyEl.innerHTML = "";
+      const h1 = document.createElement("h1");
+      h1.className = "text-2xl font-bold";
+      h1.textContent = "This lab failed to load";
+      bodyEl.appendChild(h1);
+    }
   }
 
   selectTopic("finops");

@@ -10,7 +10,7 @@ export function renderSreDeepDive(target) {
       <!-- 1. Page Header & Key Facts Strip -->
       <header class="space-y-5 border-b border-[var(--card-border)] pb-6">
         <div class="space-y-2">
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">SRE &amp; Well-Architected Operations (Section 6.1)</h1>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">SRE &amp; Well-Architected Operations (Sections 6.1 &amp; 6.2)</h1>
           <p class="prose-measure text-[var(--muted-foreground)]">
             <strong>The Big Idea:</strong> Measure user experience with SLIs, set internal SLO targets tighter than external SLAs, and use error budgets to balance release velocity against reliability.
           </p>
@@ -52,7 +52,7 @@ export function renderSreDeepDive(target) {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-3 border-b border-[var(--card-border)] text-xs">
           <label class="space-y-1 block">
             <span class="font-semibold text-[var(--muted-foreground)]">SLO Availability Target</span>
-            <select id="sre-slo-select" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="sre-slo-select" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="99.0">99.0% (2 nines)</option>
               <option value="99.5">99.5%</option>
               <option value="99.9" selected>99.9% (3 nines)</option>
@@ -63,7 +63,7 @@ export function renderSreDeepDive(target) {
           </label>
           <label class="space-y-1 block">
             <span class="font-semibold text-[var(--muted-foreground)]">Compliance Window</span>
-            <select id="sre-window-select" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="sre-window-select" class="w-full px-3 py-1.5 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="40320">28-Day Rolling (40,320 min)</option>
               <option value="43200" selected>30-Day Month (43,200 min)</option>
               <option value="525600">Annual (525,600 min)</option>
@@ -82,7 +82,7 @@ export function renderSreDeepDive(target) {
           <svg id="sre-budget-svg" viewBox="0 0 680 110" class="w-full min-w-[480px] h-auto" role="img" aria-label="SLO error budget burn gauge"></svg>
         </div>
 
-        <div id="sre-diagnosis" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="sre-diagnosis" aria-live="polite" aria-atomic="true" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </section>
 
       <!-- 3. Cloud Operations Matrix & Best Practices -->
@@ -122,30 +122,56 @@ export function renderSreDeepDive(target) {
   const svg = target.querySelector("#sre-budget-svg");
   const diagnosis = target.querySelector("#sre-diagnosis");
 
+  // Slider granularity scales with the budget so every SLO/window combination is usable:
+  // 99.999% over 30 days is only ~0.43 min, while 99.0% annual is 5,256 min.
+  function sliderStepFor(budget) {
+    if (budget < 2) return 0.01;
+    if (budget < 20) return 0.1;
+    if (budget < 200) return 1;
+    if (budget < 2000) return 5;
+    return 10;
+  }
+
+  const round = (value, digits) => Number(value.toFixed(digits));
+
+  function formatMin(value) {
+    if (value > 0 && value < 1) return `${round(value, 2)} min (${Math.round(value * 60)} s)`;
+    return `${round(value, 2).toLocaleString("en-US")} min`;
+  }
+
   function renderSreBudget() {
     const slo = Number(sloSel.value);
     const totalMin = Number(winSel.value);
-    const budgetMin = Number(((100 - slo) / 100 * totalMin).toFixed(2));
+    // Round to 3 decimals to strip floating-point noise from (100 - 99.9).
+    const budgetMin = Math.round((100 - slo) * totalMin * 10) / 1000;
 
-    const maxSlider = Math.max(30, Math.min(600, Math.ceil(budgetMin * 2.5)));
+    const step = sliderStepFor(budgetMin);
+    const stepDigits = step < 1 ? String(step).split(".")[1].length : 0;
+    const maxSlider = round(Math.ceil((budgetMin * 1.5) / step) * step, stepDigits);
+    downSlider.step = String(step);
     downSlider.max = String(maxSlider);
     if (Number(downSlider.value) > maxSlider) downSlider.value = String(maxSlider);
 
-    const downtime = Number(downSlider.value);
-    downVal.textContent = `${downtime} min`;
+    const downtime = round(Number(downSlider.value), stepDigits);
+    downVal.textContent = formatMin(downtime);
+    downSlider.setAttribute("aria-valuetext", formatMin(downtime));
 
-    const consumedPct = budgetMin === 0 ? 100 : Math.round((downtime / budgetMin) * 100);
-    const cappedPct = Math.min(100, consumedPct);
-    const remainingMin = Math.max(0, Number((budgetMin - downtime).toFixed(2)));
+    // "Exhausted" only when downtime actually reaches the budget; the displayed percentage
+    // is floored so 99.5% burned never shows as 100%.
+    const ratio = downtime / budgetMin;
+    const exhausted = downtime >= budgetMin;
+    const consumedPct = exhausted ? Math.floor(ratio * 100) : Math.min(99, Math.floor(ratio * 100));
+    const cappedPct = Math.min(100, ratio * 100);
+    const remainingMin = Math.max(0, round(budgetMin - downtime, 3));
 
     let barColor = "var(--success)";
     let policy = "Normal Velocity: Ship features & run planned experiments freely.";
-    if (consumedPct >= 100) {
+    if (exhausted) {
       barColor = "var(--error)";
       policy = "Budget Exhausted! Freeze non-critical feature launches and focus engineering on reliability fixes.";
-    } else if (consumedPct >= 75) {
+    } else if (ratio >= 0.75) {
       barColor = "var(--warning)";
-      policy = "Warning Zone (>75% burned): Tighten canary gates and review top incident drivers.";
+      policy = "Warning Zone (≥75% burned): Tighten canary gates and review top incident drivers.";
     }
 
     const svgNS = "http://www.w3.org/2000/svg";
@@ -158,7 +184,7 @@ export function renderSreDeepDive(target) {
       return el;
     };
 
-    add("text", { x: 16, y: 24, "font-size": 12, "font-weight": "700", fill: "var(--foreground)" }, `Allowed Error Budget: ${budgetMin} min (${slo}% SLO)`);
+    add("text", { x: 16, y: 24, "font-size": 12, "font-weight": "700", fill: "var(--foreground)" }, `Allowed Error Budget: ${formatMin(budgetMin)} (${slo}% SLO)`);
     add("text", { x: 664, y: 24, "text-anchor": "end", "font-size": 12, "font-weight": "700", fill: barColor }, `${consumedPct}% Burned`);
 
     const barX = 16;
@@ -167,18 +193,18 @@ export function renderSreDeepDive(target) {
     const barH = 34;
     add("rect", { x: barX, y: barY, width: barW, height: barH, rx: 8, fill: "var(--sidebar)", stroke: "var(--border)", "stroke-width": 1.5 });
     if (cappedPct > 0) {
-      add("rect", { x: barX, y: barY, width: Math.round((cappedPct / 100) * barW), height: barH, rx: 8, fill: barColor });
+      add("rect", { x: barX, y: barY, width: Math.max(1, Math.round((cappedPct / 100) * barW)), height: barH, rx: 8, fill: barColor });
     }
-    add("text", { x: 16, y: 94, "font-size": 12, fill: "var(--muted-foreground)" }, `Simulated outage: ${downtime} min  •  Remaining budget: ${remainingMin} min`);
+    add("text", { x: 16, y: 94, "font-size": 12, fill: "var(--muted-foreground)" }, `Simulated outage: ${formatMin(downtime)}  •  Remaining budget: ${formatMin(remainingMin)}`);
 
     diagnosis.innerHTML = `
       <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
         <div class="text-xs text-[var(--muted-foreground)]">Allowed Downtime</div>
-        <div class="text-base font-bold tabular-nums">${budgetMin} min</div>
+        <div class="text-base font-bold tabular-nums">${formatMin(budgetMin)}</div>
       </div>
       <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
         <div class="text-xs text-[var(--muted-foreground)]">Budget Remaining</div>
-        <div class="text-base font-bold tabular-nums" style="color: ${barColor};">${remainingMin} min</div>
+        <div class="text-base font-bold tabular-nums" style="color: ${barColor};">${formatMin(remainingMin)}</div>
       </div>
       <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs" style="color: ${barColor};">
         <strong>SRE Policy:</strong> ${policy}

@@ -52,7 +52,7 @@ export function renderSecurityDeepDive(target) {
         <div class="space-y-3 pb-3 border-b border-[var(--card-border)]">
           <label class="block space-y-1">
             <span class="text-xs font-semibold text-[var(--muted-foreground)]">Threat Scenario</span>
-            <select id="sec-threat-select" class="w-full sm:w-auto px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="sec-threat-select" class="w-full sm:w-auto px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="exfil">1. Leaked SA key tries gsutil/bq copy to attacker project</option>
               <option value="sqli">2. Public HTTP SQL injection &amp; L7 DDoS flood</option>
               <option value="ssh">3. Automated SSH brute-force against VM port 22</option>
@@ -75,7 +75,7 @@ export function renderSecurityDeepDive(target) {
           <svg id="sec-defense-svg" viewBox="0 0 720 200" class="w-full min-w-[560px] h-auto" role="img" aria-label="Defense-in-depth security evaluation diagram"></svg>
         </div>
 
-        <div id="sec-verdict" class="p-3.5 rounded-lg bg-[var(--card)] border text-sm"></div>
+        <div id="sec-verdict" aria-live="polite" aria-atomic="true" class="p-3.5 rounded-lg bg-[var(--card)] border text-sm"></div>
       </section>
 
       <!-- 2B. End-to-End Defense-in-Depth Architecture Diagram -->

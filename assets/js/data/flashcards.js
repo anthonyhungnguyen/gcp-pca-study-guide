@@ -45,14 +45,14 @@ export const CONTRAST_FLASHCARDS = [
     id: "fc-cud-flex-res",
     category: "FinOps",
     front: "Compute Flexible CUD vs. Resource-based CUD",
-    answer: "Flexible CUDs (~28% 1yr / ~46% 3yr) commit $/hr across regions, VM families, GKE, and Cloud Run. Resource-based CUDs (up to ~57%–70%) lock to 1 region & family for max savings (+ Discount Sharing).",
+    answer: "Flexible CUDs (~28% 1yr / ~46% 3yr for most general-purpose families; G2 21%/43%, request-based Cloud Run 17%) commit $/hr across regions, VM families, GKE, and Cloud Run. Resource-based CUDs (up to 55%, 70% memory-optimized) lock to 1 region & family for max savings (+ Discount Sharing).",
     trigger: "Evolving families/regions (Flexible) vs. static 24/7 baseline (Resource)"
   },
   {
     id: "fc-sud-e2",
     category: "FinOps",
     front: "Sustained Use Discounts (SUDs) vs. E2 Machine Series",
-    answer: "SUDs automatically discount N1/N2/N2D/C2/M1/M2 up to ~30% per month with no contract. E2 instances do NOT earn SUDs (they have lower baseline pricing instead), though E2 IS eligible for CUDs.",
+    answer: "SUDs automatically discount N1/M1/M2 up to 30% and N2/N2D/C2 up to 20% per month with no contract. E2 instances do NOT earn SUDs (they have lower baseline pricing instead), though E2 IS eligible for CUDs.",
     trigger: "Automatic monthly run discount (N2/C2) vs. low-cost baseline (E2)"
   },
   {

@@ -18,11 +18,6 @@ export function renderResponsiveTable(tableDef) {
 
   const table = document.createElement("table");
   table.className = "pca-table text-xs sm:text-sm";
-  const colVars = tableDef.headers
-    .slice(1)
-    .map((h, i) => `--col-${i + 2}: '${h.replace(/'/g, "\\'")}'`)
-    .join("; ");
-  table.setAttribute("style", colVars);
 
   const caption = document.createElement("caption");
   caption.id = `${tableDef.id}-caption`;
@@ -52,6 +47,8 @@ export function renderResponsiveTable(tableDef) {
       } else {
         const td = document.createElement("td");
         td.className = "px-3.5 py-2.5";
+        // Column label shown in the stacked mobile layout (see .pca-table td[data-label]).
+        td.dataset.label = tableDef.headers[idx] || "";
         td.textContent = cell;
         tr.appendChild(td);
       }
@@ -218,7 +215,9 @@ export function mountWizardsAndMatrices(container) {
     });
   }
 
-  function renderWizard() {
+  // focusStage: after a re-render that destroyed the focused control, move focus to the
+  // new step's heading so keyboard users continue from the right place.
+  function renderWizard({ focusStage = false } = {}) {
     for (const btn of wizardDomainBtns) {
       const active = btn.dataset.wizardDomain === wizardState.domain;
       btn.setAttribute("aria-pressed", String(active));
@@ -251,8 +250,10 @@ export function mountWizardsAndMatrices(container) {
       stepsBadge.textContent = `${wizardState.history.length} step${wizardState.history.length === 1 ? "" : "s"}`;
       topRow.append(badge, stepsBadge);
 
-      const title = document.createElement("div");
+      const title = document.createElement("h3");
       title.className = "text-lg font-bold text-[var(--foreground)]";
+      title.tabIndex = -1;
+      title.dataset.wizardFocus = "";
       title.textContent = node.service;
 
       const whyP = document.createElement("p");
@@ -270,8 +271,10 @@ export function mountWizardsAndMatrices(container) {
       card.append(topRow, title, whyP, distP, sigDiv);
       wizardStage.appendChild(card);
     } else {
-      const qHeading = document.createElement("div");
+      const qHeading = document.createElement("h3");
       qHeading.className = "text-base font-semibold text-[var(--foreground)]";
+      qHeading.tabIndex = -1;
+      qHeading.dataset.wizardFocus = "";
       qHeading.textContent = `Step ${wizardState.history.length + 1}: ${node.question}`;
       wizardStage.appendChild(qHeading);
 
@@ -293,11 +296,16 @@ export function mountWizardsAndMatrices(container) {
         btn.append(lbl, hint);
         btn.addEventListener("click", () => {
           wizardState.history.push({ nodeId, choiceLabel: ch.label, next: ch.next });
-          renderWizard();
+          renderWizard({ focusStage: true });
         });
         grid.appendChild(btn);
       }
       wizardStage.appendChild(grid);
+    }
+
+    if (focusStage) {
+      const target = wizardStage.querySelector("[data-wizard-focus]");
+      if (target) target.focus();
     }
   }
 
@@ -311,7 +319,8 @@ export function mountWizardsAndMatrices(container) {
   wizardBackBtn.addEventListener("click", () => {
     if (wizardState.history.length > 0) {
       wizardState.history.pop();
-      renderWizard();
+      // Back becomes disabled at the first step; move focus into the stage in that case.
+      renderWizard({ focusStage: wizardState.history.length === 0 });
     }
   });
 

@@ -19,17 +19,17 @@ export function renderFinopsDeepDive(target) {
         <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-[var(--card-border)]">
           <div>
             <dt class="text-xs font-semibold" style="color: var(--chart-1);">Sustained Use (SUDs)</dt>
-            <dd class="text-base font-bold tabular-nums mt-0.5">Up to 30% off</dd>
-            <dd class="text-xs text-[var(--muted-foreground)]">Auto on N1/N2/C2/M. Not E2.</dd>
+            <dd class="text-base font-bold tabular-nums mt-0.5">Up to 20–30% off</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">30% N1/M1/M2 · 20% N2/N2D/C2. Not E2.</dd>
           </div>
           <div>
             <dt class="text-xs font-semibold" style="color: var(--chart-2);">Flexible CUDs</dt>
-            <dd class="text-base font-bold tabular-nums mt-0.5">28% (1yr) / 46% (3yr)</dd>
-            <dd class="text-xs text-[var(--muted-foreground)]">$/hr across families &amp; regions.</dd>
+            <dd class="text-base font-bold tabular-nums mt-0.5">~28% (1yr) / ~46% (3yr)</dd>
+            <dd class="text-xs text-[var(--muted-foreground)]">Most families; G2 &amp; Cloud Run lower.</dd>
           </div>
           <div>
             <dt class="text-xs font-semibold" style="color: var(--chart-3);">Resource CUDs</dt>
-            <dd class="text-base font-bold tabular-nums mt-0.5">Up to 57%–70%</dd>
+            <dd class="text-base font-bold tabular-nums mt-0.5">Up to 55%–70%</dd>
             <dd class="text-xs text-[var(--muted-foreground)]">1 region/family + Discount Sharing.</dd>
           </div>
           <div>
@@ -59,7 +59,7 @@ export function renderFinopsDeepDive(target) {
           </label>
           <label class="flex items-center gap-2 min-w-0">
             <span class="font-semibold text-[var(--muted-foreground)]">Machine Family:</span>
-            <select id="curve-family" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="curve-family" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="sud-eligible">N2 / C2 / M-series (SUD eligible)</option>
               <option value="e2">E2 (No SUDs — lower baseline)</option>
             </select>
@@ -82,7 +82,7 @@ export function renderFinopsDeepDive(target) {
           <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm shrink-0 opacity-65" style="background: var(--error);"></span><span>Wasted CUD (Over-committed)</span></div>
         </div>
 
-        <div id="curve-diagnosis" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="curve-diagnosis" aria-live="polite" aria-atomic="true" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </section>
 
       <!-- 2B. Discount vs. Flexibility Scatter Map -->
@@ -179,7 +179,7 @@ export function renderFinopsDeepDive(target) {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <label class="space-y-1.5 block">
             <span class="text-xs font-semibold text-[var(--muted-foreground)]">Workload Profile</span>
-            <select id="sim-profile" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="sim-profile" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="steady-fixed">Steady 24/7 (Fixed region &amp; family)</option>
               <option value="steady-evolving">Steady 24/7 (Evolving families/regions)</option>
               <option value="batch-fault-tolerant">Fault-tolerant Batch / Transcoding / CI</option>
@@ -189,7 +189,7 @@ export function renderFinopsDeepDive(target) {
           </label>
           <label class="space-y-1.5 block">
             <span class="text-xs font-semibold text-[var(--muted-foreground)]">Commitment Term</span>
-            <select id="sim-term" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            <select id="sim-term" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="0">No Commitment (On-demand / SUD / Spot)</option>
               <option value="1">1-Year Commitment</option>
               <option value="3" selected>3-Year Commitment</option>
@@ -204,7 +204,7 @@ export function renderFinopsDeepDive(target) {
           </label>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" aria-live="polite" aria-atomic="true">
           <div class="p-3.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
             <div class="text-xs text-[var(--muted-foreground)]">Recommended Strategy</div>
             <div id="sim-strategy" class="text-sm font-bold mt-0.5 text-[var(--primary)]">—</div>
@@ -219,7 +219,7 @@ export function renderFinopsDeepDive(target) {
           </div>
         </div>
 
-        <div id="sim-tip" class="prose-measure text-sm text-[var(--foreground)]"></div>
+        <div id="sim-tip" aria-live="polite" aria-atomic="true" class="prose-measure text-sm text-[var(--foreground)]"></div>
       </section>
 
       <!-- 7. Rightsizing Playbook -->
@@ -395,7 +395,7 @@ export function renderFinopsDeepDive(target) {
     if (cud === 0) {
       takeaway = isE2
         ? "0% CUD on E2: lower baseline rates, but zero SUDs. Add CUDs for steady baseline."
-        : "0% CUD: automatic SUDs cushion steady hours (up to 30% off), leaving deep CUD savings unused.";
+        : "0% CUD: automatic SUDs cushion steady hours (up to 20–30% off), leaving deep CUD savings unused.";
     } else if (cud > 46) {
       takeaway = `Over-committed! ${wastePct}% of CUD spend sits idle overnight—size CUDs to the ~46% baseline.`;
       takeawayColor = "var(--error)";
@@ -446,7 +446,7 @@ export function renderFinopsDeepDive(target) {
 
   const pts = [
     { x: 590, y: 195, label: "On-Demand (0%)", color: "var(--muted-foreground)" },
-    { x: 520, y: 145, label: "SUDs (up to 30%)", color: "var(--chart-3)" },
+    { x: 520, y: 145, label: "SUDs (up to 20–30%)", color: "var(--chart-3)" },
     { x: 390, y: 108, label: "Flexible CUD (28–46%)", color: "var(--chart-2)" },
     { x: 185, y: 74, label: "Resource CUD (57–70%)", color: "var(--chart-1)" },
     { x: 465, y: 46, label: "Spot VMs (60–91%, no SLA)", color: "var(--chart-4)" }
@@ -478,7 +478,7 @@ export function renderFinopsDeepDive(target) {
     if (profile === "steady-fixed") {
       if (term === 3) {
         strategy = "3-Yr Resource-based CUD + Discount Sharing";
-        pct = 57;
+        pct = 55;
         tip = "<strong>Exam Tip:</strong> Rightsize with Active Assist first, cover ~75–80% steady baseline with Resource-based CUDs (up to 70% on M-series), and enable Discount Sharing on the Cloud Billing account.";
       } else if (term === 1) {
         strategy = "1-Yr Resource-based CUD + Discount Sharing";
@@ -486,8 +486,8 @@ export function renderFinopsDeepDive(target) {
         tip = "<strong>Exam Tip:</strong> A 1-year Resource-based CUD yields ~37% savings for predictable regional workloads without locking into a 3-year hardware horizon.";
       } else {
         strategy = "Sustained Use Discounts (SUDs) or E2 On-Demand";
-        pct = 30;
-        tip = "<strong>Exam Tip:</strong> Without a commitment, N1/N2/N2D/C2/M-series VMs earn up to 30% SUD automatically; E2 has lower baseline pricing instead of SUDs.";
+        pct = 20;
+        tip = "<strong>Exam Tip:</strong> Without a commitment, N1/M1/M2 VMs earn up to 30% SUD automatically and N2/N2D/C2 up to 20%; E2 has lower baseline pricing instead of SUDs.";
       }
     } else if (profile === "steady-evolving") {
       if (term === 3) {
