@@ -3,6 +3,7 @@ import { CLOUDNET_QUESTIONS, CLOUDNET_ALB_TABLE, CLOUDNET_NLB_TABLE } from "../.
 import { renderResponsiveTable } from "../wizards.js";
 import { renderQuizList } from "../quiz.js";
 import { renderCheatSheet } from "../cheat-sheet.js";
+import { mapFigure, choices, miniGrid, pipeline, scopeBox, mapping, versus, foldAway } from "../concept-maps.js";
 
 // Facts on this page are checked against docs.cloud.google.com; see the source list in data/labs/cloudnet.js.
 export function renderCloudNetDeepDive(target) {
@@ -23,73 +24,24 @@ export function renderCloudNetDeepDive(target) {
 
       <section class="space-y-5">
         <h2 class="text-xl font-bold">Choosing a Load Balancer</h2>
-        <div id="cloudnet-alb-table-mount"></div>
-        <div id="cloudnet-nlb-table-mount"></div>
-        <p class="text-xs text-[var(--muted-foreground)]">Not shown: classic Application and classic proxy Network Load Balancers (global in Premium Tier, regional in Standard Tier) and the global external passthrough Network Load Balancer (Preview).</p>
-        <div class="prose-measure space-y-2 text-sm">
-          <h3 class="text-base font-semibold">Which load balancer?</h3>
-          <ol class="list-decimal pl-5 space-y-1.5 text-[var(--muted-foreground)]">
-            <li>${strong("HTTP or HTTPS:")} Application Load Balancer (Layer 7, routes on headers and URL).</li>
-            <li>${strong("Plain TCP through a reverse proxy:")} proxy Network Load Balancer. Only the global external (and classic) one offers SSL offload.</li>
-            <li>${strong("Client source IP must be preserved, or UDP, ESP, ICMP:")} passthrough Network Load Balancer. Proxies do not preserve the client IP by default.</li>
-            <li>${strong("Backends in several regions:")} global (external) or cross-region (internal). The internal passthrough Network Load Balancer is always regional.</li>
-          </ol>
-        </div>
+        <div id="cloudnet-lb-map"></div>
       </section>
 
       <section class="pt-8 border-t border-[var(--card-border)] space-y-5">
         <h2 class="text-xl font-bold">VPC and Firewall Essentials</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-          <div class="space-y-2">
-            <h3 class="text-base font-semibold">VPC and routing</h3>
-            <ul class="list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
-              <li>${strong("Global network, regional subnets:")} the VPC network, its routes and firewall rules are global resources.</li>
-              <li>${strong("Auto mode")} creates one subnet per region inside 10.128.0.0/9; ${strong("custom mode")} creates none. Use custom mode in production. Auto to custom is one-way.</li>
-              <li>${strong("Routes:")} a system default route (0.0.0.0/0), subnet routes, custom static routes, and dynamic routes that Cloud Router learns over BGP.</li>
-              <li>${strong("Dynamic routing mode")} decides whether dynamic routes apply in one region or in all regions.</li>
-            </ul>
-          </div>
-          <div class="space-y-2">
-            <h3 class="text-base font-semibold">Firewalls</h3>
-            <ol class="list-decimal pl-5 space-y-1.5 text-[var(--muted-foreground)]">
-              <li>${strong("Hierarchical firewall policies")} on the organization, then folders (top-down).</li>
-              <li>Regional system firewall policies (Google-managed step).</li>
-              <li>${strong("VPC firewall rules")} by priority; on a tie, deny wins.</li>
-              <li>${strong("Global, then regional, network firewall policies.")}</li>
-              <li>${strong("Implied action:")} egress allowed; ingress to VMs denied.</li>
-            </ol>
-            <ul class="list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
-              <li>Default order shown; a network can put network firewall policies before VPC firewall rules.</li>
-              <li>Rules are ${strong("stateful")}: return traffic for an allowed connection is allowed.</li>
-              <li>${strong("Target service accounts")} for strict control; anyone who can edit a VM can change its network tags. Network firewall policies can also target secure tags.</li>
-            </ul>
-          </div>
-        </div>
+        <div id="cloudnet-vpc-map"></div>
+        <div id="cloudnet-firewall-map"></div>
+        <div id="cloudnet-targets-map"></div>
       </section>
 
       <section class="pt-8 border-t border-[var(--card-border)] space-y-5">
         <h2 class="text-xl font-bold">Container and Serverless Networking</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-          <div class="space-y-2">
-            <h3 class="text-base font-semibold">GKE</h3>
-            <ul class="list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
-              <li>${strong("VPC-native")} (default for new clusters): Pods get alias IPs from a subnet secondary range, Services from another (or a GKE-managed range).</li>
-              <li>Pod IPs route natively in the VPC and peered VPCs. NEGs (container-native load balancing to Pod IPs) need VPC-native.</li>
-              <li>Shared VPC: host-project admins create the secondary ranges.</li>
-              <li>${strong("Service type LoadBalancer:")} regional external passthrough Network Load Balancer; internal Services get an internal passthrough Network Load Balancer.</li>
-              <li>${strong("Ingress:")} external deploys the classic Application Load Balancer; internal deploys the internal Application Load Balancer.</li>
-              <li>${strong("Gateway")} (evolves Ingress): the GatewayClass picks the load balancer, e.g. gke-l7-global-external-managed or gke-l7-rilb (internal); -mc classes span clusters.</li>
-            </ul>
-          </div>
-          <div class="space-y-2">
-            <h3 class="text-base font-semibold">Cloud Run reaching the VPC</h3>
-            <ul class="list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
-              <li>${strong("Direct VPC egress (recommended):")} no connector VMs or VM charges, lower latency, higher throughput, per-service network tags. Uses more IP addresses; scaling from zero is slower.</li>
-              <li>${strong("Serverless VPC Access connector:")} fewer IP addresses, but billed connector VMs and tags shared by every service on the connector.</li>
-              <li>Both are outbound only; inbound from the VPC goes through a load balancer.</li>
-            </ul>
-          </div>
-        </div>
+        <div id="cloudnet-gke-map"></div>
+        <ul class="prose-measure list-disc pl-5 space-y-1.5 text-sm text-[var(--muted-foreground)]">
+          <li>${strong("VPC-native")} clusters (the default) give Pods alias IPs from a subnet secondary range and Services from another, so Pod IPs route natively in the VPC and peered VPCs. Container-native load balancing (NEGs) needs VPC-native.</li>
+          <li>In Shared VPC, host-project admins create the secondary ranges.</li>
+        </ul>
+        <div id="cloudnet-run-map"></div>
       </section>
 
       <section class="pt-8 border-t border-[var(--card-border)] space-y-4">
@@ -112,8 +64,7 @@ export function renderCloudNetDeepDive(target) {
   `;
 
   target.querySelector("#cloudnet-cheat-sheet").appendChild(renderCheatSheet("cloudnet"));
-  target.querySelector("#cloudnet-alb-table-mount").appendChild(renderResponsiveTable(CLOUDNET_ALB_TABLE));
-  target.querySelector("#cloudnet-nlb-table-mount").appendChild(renderResponsiveTable(CLOUDNET_NLB_TABLE));
+  mountCloudNetMaps(target);
   target.querySelector("#cloudnet-patterns-table-mount").appendChild(renderResponsiveTable(NETWORK_PATTERNS_TABLE));
 
   renderQuizList({
@@ -122,4 +73,166 @@ export function renderCloudNetDeepDive(target) {
     questions: CLOUDNET_QUESTIONS,
     answersState: new Array(CLOUDNET_QUESTIONS.length).fill(null)
   });
+}
+
+function mountCloudNetMaps(target) {
+  const put = (id, node) => target.querySelector(id).appendChild(node);
+
+  const grid = (cells, tone) =>
+    miniGrid({ rowLabels: ["External", "Internal"], colLabels: ["One region", "Several regions"], cells, tone });
+
+  put(
+    "#cloudnet-lb-map",
+    mapFigure({
+      title: "Which load balancer? Traffic type first, then exposure and scope",
+      caption: "Pick the column from the traffic, then the cell from who connects (internet or VPC) and how many regions hold backends.",
+      body: choices({
+        question: "What does the traffic need?",
+        columns: 3,
+        options: [
+          {
+            when: "HTTP or HTTPS; route on host, path or headers",
+            title: "Application Load Balancer",
+            detail: "Layer 7 proxy",
+            tone: "blue",
+            body: grid([["Regional external", "Global external"], ["Regional internal", "Cross-region internal"]], "blue")
+          },
+          {
+            when: "Plain TCP through a reverse proxy",
+            title: "Proxy Network Load Balancer",
+            detail: "Layer 4 proxy; SSL offload only on the global external one",
+            tone: "violet",
+            body: grid([["Regional external", "Global external"], ["Regional internal", "Cross-region internal"]], "violet")
+          },
+          {
+            when: "Client source IP must survive, or UDP, ESP, ICMP",
+            title: "Passthrough Network Load Balancer",
+            detail: "Layer 4, no proxy; always regional",
+            tone: "teal",
+            body: grid([["Regional external", null], ["Internal (regional)", null]], "teal")
+          }
+        ]
+      }),
+      footnote: "Proxies (both left columns) do not preserve the client IP by default. Not shown: classic load balancers and the global external passthrough Network Load Balancer (Preview)."
+    })
+  );
+  put(
+    "#cloudnet-lb-map",
+    foldAway("Full load balancer tables (traffic types and SSL offload)", [
+      renderResponsiveTable(CLOUDNET_ALB_TABLE),
+      renderResponsiveTable(CLOUDNET_NLB_TABLE)
+    ])
+  );
+
+  put(
+    "#cloudnet-vpc-map",
+    mapFigure({
+      title: "What is global and what is regional in a VPC",
+      caption: "One VPC network spans every region. Its routes and firewall rules are global; each subnet lives in one region.",
+      body: scopeBox({
+        title: "VPC network (custom mode)",
+        tag: "Global",
+        tone: "blue",
+        detail: "Routes and VPC firewall rules belong to the network, not to a region.",
+        chips: ["System default route 0.0.0.0/0", "Subnet routes", "Custom static routes", "Dynamic routes from Cloud Router (BGP)", "VPC firewall rules"],
+        children: [
+          {
+            title: "Region us-central1",
+            tag: "Regional",
+            tone: "teal",
+            chips: ["Subnet: primary range for VMs", "Secondary range: GKE Pods", "Secondary range: GKE Services"]
+          },
+          {
+            title: "Region europe-west1",
+            tag: "Regional",
+            tone: "teal",
+            chips: ["Subnet: primary range for VMs"]
+          }
+        ]
+      }),
+      footnote: "Auto mode creates one subnet per region inside 10.128.0.0/9; custom mode creates none, so you choose every range. Use custom mode in production; converting auto to custom is one-way. The dynamic routing mode decides whether routes learned by Cloud Router apply in one region or in all regions."
+    })
+  );
+
+  put(
+    "#cloudnet-firewall-map",
+    mapFigure({
+      title: "Firewall evaluation order (default)",
+      caption: "Traffic falls through the steps from top to bottom. The first rule that matches allows or denies it and evaluation stops; with no match (or goto_next) it drops to the next step.",
+      body: pipeline([
+        { badge: "H", title: "Hierarchical firewall policies", detail: "Organization first, then folders from the top down.", tone: "blue" },
+        { badge: "S", title: "Regional system firewall policies", detail: "Created only in regions where a Google service needs rules. You can only toggle their logging.", muted: true, tag: "Google-managed" },
+        { badge: "V", title: "VPC firewall rules", detail: "By priority; on a tie between allow and deny, deny wins. Allow or deny only, no goto_next.", tone: "violet" },
+        { badge: "G", title: "Global network firewall policy", tone: "teal" },
+        { badge: "R", title: "Regional network firewall policies", tone: "teal" },
+        { badge: "I", title: "Implied action", detail: "Egress allowed; ingress to VMs denied.", tone: "amber" }
+      ]),
+      footnote: "Hook: Happy Seals Visit Greenland's Rocky Islands. A network can be set to evaluate network firewall policies before VPC firewall rules. Rules are stateful: return traffic for an allowed connection is allowed."
+    })
+  );
+
+  put(
+    "#cloudnet-targets-map",
+    mapFigure({
+      title: "Who a rule applies to: service accounts or network tags",
+      body: versus(
+        {
+          title: "Target service accounts",
+          badge: "Strict control",
+          tone: "green",
+          pros: ["Attaching a service account to a VM needs permission to use that account", "Network firewall policies can also target secure tags, which are IAM-controlled"]
+        },
+        {
+          title: "Target network tags",
+          badge: "Convenient",
+          tone: "amber",
+          pros: ["Quick to add and remove"],
+          cons: ["Anyone who can edit a VM can change its tags, and so its firewall rules"]
+        },
+        { verdict: "Exam rule: for strict control, target service accounts." }
+      )
+    })
+  );
+
+  put(
+    "#cloudnet-gke-map",
+    mapFigure({
+      title: "Which load balancer a GKE object creates",
+      caption: "Services give Layer 4 passthrough load balancers; Ingress and Gateway give Layer 7 Application Load Balancers.",
+      body: mapping(
+        [
+          { from: "Service type LoadBalancer", fromDetail: "External", to: "Regional external passthrough Network Load Balancer", tone: "teal" },
+          { from: "Service type LoadBalancer", fromDetail: "Internal", to: "Internal passthrough Network Load Balancer", tone: "teal" },
+          { from: "Ingress", fromDetail: "External", to: "Classic Application Load Balancer", note: "Not the global external one: a common trap", tone: "amber" },
+          { from: "Ingress", fromDetail: "Internal", to: "Internal Application Load Balancer", tone: "blue" },
+          { from: "Gateway", fromDetail: "gke-l7-global-external-managed", to: "Global external Application Load Balancer", tone: "blue" },
+          { from: "Gateway", fromDetail: "gke-l7-rilb", to: "Regional internal Application Load Balancer", note: "Classes ending in -mc span clusters", tone: "blue" }
+        ],
+        { leftHeader: "GKE object", rightHeader: "Load balancer it deploys" }
+      )
+    })
+  );
+
+  put(
+    "#cloudnet-run-map",
+    mapFigure({
+      title: "Cloud Run reaching private IPs in a VPC",
+      body: versus(
+        {
+          title: "Direct VPC egress",
+          badge: "Recommended",
+          tone: "green",
+          pros: ["No connector VMs or VM charges", "Lower latency, higher throughput", "Network tags per service"],
+          cons: ["Uses more IP addresses", "Slower scaling from zero"]
+        },
+        {
+          title: "Serverless VPC Access connector",
+          tone: "amber",
+          pros: ["Uses fewer IP addresses"],
+          cons: ["Billed connector VMs", "Tags shared by every service on the connector"]
+        },
+        { verdict: "Both are outbound only: inbound traffic from the VPC reaches Cloud Run through a load balancer." }
+      )
+    })
+  );
 }

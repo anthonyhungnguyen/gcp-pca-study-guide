@@ -2,6 +2,7 @@ import { renderCheatSheet } from "../cheat-sheet.js";
 import { renderQuizList } from "../quiz.js";
 import { renderResponsiveTable } from "../wizards.js";
 import { REQUIREMENTS_QUESTIONS, REQUIREMENTS_INTEGRATION_TABLE } from "../../data/labs/requirements.js";
+import { mapFigure, flow, choices, scopeBox, tradeoffs, foldAway } from "../concept-maps.js";
 
 const LI_STRONG = 'class="text-[var(--foreground)]"';
 
@@ -21,11 +22,10 @@ export function renderRequirementsDeepDive(target) {
 
       <section class="space-y-4">
         <h2 class="text-xl font-bold">From Business Goal to Requirements</h2>
+        <div id="requirements-goal-map"></div>
+        <div id="requirements-fnf-map"></div>
+        <div id="requirements-bcp-map"></div>
         <ul class="prose-measure list-disc pl-5 space-y-1.5 text-sm text-[var(--muted-foreground)]">
-          <li><strong ${LI_STRONG}>Use case and product strategy:</strong> who the users are, what outcome the business wants, what will change.</li>
-          <li><strong ${LI_STRONG}>Functional:</strong> what the system does (features, user actions, integrations).</li>
-          <li><strong ${LI_STRONG}>Non-functional:</strong> how well and where it runs (latency, availability, scale, data residency, compliance, cost). These usually decide the architecture.</li>
-          <li><strong ${LI_STRONG}>Business continuity plan:</strong> keeps critical business functions running (people, processes, suppliers, communications). DR is its technical part; see the HA, DR and Latency lab.</li>
           <li><strong ${LI_STRONG}>Supporting the application design:</strong> hand developers testable constraints (SLOs, API contracts, data ownership).</li>
           <li><strong ${LI_STRONG}>Success measurements:</strong> agree KPIs before building and tie them to the business goal (conversion rate, cost per order, release frequency). ROI = (benefit − cost) ÷ cost over a stated period. "VMs migrated" is activity, not success.</li>
           <li><strong ${LI_STRONG}>Security, compliance and observability:</strong> capture them as non-functional requirements from day one (data residency, encryption, audit, SLOs and alerting). They are taught in the <a href="#deep-dives/security" class="font-medium text-[var(--link)] hover:underline">Security &amp; KMS</a> and <a href="#deep-dives/sre" class="font-medium text-[var(--link)] hover:underline">SRE &amp; Cloud Ops</a> labs.</li>
@@ -37,13 +37,14 @@ export function renderRequirementsDeepDive(target) {
           <h2 class="text-xl font-bold">Integration, Data Movement &amp; Trade-offs</h2>
           <p class="prose-measure text-sm text-[var(--muted-foreground)]">Pick the pattern from two questions: does the caller need an answer now, and how fresh must the data be?</p>
         </div>
-        <div id="requirements-integration-table-mount"></div>
+        <div id="requirements-integration-map"></div>
+        <div id="requirements-tradeoffs-map"></div>
+        <div id="requirements-retire-map"></div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
           <div class="space-y-2.5">
             <h3 class="text-base font-semibold">Design Decision Trade-offs</h3>
             <ul class="prose-measure list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
-              <li>Every choice moves at least two pillars: more regions raise reliability and cost; managed services cut toil but add provider dependency.</li>
               <li>Pick the simplest option that meets the stated requirement, not the most powerful one.</li>
               <li>Record the decision, the rejected option and why (an architecture decision record).</li>
             </ul>
@@ -52,8 +53,7 @@ export function renderRequirementsDeepDive(target) {
             <h3 class="text-base font-semibold">Workload Disposition: When to Deprecate</h3>
             <ul class="prose-measure list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
               <li><strong ${LI_STRONG}>Build, buy or modify:</strong> see the FinOps lab.</li>
-              <li><strong ${LI_STRONG}>Deprecate</strong> when usage or value is low, another system already does the job, or the platform is unsupported.</li>
-              <li><strong ${LI_STRONG}>Retire safely:</strong> confirm owners and dependencies, keep data per retention rules, move users, then decommission. Never migrate what you plan to retire.</li>
+              <li>Never migrate what you plan to retire.</li>
             </ul>
           </div>
         </div>
@@ -76,8 +76,8 @@ export function renderRequirementsDeepDive(target) {
           </div>
           <div class="space-y-2.5">
             <h3 class="text-base font-semibold">Gemini Cloud Assist</h3>
+            <div id="requirements-assist-map"></div>
             <ul class="prose-measure list-disc pl-5 space-y-1.5 text-[var(--muted-foreground)]">
-              <li><strong ${LI_STRONG}>Design:</strong> describe requirements in natural language and get a suggested architecture with a diagram; refine it in Application Design Center and deploy it as Terraform.</li>
               <li><strong ${LI_STRONG}>Investigations:</strong> diagnose issues and trace root causes from logs, errors or a plain-language prompt.</li>
               <li><strong ${LI_STRONG}>Cost:</strong> ask natural-language questions about cloud spend, trends and waste.</li>
             </ul>
@@ -109,11 +109,128 @@ export function renderRequirementsDeepDive(target) {
   `;
 
   target.querySelector("#requirements-cheat-sheet").appendChild(renderCheatSheet("requirements"));
-  target.querySelector("#requirements-integration-table-mount").appendChild(renderResponsiveTable(REQUIREMENTS_INTEGRATION_TABLE));
+  mountRequirementsMaps(target);
   renderQuizList({
     container: target.querySelector("#requirements-quiz-container"),
     scoreEl: target.querySelector("#requirements-quiz-score"),
     questions: REQUIREMENTS_QUESTIONS,
     answersState: new Array(REQUIREMENTS_QUESTIONS.length).fill(null)
   });
+}
+
+function mountRequirementsMaps(target) {
+  const put = (id, node) => target.querySelector(id).appendChild(node);
+
+  put(
+    "#requirements-goal-map",
+    mapFigure({
+      title: "From business goal to a reviewed design",
+      body: flow(
+        [
+          { title: "Business outcome", detail: "Who the users are and what should change", tone: "pink" },
+          { title: "KPIs", detail: "Agreed up front; an outcome, not activity", tone: "amber" },
+          { title: "Requirements", detail: "Functional and non-functional", tone: "blue" },
+          { title: "Simplest design", detail: "That meets the requirements", tone: "teal" },
+          { title: "Well-Architected review", detail: "Check all six pillars", tone: "green" }
+        ],
+        { label: "From business goal to design" }
+      ),
+      footnote: "ROI = (benefit − cost) ÷ cost over a stated period."
+    })
+  );
+
+  put(
+    "#requirements-fnf-map",
+    mapFigure({
+      title: "Functional or non-functional?",
+      body: choices({
+        question: "Is it what the system does, or how well and where it runs?",
+        options: [
+          { when: "What it does: features, user actions, integrations", title: "Functional", detail: "Example: export invoices as PDF; filter by date.", tone: "blue" },
+          { when: "How well and where: latency, availability, scale, residency, compliance, cost", title: "Non-functional", detail: "Example: 95% of exports under 5 seconds; data stays in the EU. These usually decide the architecture.", tone: "violet" }
+        ]
+      })
+    })
+  );
+
+  put(
+    "#requirements-bcp-map",
+    mapFigure({
+      title: "Business continuity contains disaster recovery",
+      body: scopeBox({
+        title: "Business continuity plan",
+        tag: "Keeps the business running",
+        tone: "amber",
+        chips: ["People", "Processes", "Suppliers", "Communications"],
+        children: [
+          {
+            title: "Disaster recovery",
+            tag: "The technical part",
+            tone: "blue",
+            chips: ["RTO and RPO targets", "Backups", "Failover"],
+            detail: "Taught in the HA, DR and Latency lab."
+          }
+        ]
+      })
+    })
+  );
+
+  put(
+    "#requirements-integration-map",
+    mapFigure({
+      title: "Which integration pattern?",
+      body: choices({
+        question: "Does the caller need an answer now?",
+        columns: 4,
+        options: [
+          { when: "Yes: a partner, mobile or web client waits for the reply", title: "Synchronous API: Apigee", detail: "Watch out: the caller fails or slows when the backend does.", tone: "blue" },
+          { when: "No: the producer must not wait, or several systems react to one event", title: "Messaging: Pub/Sub", detail: "Watch out: make consumers idempotent; ordering needs ordering keys.", tone: "green" },
+          { when: "No: large periodic files, hours of delay are fine", title: "Batch: Storage Transfer Service", detail: "Watch out: data is only as fresh as the last run.", tone: "amber" },
+          { when: "No: keep a copy of an operational database for analytics", title: "CDC: Datastream", detail: "Watch out: copies rows, not business events.", tone: "violet" }
+        ]
+      })
+    })
+  );
+  put("#requirements-integration-map", foldAway("Integration patterns table", [renderResponsiveTable(REQUIREMENTS_INTEGRATION_TABLE)]));
+
+  put(
+    "#requirements-tradeoffs-map",
+    mapFigure({
+      title: "Every design choice moves at least two pillars",
+      body: tradeoffs([
+        { choice: "Add more regions", effects: [["Reliability", "up"], ["Cost optimization", "down"]] },
+        { choice: "Use managed services", effects: [["Operational excellence: less toil", "up"], ["Provider independence", "down"]] }
+      ])
+    })
+  );
+
+  put(
+    "#requirements-retire-map",
+    mapFigure({
+      title: "Retiring a workload safely",
+      caption: "Deprecate when usage or value is low, another system already does the job, or the platform is unsupported.",
+      body: flow(
+        [
+          { title: "Confirm owners and dependencies", tone: "blue" },
+          { title: "Keep data per retention rules", tone: "teal" },
+          { title: "Move users", tone: "violet" },
+          { title: "Decommission", tone: "green" }
+        ],
+        { label: "Steps to retire a workload" }
+      )
+    })
+  );
+
+  put(
+    "#requirements-assist-map",
+    flow(
+      [
+        { title: "Describe requirements", detail: "In natural language", tone: "blue", small: true },
+        { title: "Suggested architecture", detail: "With a diagram", tone: "teal", small: true },
+        { title: "Refine", detail: "In Application Design Center", tone: "violet", small: true },
+        { title: "Deploy", detail: "As Terraform", tone: "green", small: true }
+      ],
+      { label: "Designing with Gemini Cloud Assist", vertical: true }
+    )
+  );
 }
