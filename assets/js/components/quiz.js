@@ -1,3 +1,5 @@
+import { recordQuizMiss } from "../review-store.js";
+
 const letter = (idx) => String.fromCharCode(65 + idx);
 
 export function renderQuizList({ container, scoreEl, questions, answersState }) {
@@ -121,6 +123,8 @@ export function renderQuizList({ container, scoreEl, questions, answersState }) 
         answersState[qIdx] = optIdx;
         applyFeedback(optIdx);
         updateScore();
+        // A missed question goes into today's Daily Review queue.
+        if (optIdx !== q.answer) recordQuizMiss(q.prompt);
       });
 
       optionButtons.push({ btn, markEl, srEl });

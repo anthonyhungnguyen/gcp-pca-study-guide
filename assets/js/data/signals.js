@@ -1,0 +1,96 @@
+// Exam signal phrases and the answer each one points to. Every pair restates a rule from a
+// cheat sheet or lab on this site (source = cheat sheet key). Distractors in the drill are
+// drawn from other answers in the same category.
+export const SIGNAL_CATEGORIES = {
+  compute: "Compute",
+  data: "Storage & databases",
+  pipelines: "Data processing",
+  network: "Networking",
+  security: "Security",
+  ai: "AI & ML",
+  migration: "Migration & delivery",
+  finops: "Cost",
+  ops: "Operations & reliability"
+};
+
+export const SIGNALS = [
+  { category: "compute", source: "compute", cue: "Legacy OS or custom kernel tuning that needs a full guest VM", answer: "Compute Engine (managed instance groups)" },
+  { category: "compute", source: "compute", cue: "Kubernetes APIs, but nobody wants to manage nodes", answer: "GKE Autopilot" },
+  { category: "compute", source: "compute", cue: "Privileged DaemonSets, custom sysctls or host root on Kubernetes", answer: "GKE Standard" },
+  { category: "compute", source: "compute", cue: "Stateless HTTP containers that should scale to zero", answer: "Cloud Run" },
+  { category: "compute", source: "compute", cue: "Lightweight glue code on Pub/Sub or Cloud Storage events, no Dockerfile", answer: "Cloud Run functions" },
+  { category: "compute", source: "compute", cue: "Multi-day HPC or large Spot VM job arrays with retries", answer: "Cloud Batch" },
+
+  { category: "data", source: "wizards", cue: "Global ACID SQL with multi-region writes and a 99.999% SLA", answer: "Spanner" },
+  { category: "data", source: "wizards", cue: "Enterprise PostgreSQL modernization, HTAP or Oracle-to-PostgreSQL", answer: "AlloyDB for PostgreSQL" },
+  { category: "data", source: "wizards", cue: "IoT telemetry: very high write rates, sub-10 ms single-key reads", answer: "Bigtable" },
+  { category: "data", source: "wizards", cue: "Mobile or web JSON documents with live listeners and offline sync", answer: "Firestore" },
+  { category: "data", source: "wizards", cue: "Sub-millisecond cache for sessions and hot database reads", answer: "Memorystore" },
+  { category: "data", source: "wizards", cue: "Petabyte-scale SQL analytics in a serverless warehouse", answer: "BigQuery" },
+  { category: "data", source: "flashcards", cue: "Standard regional relational OLTP on MySQL, PostgreSQL or SQL Server", answer: "Cloud SQL" },
+  { category: "data", source: "storage", cue: "Many VMs share files over NFS with no code changes", answer: "Filestore" },
+  { category: "data", source: "storage", cue: "Object access is unpredictable and costs should fall automatically", answer: "Cloud Storage Autoclass" },
+  { category: "data", source: "storage", cue: "Known pattern: move objects to a colder class after a set number of days", answer: "Lifecycle rule (SetStorageClass)" },
+  { category: "data", source: "storage", cue: "Objects read less than once a year", answer: "Archive storage class" },
+  { category: "data", source: "storage", cue: "Fast scratch space you can afford to lose when the VM restarts", answer: "Local SSD" },
+
+  { category: "pipelines", source: "storage", cue: "Ingest events asynchronously for many independent consumers", answer: "Pub/Sub" },
+  { category: "pipelines", source: "storage", cue: "New batch and streaming pipelines written in Apache Beam", answer: "Dataflow" },
+  { category: "pipelines", source: "storage", cue: "Existing Spark, Hadoop or Hive jobs with minimal redevelopment", answer: "Dataproc (Managed Service for Apache Spark)" },
+  { category: "pipelines", source: "storage", cue: "Orchestrate multi-step workflows as Airflow DAGs", answer: "Cloud Composer (Managed Service for Apache Airflow)" },
+  { category: "pipelines", source: "delivery", cue: "Stream live database changes (CDC) into BigQuery", answer: "Datastream" },
+  { category: "pipelines", source: "delivery", cue: "Sync objects from S3, Azure or NAS to Cloud Storage online", answer: "Storage Transfer Service" },
+
+  { category: "network", source: "cloudnet", cue: "Public HTTPS app with backends in several regions and URL path routing", answer: "Global external Application Load Balancer" },
+  { category: "network", source: "cloudnet", cue: "Backends must see the client's source IP, or the traffic is UDP", answer: "Passthrough Network Load Balancer" },
+  { category: "network", source: "networking", cue: "Private VMs need outbound internet only, no inbound", answer: "Cloud NAT" },
+  { category: "network", source: "networking", cue: "Consume a managed or partner service through a private endpoint IP in your VPC", answer: "Private Service Connect" },
+  { category: "network", source: "networking", cue: "Central team owns subnets and firewalls; app teams deploy in their own projects", answer: "Shared VPC" },
+  { category: "network", source: "networking", cue: "Transitive hub connecting many VPCs and on-premises sites", answer: "Network Connectivity Center" },
+  { category: "network", source: "networking", cue: "10 or 100 Gbps private link at a Google colocation facility", answer: "Dedicated Interconnect" },
+  { category: "network", source: "networking", cue: "Private link through a carrier because you can't reach a Google colo", answer: "Partner Interconnect" },
+  { category: "network", source: "networking", cue: "Encrypted link over the internet, fast to set up, 99.99% SLA", answer: "HA VPN" },
+  { category: "network", source: "networking", cue: "One Interconnect must reach subnets in every region", answer: "Global dynamic routing mode" },
+  { category: "network", source: "cloudnet", cue: "Cloud Run must reach private IPs with the lowest latency and no connector VMs", answer: "Direct VPC egress" },
+  { category: "network", source: "resilience", cue: "Cache static content close to users worldwide", answer: "Cloud CDN" },
+
+  { category: "security", source: "security", cue: "Stop data being copied out through Google APIs with leaked credentials", answer: "VPC Service Controls" },
+  { category: "security", source: "security", cue: "WAF, DDoS protection, SQLi/XSS filtering and geo-blocking at the edge", answer: "Cloud Armor" },
+  { category: "security", source: "security", cue: "Admin SSH or RDP without public IPs, bastions or a VPN", answer: "Identity-Aware Proxy (IAP)" },
+  { category: "security", source: "security", cue: "CI/CD from GitHub or AWS without service account keys", answer: "Workload Identity Federation" },
+  { category: "security", source: "security", cue: "You control the encryption keys, which live in Cloud KMS", answer: "CMEK" },
+  { category: "security", source: "security", cue: "Keys must stay in an external key manager outside Google Cloud", answer: "Cloud EKM" },
+  { category: "security", source: "security", cue: "Only signed, attested container images may deploy", answer: "Binary Authorization" },
+  { category: "security", source: "ai", cue: "Screen LLM prompts and responses for prompt injection and harmful content", answer: "Model Armor" },
+  { category: "security", source: "ai", cue: "Discover, classify and de-identify PII in your data", answer: "Sensitive Data Protection" },
+  { category: "security", source: "security", cue: "A guardrail project owners can't override, such as blocking service account keys", answer: "Organization Policy" },
+
+  { category: "ai", source: "ai", cue: "Image labels and OCR, no training data", answer: "Prebuilt AI API (Cloud Vision API)" },
+  { category: "ai", source: "ai", cue: "Answers from frequently changing private documents, with sources", answer: "Ground Gemini with RAG" },
+  { category: "ai", source: "ai", cue: "Prompting falls short and you have a sizable labeled dataset", answer: "Tune the model" },
+  { category: "ai", source: "ai", cue: "The scenario names a third-party or open model", answer: "Model Garden" },
+  { category: "ai", source: "ai", cue: "Large-scale training on GPUs or TPUs orchestrated with GKE", answer: "AI Hypercomputer" },
+  { category: "ai", source: "ai", cue: "Build, deploy and govern AI agents", answer: "Gemini Enterprise Agent Platform" },
+
+  { category: "migration", source: "migration", cue: "Data-center exit in under 6 months", answer: "Lift-and-shift with Migrate to Virtual Machines" },
+  { category: "migration", source: "migration", cue: "Online transfer would take more than a week", answer: "Transfer Appliance" },
+  { category: "migration", source: "delivery", cue: "Near-zero-downtime database move into Cloud SQL or AlloyDB", answer: "Database Migration Service" },
+  { category: "migration", source: "migration", cue: "Peel features off a monolith one endpoint at a time", answer: "Strangler fig pattern" },
+  { category: "migration", source: "delivery", cue: "Managed canary or rolling promotions to GKE and Cloud Run", answer: "Cloud Deploy" },
+  { category: "migration", source: "migration", cue: "Inventory servers, map dependencies and estimate TCO before migrating", answer: "Migration Center" },
+  { category: "migration", source: "delivery", cue: "API monetization, a developer portal and multicloud APIs", answer: "Apigee" },
+
+  { category: "finops", source: "finops", cue: "Steady spend across many VM families, regions, GKE and Cloud Run", answer: "Flexible (spend-based) CUD" },
+  { category: "finops", source: "finops", cue: "Maximum discount for a stable workload in one region and machine family", answer: "Resource-based CUD" },
+  { category: "finops", source: "finops", cue: "Fault-tolerant batch that can be interrupted at short notice", answer: "Spot VMs" },
+  { category: "finops", source: "finops", cue: "No commitment: a discount just for running N1 VMs most of the month", answer: "Sustained use discounts" },
+  { category: "finops", source: "finops", cue: "Before buying any 1- or 3-year commitment", answer: "Rightsize with Active Assist recommendations" },
+  { category: "finops", source: "wizards", cue: "A bring-your-own license requires dedicated physical servers", answer: "Sole-tenant nodes" },
+
+  { category: "ops", source: "sre", cue: "Which microservice hop adds the p99 latency?", answer: "Cloud Trace" },
+  { category: "ops", source: "sre", cue: "Which function burns CPU or heap inside a process?", answer: "Cloud Profiler" },
+  { category: "ops", source: "sre", cue: "Archive logs to BigQuery or Cloud Storage, or drop noisy ones", answer: "Log Router sinks and exclusions" },
+  { category: "ops", source: "sre", cue: "Group unhandled exceptions and stack traces automatically", answer: "Error Reporting" },
+  { category: "ops", source: "resilience", cue: "Must survive a full region outage", answer: "Multi-region design with cross-region replicas" },
+  { category: "ops", source: "resilience", cue: "Survive a zone failure at the lowest cost", answer: "Regional HA (multi-zone)" }
+];

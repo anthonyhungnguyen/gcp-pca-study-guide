@@ -5,6 +5,9 @@ import { mountDeepDives } from "./components/deep-dives.js";
 import { mountWizardsAndMatrices } from "./components/wizards.js";
 import { mountCaseStudies } from "./components/cases.js";
 import { mountFlashcards } from "./components/flashcards.js";
+import { mountReview } from "./components/review.js";
+import { getReviewDeck } from "./data/review-deck.js";
+import { countDue, loadReview } from "./review-store.js";
 import { renderQuizList } from "./components/quiz.js";
 import { renderCheatSheet } from "./components/cheat-sheet.js";
 
@@ -28,7 +31,7 @@ const STUDY_STEPS = [
   { step: "practice", route: "practice", subtopic: null, label: "17. Practice Scenarios", title: "Practice Scenarios" }
 ];
 
-const ROUTES = ["syllabus", "deep-dives", "wizards", "cases", "flashcards", "practice"];
+const ROUTES = ["review", "syllabus", "deep-dives", "wizards", "cases", "flashcards", "practice"];
 const SITE_TITLE = "PCA Study Guide";
 
 const prefersReducedMotion = () =>
@@ -36,8 +39,12 @@ const prefersReducedMotion = () =>
 
 // Maps any hash (valid or not) to a known study step. Unknown routes fall back to the
 // syllabus; unknown deep-dive subtopics fall back to the first deep dive.
+// Daily Review sits outside the numbered study path, so it has no previous/next step.
+const REVIEW_STEP = { step: "review", route: "review", subtopic: null, label: "Daily Review", title: "Daily Review" };
+
 function resolveStep(rawHash) {
   const raw = (rawHash || "").replace(/^#/, "");
+  if (raw === REVIEW_STEP.step) return REVIEW_STEP;
   const exact = STUDY_STEPS.find((s) => s.step === raw);
   if (exact) return exact;
   const [route] = raw.split("/");
@@ -112,6 +119,20 @@ function bootstrap() {
     readinessBarWrap.setAttribute("aria-valuetext", `${checked} of ${total} topics checked (${pct}%)`);
   };
 
+  const reviewBadge = document.getElementById("review-due-badge");
+  const reviewLink = document.getElementById("review-nav-link");
+  function updateReviewBadge() {
+    let due = 0;
+    try {
+      due = countDue(loadReview(), getReviewDeck());
+    } catch (err) {
+      console.error("Failed to count review cards", err);
+    }
+    reviewBadge.textContent = String(due);
+    reviewBadge.hidden = due === 0;
+    reviewLink.setAttribute("aria-label", due ? `Daily Review, ${due} card${due === 1 ? "" : "s"} due` : "Daily Review");
+  }
+
   let renderedStepKey = null;
 
   function focusViewHeading(route) {
@@ -171,6 +192,9 @@ function bootstrap() {
     if (step.route === "deep-dives" && deepDivesApi) {
       deepDivesApi.openTopic(step.subtopic);
     }
+    if (step.route === "review" && reviewApi) {
+      reviewApi.refresh();
+    }
 
     renderFooterNav(step);
     document.title = `${step.title} — ${SITE_TITLE}`;
@@ -200,6 +224,11 @@ function bootstrap() {
     }
     renderStep(step, { moveFocus, scrollTop: moveFocus });
   }
+
+  const reviewApi = safeMount("review", viewEls["review"], () => mountReview(viewEls["review"]));
+  updateReviewBadge();
+  window.addEventListener("review:changed", updateReviewBadge);
+  window.addEventListener("storage", updateReviewBadge);
 
   const deepDivesApi = safeMount("deep-dives", viewEls["deep-dives"], () => mountDeepDives(viewEls["deep-dives"]));
 

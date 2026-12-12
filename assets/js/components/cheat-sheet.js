@@ -1,6 +1,9 @@
 import { CHEAT_SHEETS } from "../data/cheat-sheets.js";
+import { MEMORY_HOOKS } from "../data/memory-hooks.js";
 
-function toMarkdown(sheet) {
+const hookFor = (key) => MEMORY_HOOKS.find((h) => h.sheet === key) || null;
+
+function toMarkdown(sheet, hook) {
   const lines = [
     `# PCA Quick Cheat Sheet: ${sheet.title}`,
     "",
@@ -9,6 +12,10 @@ function toMarkdown(sheet) {
   ];
   for (const [left, right] of sheet.rows) {
     lines.push(`| ${left.replace(/\|/g, "\\|")} | ${right.replace(/\|/g, "\\|")} |`);
+  }
+  if (hook) {
+    lines.push("", `## Memory Hook: ${hook.title}`, "", `**${hook.hook}**`, "");
+    hook.items.forEach((item, i) => lines.push(`${i + 1}. ${item}`));
   }
   lines.push("", "## Watch-Out Traps", "");
   for (const trap of sheet.traps) {
@@ -20,6 +27,8 @@ function toMarkdown(sheet) {
 export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   const sheet = CHEAT_SHEETS[key];
   if (!sheet) return document.createDocumentFragment();
+  const hook = hookFor(key);
+  const hookEl = hook ? renderHook(hook) : null;
 
   const section = document.createElement("section");
   section.className = "accordion cheat-sheet-section";
@@ -71,7 +80,7 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   recallBtn.textContent = "Recall Mode (Blur)";
 
   copyBtn.addEventListener("click", async () => {
-    const md = toMarkdown(sheet);
+    const md = toMarkdown(sheet, hook);
     let copied = false;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -156,6 +165,29 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
     cell.revealed = revealed;
   }
 
+  function addRecallCell(el, answerEl, hintEl) {
+    const cell = { el, answerEl, hintEl, revealed: false };
+    const toggleReveal = () => {
+      if (!recallOn) return;
+      setCellState(cell, { blurred: true, revealed: !cell.revealed });
+    };
+    el.addEventListener("click", toggleReveal);
+    el.addEventListener("keydown", (event) => {
+      if (!recallOn) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleReveal();
+      }
+    });
+    answerCells.push(cell);
+  }
+
+  // The hook's phrase stays visible as the cue; its list is blurred like the row answers.
+  if (hookEl) {
+    const itemsWrap = hookEl.querySelector(".memory-hook-items");
+    addRecallCell(itemsWrap, itemsWrap.querySelector("ol"), itemsWrap.querySelector(".sr-only"));
+  }
+
   for (const [left, right] of sheet.rows) {
     const rowEl = document.createElement("div");
     rowEl.className = "grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 py-2.5 text-sm";
@@ -173,20 +205,7 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
     hintEl.className = "sr-only";
     colRight.append(answerEl, hintEl);
 
-    const cell = { el: colRight, answerEl, hintEl, revealed: false };
-    const toggleReveal = () => {
-      if (!recallOn) return;
-      setCellState(cell, { blurred: true, revealed: !cell.revealed });
-    };
-    colRight.addEventListener("click", toggleReveal);
-    colRight.addEventListener("keydown", (event) => {
-      if (!recallOn) return;
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        toggleReveal();
-      }
-    });
-    answerCells.push(cell);
+    addRecallCell(colRight, answerEl, hintEl);
 
     rowEl.append(colLeft, colRight);
     listWrap.appendChild(rowEl);
@@ -222,8 +241,41 @@ export function renderCheatSheet(key, { defaultOpen = false } = {}) {
   }
 
   trapsWrap.append(trapsHeading, trapsList);
-  body.append(actionRow, listWrap, trapsWrap);
+  body.append(actionRow);
+  if (hookEl) body.appendChild(hookEl);
+  body.append(listWrap, trapsWrap);
   details.append(summary, body);
   section.appendChild(details);
   return section;
+}
+
+// A short mnemonic for a list that must be recalled whole or in order.
+function renderHook(hook) {
+  const box = document.createElement("div");
+  box.className = "memory-hook rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-3.5 space-y-2";
+
+  const label = document.createElement("div");
+  label.className = "text-xs font-semibold uppercase tracking-wide text-[var(--primary)]";
+  label.textContent = `Memory hook · ${hook.title}`;
+
+  const phrase = document.createElement("p");
+  phrase.className = "text-sm font-semibold text-[var(--foreground)]";
+  phrase.textContent = hook.hook;
+
+  const list = document.createElement("ol");
+  list.className = "list-decimal pl-5 space-y-0.5 text-sm text-[var(--foreground)]";
+  for (const item of hook.items) {
+    const li = document.createElement("li");
+    li.textContent = item;
+    list.appendChild(li);
+  }
+
+  const itemsWrap = document.createElement("div");
+  itemsWrap.className = "memory-hook-items rounded";
+  const hintEl = document.createElement("span");
+  hintEl.className = "sr-only";
+  itemsWrap.append(list, hintEl);
+
+  box.append(label, phrase, itemsWrap);
+  return box;
 }
