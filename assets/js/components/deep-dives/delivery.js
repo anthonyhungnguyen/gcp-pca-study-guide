@@ -50,9 +50,9 @@ export function renderDeliveryDeepDive(target) {
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 pb-3 border-b border-[var(--card-border)] text-xs">
-          <label class="flex items-center gap-2 min-w-0">
+          <label class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
             <span class="font-semibold text-[var(--muted-foreground)]">Deployment Strategy:</span>
-            <select id="delivery-strategy" class="px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
+            <select id="delivery-strategy" class="max-w-full min-w-0 px-2.5 py-1 rounded-md text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--input-border)]">
               <option value="canary">Canary (Cloud Deploy / Load Balancer Split)</option>
               <option value="bluegreen">Blue/Green (Instant Cutover)</option>
               <option value="rolling">Rolling Update (MIG / K8s Deployment)</option>
