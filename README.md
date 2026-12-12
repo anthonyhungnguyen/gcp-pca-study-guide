@@ -20,7 +20,7 @@ Every lab follows the same pattern:
 - **Learning goals:** three things you should be able to do by the end.
 - **Quick Check: try these first.** Three exam-style questions, placed before the reading. Guess if you need to: every answer is explained, and the lab covers every question.
 - **Quick Cheat Sheet:** a one-screen summary with **Recall Mode (Blur)** for self-testing.
-- **Lab content:** short decision rules, tables and interactive tools.
+- **Lab content:** concept maps, short decision rules and interactive tools. Full reference tables are folded away under the map that summarizes them.
 
 ### Remember it: Daily Review
 
@@ -158,6 +158,7 @@ assets/
         sre.js              # 6.1–6.2 SLO error budget calculator and Cloud Ops
       syllabus.js           # Syllabus view, filter and accordions
       cheat-sheet.js        # Cheat sheet card with Recall Mode, Copy Markdown and Print
+      concept-maps.js       # HTML diagram blocks (flow, pipeline, choices, scale, ladder, layers, scope, versus)
       wizards.js            # Decision wizard, path SVG, shared responsive table renderer
       cases.js              # Case studies view
       flashcards.js         # Flashcard deck

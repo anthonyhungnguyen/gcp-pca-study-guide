@@ -57,7 +57,7 @@ export const CLOUDNET_CHEAT_SHEET = {
   rightHeader: "Exam rule",
   rows: [
     ["VPC scope", "The VPC network, its routes and firewall rules are global; subnets are regional. Use custom mode in production."],
-    ["Firewall order (default)", "Hierarchical policies (organization, then folders) first, then VPC firewall rules, then global and regional network firewall policies; implied allow egress and deny ingress last."],
+    ["Firewall order (default)", "Hierarchical policies (organization, then folders), then Google-managed regional system policies, then VPC firewall rules, then global and regional network firewall policies; implied allow egress and deny ingress last. First match decides."],
     ["Firewall targets", "For strict control target service accounts, not network tags: anyone who can edit a VM can change its tags."],
     ["HTTP(S) traffic", "Application Load Balancer: global external for internet apps with multi-region backends, cross-region internal for private multi-region apps."],
     ["Client IP must survive, or UDP, ESP, ICMP", "Passthrough Network Load Balancer. The internal passthrough one is always regional."],

@@ -51,9 +51,10 @@ export const MEMORY_HOOKS = [
     id: "firewall-order",
     sheet: "cloudnet",
     title: "Default firewall evaluation order",
-    hook: "Hairy Vikings Go Raid Iceland",
+    hook: "Happy Seals Visit Greenland's Rocky Islands",
     items: [
       "Hierarchical firewall policies (organization, then folders)",
+      "System (regional) firewall policies, Google-managed",
       "VPC firewall rules",
       "Global network firewall policies",
       "Regional network firewall policies",
