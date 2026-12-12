@@ -202,6 +202,12 @@ a {
   }
 }
 
+.review-link[aria-current="page"] {
+  border-color: var(--primary);
+  background: var(--sidebar);
+  color: var(--primary);
+}
+
 /* Accordion styling & animation */
 .accordion summary {
   list-style: none;

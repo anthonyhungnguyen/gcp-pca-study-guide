@@ -22,7 +22,20 @@ Every lab follows the same pattern:
 - **Quick Cheat Sheet:** a one-screen summary with **Recall Mode (Blur)** for self-testing.
 - **Lab content:** short decision rules, tables and interactive tools.
 
-Your progress, flashcard ratings and theme are saved in the browser's `localStorage`.
+### Remember it: Daily Review
+
+Reading a lab once is not enough to recall it on exam day. **Daily Review** (top bar, with a count of cards due) turns the whole site into a spaced-repetition deck of about 280 cards:
+
+- cheat sheet rules, case study "most likely tested" pairs, flashcards and memory hooks, which you rate Again / Hard / Good;
+- traps as true-or-false statements, and every lab and practice question as multiple choice, graded automatically.
+
+A card you know comes back after 1, 3, 7, 14, 30, then 60 days; a card you miss comes back in the same session. Twenty new cards a day by default. Quick-check questions you get wrong in a lab are added to today's review automatically.
+
+The **Signal drill** tab is a timed round of 10 exam phrases ("must survive a full region outage", "existing Spark jobs") where you pick the service each one points to. Missed phrases go into today's review.
+
+Six cheat sheets carry a **memory hook** for a list you must recall whole or in order: the Well-Architected pillars, the rightsizing playbook, DR tiers, migration phases, firewall evaluation order and the AI decision ladder.
+
+Your progress, review schedule, flashcard ratings and theme are saved in the browser's `localStorage`.
 
 ## Exam Coverage
 
@@ -38,6 +51,10 @@ Your progress, flashcard ratings and theme are saved in the browser's `localStor
 The syllabus has 27 topics covering every official subsection (1.1–6.6). Topics with a matching lab (all of Section 1, and 14 topics in total) link straight to it.
 
 ## Study Views
+
+### Daily Review (`#review`)
+
+Spaced-repetition review of every card on the site, plus the timed Signal drill. See [Remember it](#remember-it-daily-review).
 
 ### Exam Syllabus (`#syllabus`)
 
@@ -108,6 +125,7 @@ assets/
   js/
     main.js                 # Hash router, study steps, theme toggle, readiness bar
     state.js                # localStorage helpers with safe fallback
+    review-store.js         # Daily Review schedule (Leitner boxes) and session building
     data/
       sections.js           # 6 exam sections, weights and 27 topic checklists
       deep-dives.js         # Lab registry: titles, section refs, summaries, learning goals
@@ -119,6 +137,10 @@ assets/
       matrices.js           # Comparison tables (storage, compute, network, DR, KMS, migration, ops)
       case-studies.js       # 4 official case study profiles
       flashcards.js         # 16 A vs. B contrast flashcards
+      review-deck.js        # Builds the Daily Review deck from all of the data above
+      signals.js            # Exam signal phrases for the Signal drill
+      memory-hooks.js       # Mnemonics shown on six cheat sheets
+      trap-statements.js    # True and false versions of each cheat sheet trap
     components/
       deep-dives.js         # Lab hub; adds learning goals and moves the quick check to the top
       deep-dives/
@@ -139,7 +161,8 @@ assets/
       wizards.js            # Decision wizard, path SVG, shared responsive table renderer
       cases.js              # Case studies view
       flashcards.js         # Flashcard deck
-      quiz.js               # Reusable quiz list
+      quiz.js               # Reusable quiz list (wrong answers are queued for review)
+      review.js             # Daily Review and Signal drill view
 ```
 
 ## Local Preview
@@ -167,10 +190,11 @@ npm run build:css
 2. Write `assets/js/components/deep-dives/<id>.js` and register its renderer in `RENDERERS` in `assets/js/components/deep-dives.js`. The lab needs:
    - an `<article>` with a direct `<header>` child, where the learning goals are inserted;
    - a `<section>` containing an `<h2>`, then a `<p>`, then a `<div id="<id>-quiz-container">`. This section is moved to the top as the quick check.
-3. Add a cheat sheet to `CHEAT_SHEETS` in `assets/js/data/cheat-sheets.js`.
+3. Add a cheat sheet to `CHEAT_SHEETS` in `assets/js/data/cheat-sheets.js`, and a true and false statement for each of its traps in `assets/js/data/trap-statements.js` (traps without one are left out of Daily Review).
 4. Add the sidebar link in `index.html` and the step in `STUDY_STEPS` in `assets/js/main.js`, then renumber the steps that follow.
-5. Optionally, link syllabus topics to the lab with `deepDiveId` in `assets/js/data/sections.js`.
-6. Run `npm run build:css`.
+5. If the lab's questions live in a new file under `assets/js/data/labs/`, add them to `quizCards()` in `assets/js/data/review-deck.js` so they appear in Daily Review.
+6. Optionally, link syllabus topics to the lab with `deepDiveId` in `assets/js/data/sections.js`.
+7. Run `npm run build:css`.
 
 Strings in the data files are inserted as HTML, so don't put `<` or `>` in them.
 
