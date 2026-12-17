@@ -33,6 +33,8 @@ export const SIGNALS = [
   { category: "data", source: "storage", cue: "Known pattern: move objects to a colder class after a set number of days", answer: "Lifecycle rule (SetStorageClass)" },
   { category: "data", source: "storage", cue: "Objects read less than once a year", answer: "Archive storage class" },
   { category: "data", source: "storage", cue: "Fast scratch space you can afford to lose when the VM restarts", answer: "Local SSD" },
+  { category: "data", source: "provisioning", cue: "Irreversible WORM compliance lock so even Project Owners cannot delete objects early", answer: "Bucket Retention Policy with Bucket Lock" },
+  { category: "data", source: "provisioning", cue: "Dual-region Cloud Storage needing a guaranteed 15-minute RPO target", answer: "Turbo Replication" },
 
   { category: "pipelines", source: "storage", cue: "Ingest events asynchronously for many independent consumers", answer: "Pub/Sub" },
   { category: "pipelines", source: "storage", cue: "New batch and streaming pipelines written in Apache Beam", answer: "Dataflow" },
@@ -64,6 +66,11 @@ export const SIGNALS = [
   { category: "security", source: "ai", cue: "Screen LLM prompts and responses for prompt injection and harmful content", answer: "Model Armor" },
   { category: "security", source: "ai", cue: "Discover, classify and de-identify PII in your data", answer: "Sensitive Data Protection" },
   { category: "security", source: "security", cue: "A guardrail project owners can't override, such as blocking service account keys", answer: "Organization Policy" },
+  { category: "security", source: "governance", cue: "Grant a role only during a 2-hour incident window or matching a resource prefix", answer: "IAM Conditions (or Privileged Access Manager)" },
+  { category: "security", source: "governance", cue: "Explicitly block an IAM permission regardless of inherited Allow grants", answer: "IAM Deny Policy" },
+  { category: "security", source: "governance", cue: "Enforce EU data residency and personnel controls for regulated workloads", answer: "Assured Workloads" },
+  { category: "security", source: "governance", cue: "Record every read of sensitive Cloud Storage objects for HIPAA or PCI audits", answer: "Data Access Audit Logs" },
+  { category: "security", source: "governance", cue: "Near-real-time log whenever Google Cloud support accesses your content", answer: "Access Transparency" },
 
   { category: "ai", source: "ai", cue: "Image labels and OCR, no training data", answer: "Prebuilt AI API (Cloud Vision API)" },
   { category: "ai", source: "ai", cue: "Answers from frequently changing private documents, with sources", answer: "Ground Gemini with RAG" },
@@ -71,6 +78,10 @@ export const SIGNALS = [
   { category: "ai", source: "ai", cue: "The scenario names a third-party or open model", answer: "Model Garden" },
   { category: "ai", source: "ai", cue: "Large-scale training on GPUs or TPUs orchestrated with GKE", answer: "AI Hypercomputer" },
   { category: "ai", source: "ai", cue: "Build, deploy and govern AI agents", answer: "Gemini Enterprise Agent Platform" },
+  { category: "ai", source: "mlops", cue: "Automate reproducible training, evaluation and registration steps for custom ML", answer: "Agent Platform Pipelines" },
+  { category: "ai", source: "mlops", cue: "Queued, non-preemptible GPU/TPU blocks for bursty multi-node jobs up to 7 days", answer: "Dynamic Workload Scheduler (Flex-start)" },
+  { category: "ai", source: "mlops", cue: "Extract structured JSON fields from scanned invoices, receipts or contracts", answer: "Document AI" },
+  { category: "ai", source: "mlops", cue: "Employee intranet Q&A grounded in Workspace and company documents with citations", answer: "NotebookLM Enterprise (Gemini Enterprise)" },
 
   { category: "migration", source: "migration", cue: "Data-center exit in under 6 months", answer: "Lift-and-shift with Migrate to Virtual Machines" },
   { category: "migration", source: "migration", cue: "Online transfer would take more than a week", answer: "Transfer Appliance" },
@@ -79,18 +90,25 @@ export const SIGNALS = [
   { category: "migration", source: "delivery", cue: "Managed canary or rolling promotions to GKE and Cloud Run", answer: "Cloud Deploy" },
   { category: "migration", source: "migration", cue: "Inventory servers, map dependencies and estimate TCO before migrating", answer: "Migration Center" },
   { category: "migration", source: "delivery", cue: "API monetization, a developer portal and multicloud APIs", answer: "Apigee" },
+  { category: "migration", source: "provisioning", cue: "Managed Google Cloud service that executes Terraform deployments and state", answer: "Infrastructure Manager" },
+  { category: "migration", source: "provisioning", cue: "Run offline integration tests for Spanner, Pub/Sub and Firestore in CI at zero cost", answer: "Google Cloud CLI local emulators" },
 
   { category: "finops", source: "finops", cue: "Steady spend across many VM families, regions, GKE and Cloud Run", answer: "Flexible (spend-based) CUD" },
   { category: "finops", source: "finops", cue: "Maximum discount for a stable workload in one region and machine family", answer: "Resource-based CUD" },
   { category: "finops", source: "finops", cue: "Fault-tolerant batch that can be interrupted at short notice", answer: "Spot VMs" },
   { category: "finops", source: "finops", cue: "No commitment: a discount just for running N1 VMs most of the month", answer: "Sustained use discounts" },
   { category: "finops", source: "finops", cue: "Before buying any 1- or 3-year commitment", answer: "Rightsize with Active Assist recommendations" },
-  { category: "finops", source: "wizards", cue: "A bring-your-own license requires dedicated physical servers", answer: "Sole-tenant nodes" },
+  { category: "compute", source: "wizards", cue: "A bring-your-own license requires dedicated physical servers", answer: "Sole-tenant nodes" },
+  { category: "compute", source: "provisioning", cue: "Exit VMware vSphere data center in weeks with zero re-architecture", answer: "Google Cloud VMware Engine (GCVE)" },
+  { category: "compute", source: "provisioning", cue: "Automate OS patching and software inventory across Compute Engine VMs", answer: "VM Manager (OS Config)" },
 
   { category: "ops", source: "sre", cue: "Which microservice hop adds the p99 latency?", answer: "Cloud Trace" },
   { category: "ops", source: "sre", cue: "Which function burns CPU or heap inside a process?", answer: "Cloud Profiler" },
   { category: "ops", source: "sre", cue: "Archive logs to BigQuery or Cloud Storage, or drop noisy ones", answer: "Log Router sinks and exclusions" },
   { category: "ops", source: "sre", cue: "Group unhandled exceptions and stack traces automatically", answer: "Error Reporting" },
   { category: "ops", source: "resilience", cue: "Must survive a full region outage", answer: "Multi-region design with cross-region replicas" },
-  { category: "ops", source: "resilience", cue: "Survive a zone failure at the lowest cost", answer: "Regional HA (multi-zone)" }
+  { category: "ops", source: "resilience", cue: "Survive a zone failure at the lowest cost", answer: "Regional HA (multi-zone)" },
+  { category: "ops", source: "operations", cue: "15-minute P1 SLA, dedicated Technical Account Manager and Black Friday Event Management", answer: "Customer Care Premium Support" },
+  { category: "ops", source: "operations", cue: "Inject controlled zone or latency faults to test failover runbooks safely", answer: "Chaos engineering (GameDays)" },
+  { category: "ops", source: "operations", cue: "Test your own GCP projects for vulnerabilities without prior Google permission (under AUP)", answer: "Penetration testing" }
 ];

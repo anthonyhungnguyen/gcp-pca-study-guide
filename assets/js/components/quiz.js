@@ -106,7 +106,7 @@ export function renderQuizList({ container, scoreEl, questions, answersState }) 
       letterEl.textContent = `${letter(optIdx)}.`;
 
       const textEl = document.createElement("span");
-      textEl.className = "flex-1";
+      textEl.className = "flex-1 min-w-0 break-words";
       textEl.textContent = optText;
 
       const srEl = document.createElement("span");

@@ -139,8 +139,22 @@ export function queueForToday(id) {
   saveReview(state);
 }
 
+export function queueManyForToday(ids) {
+  if (!ids || ids.length === 0) return;
+  const state = loadReview();
+  const day = today();
+  for (const id of ids) {
+    state.cards[id] = { b: 0, d: day };
+  }
+  saveReview(state);
+}
+
 export function recordQuizMiss(prompt) {
   queueForToday(quizCardId(prompt));
+}
+
+export function recordQuizMisses(prompts) {
+  queueManyForToday(prompts.map((p) => quizCardId(p)));
 }
 
 export function shuffle(items) {

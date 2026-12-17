@@ -23,6 +23,26 @@ export const TRAP_STATEMENTS = {
     { t: "In older material, \"Agent Builder\" can mean either the agent suite or the search product.", f: "In older material, \"Agent Builder\" always refers to one single product." },
     { t: "Model Armor and Sensitive Data Protection complement each other rather than overlap.", f: "Model Armor replaces Sensitive Data Protection for finding and de-identifying sensitive data." }
   ],
+  provisioning: [
+    { t: "Once Bucket Lock is applied, nobody—not even a Project Owner or Google Support—can shorten or remove the retention policy.", f: "A Project Owner can always shorten or remove a locked bucket retention policy." },
+    { t: "Remote Terraform state belongs in a versioned Cloud Storage bucket or Infrastructure Manager, never in Git.", f: "Storing terraform.tfstate directly in Git is the recommended way to share state across teams." },
+    { t: "API clients should retry transient 429 or 5xx errors with truncated exponential backoff and jitter.", f: "API clients should retry transient 429 or 5xx errors immediately in a tight loop without delay." }
+  ],
+  mlops: [
+    { t: "Feature Store and Model Monitoring help prevent and detect training-serving skew and drift.", f: "Training-serving skew only matters during offline model evaluation, never in production." },
+    { t: "Pick Document AI for structured key-value extraction from invoices or forms, and Cloud Vision API for generic labels or raw OCR.", f: "Cloud Vision API is preferred over Document AI when extracting structured line items from invoices." },
+    { t: "Dynamic Workload Scheduler (Flex-start) provisions non-preemptible GPU/TPU blocks for bursty multi-node jobs.", f: "Spot VMs guarantee uninterrupted GPU blocks for multi-node training without preemption." }
+  ],
+  governance: [
+    { t: "IAM Allow permissions granted at a Folder or Org level cannot be subtracted at a child Project.", f: "A Project Owner can revoke an IAM Allow binding that was inherited from a parent Folder." },
+    { t: "Data Access Audit Logs are off by default for Cloud Storage and incur Cloud Logging ingestion charges when enabled.", f: "Data Access Audit Logs are free and turned on by default for Cloud Storage buckets." },
+    { t: "Cloud KMS Admin permissions manage key rings and rotation without granting permission to decrypt data.", f: "Granting Cloud KMS Admin automatically lets that user decrypt data in Cloud Storage and BigQuery." }
+  ],
+  operations: [
+    { t: "You do not need prior permission from Google Cloud to penetration-test your own GCP projects under the Acceptable Use Policy.", f: "You must obtain written approval from Google Cloud 30 days before penetration-testing your own project." },
+    { t: "Only Premium Support includes a dedicated Technical Account Manager and Event Management Service.", f: "Enhanced Support includes a dedicated Technical Account Manager and Event Management Service." },
+    { t: "Request quota increases and run load tests weeks before a major launch.", f: "Wait until launch-day traffic ramps up before requesting GCP quota increases." }
+  ],
   syllabus: [
     { t: "The four case studies account for roughly 20–30% of exam questions.", f: "The four case studies account for only about 5% of exam questions." },
     { t: "\"Minimize operational overhead\" points to managed or serverless services.", f: "\"Minimize operational overhead\" usually points to self-managed VMs." },

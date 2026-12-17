@@ -1,5 +1,6 @@
 export const PRACTICE_QUESTIONS = [
   {
+    section: "section-1",
     domain: "Section 1 • Databases",
     prompt: "A global retailer needs a globally distributed transactional database for real-time inventory across North America, Europe, and Asia with strict external consistency, SQL semantics, and 99.999% availability. Which database should you recommend?",
     options: [
@@ -12,6 +13,7 @@ export const PRACTICE_QUESTIONS = [
     rationale: "Cloud Spanner provides global ACID transactions with external consistency, standard SQL, horizontal scalability, and a 99.999% multi-region SLA. Cloud SQL is single-region for writes, Bigtable lacks multi-row SQL ACID, and Firestore is document NoSQL."
   },
   {
+    section: "section-2",
     domain: "Section 2 • Hybrid Networking",
     prompt: "A healthcare SaaS provider is migrating latency-sensitive workloads from an on-premises colocation facility to Google Cloud. They require a dedicated 10 Gbps private connection with a 99.99% SLA and cannot send PHI traffic over the public internet. What should you provision?",
     options: [
@@ -24,6 +26,7 @@ export const PRACTICE_QUESTIONS = [
     rationale: "Dedicated Interconnect provides 10/100 Gbps private connectivity at Google colocation facilities. Achieving the 99.99% SLA requires 4 connections across 2 edge availability domains in 2 distinct metro areas."
   },
   {
+    section: "section-3",
     domain: "Section 3 • Perimeter & AI Security",
     prompt: "A financial services team stores sensitive PII in Cloud Storage and BigQuery and exposes a Vertex AI Gemini RAG application. You need to prevent compromised credentials from exfiltrating data to external GCP projects AND protect the LLM endpoint against prompt injection. Which combination should you deploy?",
     options: [
@@ -36,6 +39,7 @@ export const PRACTICE_QUESTIONS = [
     rationale: "VPC Service Controls builds a service-level perimeter preventing data exfiltration from Cloud Storage/BigQuery to unauthorized projects, Cloud DLP redacts/tokenizes PII, and Model Armor protects Gemini endpoints from prompt injection and unsafe responses."
   },
   {
+    section: "section-1",
     domain: "Section 1 • Telemetry Pipeline",
     prompt: "A connected-vehicle platform ingests millions of vehicle sensor events per second globally, requiring sub-10ms time-series lookups for live fleet diagnostics alongside petabyte-scale SQL analytics for R&D. Which pipeline fits best?",
     options: [
@@ -48,6 +52,7 @@ export const PRACTICE_QUESTIONS = [
     rationale: "Pub/Sub buffers massive streaming ingestion, Dataflow performs streaming transformations/fan-out, Bigtable handles high-throughput sub-10ms time-series lookups, and BigQuery serves petabyte-scale SQL analytics."
   },
   {
+    section: "section-3",
     domain: "Section 3 • Identity & Keyless Auth",
     prompt: "Your CI/CD pipelines run in GitHub Actions and must deploy Terraform infrastructure to Google Cloud without storing long-lived JSON service account keys. What is the recommended approach?",
     options: [
@@ -60,6 +65,7 @@ export const PRACTICE_QUESTIONS = [
     rationale: "Workload Identity Federation exchanges external OIDC tokens (e.g., from GitHub Actions) for short-lived Google Cloud credentials via service account impersonation, eliminating static JSON keys."
   },
   {
+    section: "section-1",
     domain: "Section 1 • Compute & Media",
     prompt: "A media company processes unpredictable bursts of non-urgent 4K video transcoding jobs that can safely be checkpointed and restarted, and wants to minimize compute spend and cluster management overhead. Which architecture is most cost-effective?",
     options: [
@@ -72,6 +78,7 @@ export const PRACTICE_QUESTIONS = [
     rationale: "Cloud Batch natively provisions and tears down compute per job and supports Spot VMs (up to ~60–91% savings) for fault-tolerant batch workloads like media transcoding."
   },
   {
+    section: "section-4",
     domain: "Section 4 & 5 • Deployment & Implementation",
     prompt: "During a major API rollout on GKE, you want automated progressive delivery (10% → 50% → 100% canary traffic shift) with built-in approval gates and minimal custom scripting. Which Google Cloud service should you use?",
     options: [
@@ -84,6 +91,7 @@ export const PRACTICE_QUESTIONS = [
     rationale: "Cloud Deploy provides managed continuous delivery to GKE and Cloud Run with built-in promotion, approval gates, and canary/progressive rollout strategies."
   },
   {
+    section: "section-6",
     domain: "Section 6 • Operations Excellence & SRE",
     prompt: "An e-commerce service has an availability SLO of 99.9% over a rolling 28-day window. After a bad release consumes 100% of the monthly error budget in the first week, what should the SRE and product teams do according to SRE best practices?",
     options: [
@@ -94,6 +102,188 @@ export const PRACTICE_QUESTIONS = [
     ],
     answer: 2,
     rationale: "Error budgets align velocity and reliability: when the error budget is exhausted, feature launches pause (except urgent reliability/security fixes) while engineering invests in stability."
+  },
+  {
+    section: "section-2",
+    domain: "Section 2.2 • Storage Provisioning",
+    prompt: "A media archive uses a dual-region Cloud Storage bucket spanning two European regions. Business continuity requires a guaranteed 15-minute RPO for newly uploaded objects across both regions. What must you enable?",
+    options: [
+      "Standard multi-region storage without replication settings",
+      "Autoclass on a single-region bucket",
+      "Weekly Storage Transfer Service jobs to Archive class",
+      "Turbo Replication on the dual-region bucket"
+    ],
+    answer: 3,
+    rationale: "Default async cross-region replication has no formal RPO SLA. Turbo Replication on a dual-region bucket targets a 15-minute RPO across the two paired regions."
+  },
+  {
+    section: "section-2",
+    domain: "Section 2.3 • Compute & OS Patching",
+    prompt: "You manage 400 Linux and Windows Compute Engine VMs across multiple projects and need automated OS patch schedules, software inventory reporting, and OS configuration enforcement without installing custom Ansible servers. What should you use?",
+    options: [
+      "Manual SSH loops from Cloud Shell every Friday night",
+      "VM Manager (OS Config API) across your projects",
+      "Cloud Armor WAF rules",
+      "Cloud Trace sampling"
+    ],
+    answer: 1,
+    rationale: "VM Manager (OS Config) is Google Cloud's native agent-backed suite for OS patch management, package inventory, and OS policies across Compute Engine fleets."
+  },
+  {
+    section: "section-2",
+    domain: "Section 2.4 • MLOps & Serverless Triggers",
+    prompt: "Whenever partner labs upload new radiology training datasets into a Cloud Storage bucket, you want to automatically validate the schema and launch an Agent Platform Pipeline run with zero idle compute cost between uploads. What triggers the pipeline?",
+    options: [
+      "A 24/7 polling loop running on an n2-standard-16 VM",
+      "Manually logging into the console each morning",
+      "An Eventarc / Cloud Storage trigger invoking a Cloud Run function that submits the Agent Platform Pipeline job",
+      "A Cloud DNS inbound forwarding policy"
+    ],
+    answer: 2,
+    rationale: "Eventarc + Cloud Run functions react to Cloud Storage object-finalize events serverless-style and trigger Agent Platform Pipelines with zero idle cost."
+  },
+  {
+    section: "section-2",
+    domain: "Section 2.5 • Gemini Enterprise & Open Models",
+    prompt: "Employees across legal, HR and engineering need an internal AI workspace to query Google Drive docs, PDFs and slides with source-cited answers, while an ML team must separately host Llama open weights on dedicated infrastructure. Which pairing fits?",
+    options: [
+      "Cloud Vision API for employee Q&A and Cloud SQL for Llama weights",
+      "Transfer Appliance for Drive search and Cloud NAT for open models",
+      "Bigtable for PDFs and Apigee for model weights",
+      "NotebookLM Enterprise (Gemini Enterprise) for employee grounded Q&A, and Model Garden deployed to Agent Platform / GKE for the open model"
+    ],
+    answer: 3,
+    rationale: "Gemini Enterprise (including NotebookLM Enterprise) delivers grounded, cited enterprise knowledge search for employees, while Model Garden is the catalog to deploy and serve open/partner models like Llama."
+  },
+  {
+    section: "section-3",
+    domain: "Section 3.1 • IAM & Organization Policies",
+    prompt: "A project team accidentally spun up VMs with public IP addresses and created downloadable service account JSON keys despite security guidelines. How do you enforce a hard guardrail across the entire Organization that Project Owners cannot override?",
+    options: [
+      "Enable constraints/compute.vmExternalIpAccess and constraints/iam.disableServiceAccountKeyCreation Organization Policies at the Organization or Folder node",
+      "Send an email reminding Project Owners not to click external IP checkboxes",
+      "Assign everyone Basic Viewer instead of Predefined roles at the Project level only",
+      "Create a VPC Firewall egress rule allowing 0.0.0.0/0"
+    ],
+    answer: 0,
+    rationale: "Organization Policies enforce centralized resource restrictions downward across Folders and Projects, and Project Owners cannot override them."
+  },
+  {
+    section: "section-3",
+    domain: "Section 3.2 • Compliance & Auditing",
+    prompt: "During a PCI-DSS audit, an assessor asks how you ensure credit card PANs never enter BigQuery analytics tables raw AND how you monitor configuration or IAM changes across all projects for over a year. Which combination satisfies both?",
+    options: [
+      "Store raw PANs in BigQuery and rely on 30-day Data Access logs only",
+      "Disable Admin Activity logs to keep the Cloud Logging budget low",
+      "Use Cloud CDN to cache credit card numbers at edge PoPs",
+      "Sensitive Data Protection (Cloud DLP) tokenization/redaction in the ingestion pipeline, plus Admin Activity Audit Logs (retained 400 days by default) exported to a centralized Cloud Logging sink"
+    ],
+    answer: 3,
+    rationale: "Sensitive Data Protection redacts or tokenizes PCI PANs before analytical storage, while Admin Activity Audit Logs are always on, free, and retained for 400 days (and exportable for multi-year retention)."
+  },
+  {
+    section: "section-4",
+    domain: "Section 4.1 • Service Catalog & Provisioning",
+    prompt: "Your platform team wants application developers to self-serve pre-approved, security-compliant GKE namespaces and Cloud SQL instances without giving every developer raw Terraform Organization Admin rights. What should you publish?",
+    options: [
+      "Give every developer the Organization Administrator role so they can click around in the console",
+      "Curated Terraform modules via Cloud Service Catalog (or Infrastructure Manager templates) vetted by security and platform teams",
+      "Share a single root service account JSON key in Slack",
+      "Ask developers to open manual email tickets for every dev environment"
+    ],
+    answer: 1,
+    rationale: "Service Catalog (paired with Infrastructure Manager / Terraform templates) lets platform teams offer governed, reusable, least-privilege self-service provisioning."
+  },
+  {
+    section: "section-4",
+    domain: "Section 4.1 • Troubleshooting & Root Cause Analysis",
+    prompt: "After a production deployment causes intermittent 502 errors, you want to reduce mean time to resolution (MTTR) in future incidents by standardizing root cause analysis and validation across engineering teams. What combination fits Google Cloud SRE & process best practices?",
+    options: [
+      "Require engineers responsible for the bug to approve deployments manually via spreadsheets",
+      "Disable Cloud Logging during incidents to avoid noisy logs",
+      "Run blameless postmortems focused on systemic gaps, add automated canary/regression gates to Cloud Deploy, and use Gemini Cloud Assist Investigations + Cloud Trace to isolate root causes",
+      "Remove staging environments so all fixes go straight to production"
+    ],
+    answer: 2,
+    rationale: "Blameless postmortems convert failures into automated CI/CD checks and runbook improvements, while Gemini Cloud Assist Investigations and Cloud Trace speed up root cause analysis."
+  },
+  {
+    section: "section-4",
+    domain: "Section 4.2 • Business & Change Management",
+    prompt: "A retail company transitioning from 3-year hardware CapEx cycles to cloud OpEx sees engineering velocity stall because teams fear breaking production and lack Terraform skills. What organizational step resolves this best?",
+    options: [
+      "Ban all cloud deployments until every employee completes a 6-month kernel engineering course",
+      "Force teams to provision every VM manually through the console without templates",
+      "Require finance sign-off by paper memo before any autoscaling event",
+      "Create a Cloud Center of Excellence (CCoE) that provides reusable Infrastructure Manager/Terraform landing-zone templates, runs hands-on enablement, and pairs FinOps budgets with product teams"
+    ],
+    answer: 3,
+    rationale: "A CCoE accelerates safe adoption by packaging security/network guardrails into reusable IaC templates, closing skills gaps, and establishing clear OpEx FinOps ownership."
+  },
+  {
+    section: "section-5",
+    domain: "Section 5.1 • API Management",
+    prompt: "An enterprise wants to expose internal billing microservices to external third-party partners with usage-based API monetization, OAuth2 mediation, rate quotas, and a self-service developer portal. Which service should sit in front of the APIs?",
+    options: [
+      "Apigee API Management",
+      "Cloud Armor alone",
+      "Cloud NAT",
+      "Internal Passthrough Network Load Balancer"
+    ],
+    answer: 0,
+    rationale: "Apigee provides full enterprise API lifecycle management including developer portals, monetization, rate limiting, and OAuth/JWT transformation—far beyond API Gateway's lightweight proxy."
+  },
+  {
+    section: "section-5",
+    domain: "Section 5.2 • Developer Inner Loop & Tooling",
+    prompt: "An engineering team builds microservices targeting Cloud Run and GKE and wants live container debugging inside VS Code / IntelliJ plus a browser-based emergency admin shell that already has gcloud, bq and kubectl installed. Which tools fit?",
+    options: [
+      "Transfer Appliance for VS Code debugging and Cloud Profiler for running kubectl",
+      "Cloud Code for local/IDE Kubernetes & Cloud Run development, and Cloud Shell for pre-authenticated browser CLI access",
+      "Migrate to Virtual Machines for IDE breakpoints",
+      "Cloud Billing Export for CLI commands"
+    ],
+    answer: 1,
+    rationale: "Cloud Code integrates GKE and Cloud Run debugging/skaffold workflows into local IDEs, while Cloud Shell provides an ephemeral pre-authenticated cloud terminal with gcloud, bq, and kubectl."
+  },
+  {
+    section: "section-5",
+    domain: "Section 5.2 • Programmatic Tooling & APIs",
+    prompt: "A backend microservice calls a Google Cloud API heavily during peak traffic and occasionally receives HTTP 429 Too Many Requests and 503 Service Unavailable responses. What client-side implementation best practice prevents cascading retries?",
+    options: [
+      "Retry immediately in a tight while-true loop with zero delay",
+      "Hardcode a static service account JSON key inside the container image",
+      "Use official Google Cloud client libraries configured with truncated exponential backoff and random jitter",
+      "Recreate the GKE cluster on every 429 error"
+    ],
+    answer: 2,
+    rationale: "Truncated exponential backoff with jitter spreads retries out instead of creating a thundering herd against rate-limited APIs, and official client libraries handle ADC authentication cleanly."
+  },
+  {
+    section: "section-6",
+    domain: "Section 6.4 • Capacity & Support Readiness",
+    prompt: "Four weeks before a televised global sports event expected to drive 15x normal API traffic, what should the cloud architect do to prevent hard capacity ceilings and ensure 15-minute incident escalation?",
+    options: [
+      "Wait until kickoff to check regional quotas and rely on Basic Support",
+      "Switch from Global External Application LB to a single-zone VM",
+      "Set Cloud Run max-instances to 1 so costs never rise",
+      "Submit vCPU/IP/API quota increase requests early, run production-scale load tests, configure Cloud Run/MIG scaling limits, and engage Premium Support Event Management Service"
+    ],
+    answer: 3,
+    rationale: "Quota increases take time and must be requested before launch; Premium Support's Event Management Service and TAM team align Google Cloud capacity and rapid 15-minute P1 escalation for major events."
+  },
+  {
+    section: "section-6",
+    domain: "Section 6.5 & 6.6 • Quality Gates & Chaos Testing",
+    prompt: "To prevent vulnerable containers or broken Terraform changes from reaching production AND to prove your multi-zone GKE service fails over cleanly, which two practices should you combine?",
+    options: [
+      "Automated CI/CD quality gates (unit/integration tests, Artifact Analysis CVE gates, Terraform policy checks) plus scheduled Chaos Engineering GameDays with blast-radius abort controls",
+      "Skip automated tests in CI so deploys move faster, and wait for a real zone outage to test failover",
+      "Manually edit production deployments during peak traffic",
+      "Ask Google Support for written permission 30 days before running a unit test"
+    ],
+    answer: 0,
+    rationale: "Quality gates catch defects and policy violations prior to production, while Chaos Engineering GameDays safely verify automated failover and alerting under controlled fault injection."
   }
 ];
 
@@ -216,6 +406,7 @@ export const SECURITY_QUESTIONS = [
 
 export const DELIVERY_QUESTIONS = [
   {
+    section: "section-5",
     domain: "Delivery Check 1",
     prompt: "You are moving 600 TB of genomic archives from an on-premises NAS to Cloud Storage. Your office WAN link is 100 Mbps and cannot be saturated for months. What is the fastest, safest approach?",
     options: [
@@ -228,6 +419,7 @@ export const DELIVERY_QUESTIONS = [
     rationale: "At 100 Mbps, 600 TB would take over a year over the wire. Google's rule of thumb: when online transfer takes >1 week, use Transfer Appliance."
   },
   {
+    section: "section-5",
     domain: "Delivery Check 2",
     prompt: "You need to continuously stream live Oracle OLTP inserts and updates into BigQuery for near-real-time analytics with minimal operational overhead. Which service fits?",
     options: [
@@ -240,6 +432,7 @@ export const DELIVERY_QUESTIONS = [
     rationale: "Datastream provides serverless change-data-capture (CDC) streaming directly from Oracle, MySQL, PostgreSQL, or SQL Server into BigQuery or Cloud Storage."
   },
   {
+    section: "section-4",
     domain: "Delivery Check 3",
     prompt: "Your team wants a managed CI/CD deployment pipeline to GKE that promotes releases Dev → Staging → Prod with manual approval gates and 10% → 50% → 100% canary traffic shifts. Which tool should you choose?",
     options: [

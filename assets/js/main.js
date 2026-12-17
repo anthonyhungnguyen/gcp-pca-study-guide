@@ -1,15 +1,13 @@
 import { clearProgress, loadTheme, saveTheme } from "./state.js";
-import { PRACTICE_QUESTIONS } from "./data/quiz.js";
 import { mountSyllabus } from "./components/syllabus.js";
 import { mountDeepDives } from "./components/deep-dives.js";
 import { mountWizardsAndMatrices } from "./components/wizards.js";
 import { mountCaseStudies } from "./components/cases.js";
 import { mountFlashcards } from "./components/flashcards.js";
 import { mountReview } from "./components/review.js";
+import { mountPractice } from "./components/practice.js";
 import { getReviewDeck } from "./data/review-deck.js";
 import { countDue, loadReview } from "./review-store.js";
-import { renderQuizList } from "./components/quiz.js";
-import { renderCheatSheet } from "./components/cheat-sheet.js";
 
 const STUDY_STEPS = [
   { step: "syllabus", route: "syllabus", subtopic: null, label: "1. Exam Syllabus", title: "Exam Syllabus" },
@@ -22,13 +20,17 @@ const STUDY_STEPS = [
   { step: "deep-dives/ai", route: "deep-dives", subtopic: "ai", label: "8. AI & ML", title: "AI & ML" },
   { step: "deep-dives/migration", route: "deep-dives", subtopic: "migration", label: "9. Migration Strategy", title: "Migration Strategy" },
   { step: "deep-dives/networking", route: "deep-dives", subtopic: "networking", label: "10. Hybrid Networking", title: "Hybrid Networking" },
-  { step: "deep-dives/security", route: "deep-dives", subtopic: "security", label: "11. Security & KMS", title: "Security & KMS" },
-  { step: "deep-dives/delivery", route: "deep-dives", subtopic: "delivery", label: "12. CI/CD & Migrations", title: "CI/CD & Migrations" },
-  { step: "deep-dives/sre", route: "deep-dives", subtopic: "sre", label: "13. SRE & Cloud Ops", title: "SRE & Cloud Ops" },
-  { step: "wizards", route: "wizards", subtopic: null, label: "14. Wizards & Matrices", title: "Wizards & Matrices" },
-  { step: "cases", route: "cases", subtopic: null, label: "15. Official Case Studies", title: "Official Case Studies" },
-  { step: "flashcards", route: "flashcards", subtopic: null, label: "16. Contrast Flashcards", title: "Contrast Flashcards" },
-  { step: "practice", route: "practice", subtopic: null, label: "17. Practice Scenarios", title: "Practice Scenarios" }
+  { step: "deep-dives/provisioning", route: "deep-dives", subtopic: "provisioning", label: "11. Provisioning & IaC", title: "Provisioning & IaC" },
+  { step: "deep-dives/mlops", route: "deep-dives", subtopic: "mlops", label: "12. MLOps & AI APIs", title: "MLOps & AI APIs" },
+  { step: "deep-dives/governance", route: "deep-dives", subtopic: "governance", label: "13. IAM & Compliance", title: "IAM & Compliance" },
+  { step: "deep-dives/security", route: "deep-dives", subtopic: "security", label: "14. Security & KMS", title: "Security & KMS" },
+  { step: "deep-dives/delivery", route: "deep-dives", subtopic: "delivery", label: "15. CI/CD & Migrations", title: "CI/CD & Migrations" },
+  { step: "deep-dives/sre", route: "deep-dives", subtopic: "sre", label: "16. SRE & Cloud Ops", title: "SRE & Cloud Ops" },
+  { step: "deep-dives/operations", route: "deep-dives", subtopic: "operations", label: "17. Processes & Readiness", title: "Processes & Readiness" },
+  { step: "wizards", route: "wizards", subtopic: null, label: "18. Wizards & Matrices", title: "Wizards & Matrices" },
+  { step: "cases", route: "cases", subtopic: null, label: "19. Official Case Studies", title: "Official Case Studies" },
+  { step: "flashcards", route: "flashcards", subtopic: null, label: "20. Contrast Flashcards", title: "Contrast Flashcards" },
+  { step: "practice", route: "practice", subtopic: null, label: "21. Practice & Mock Exam", title: "Practice & Mock Exam" }
 ];
 
 const ROUTES = ["review", "syllabus", "deep-dives", "wizards", "cases", "flashcards", "practice"];
@@ -264,51 +266,6 @@ function bootstrap() {
   window.addEventListener("popstate", () => syncFromLocation({ moveFocus: true }));
   window.addEventListener("hashchange", () => syncFromLocation({ moveFocus: true }));
   syncFromLocation({ moveFocus: false });
-}
-
-function mountPractice(practiceView) {
-  practiceView.innerHTML = `
-    <article class="space-y-8">
-      <header class="space-y-3 border-b border-[var(--card-border)] pb-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Practice Scenarios</h1>
-          <div class="flex items-center gap-3 shrink-0">
-            <span id="quiz-score" class="text-sm font-semibold tabular-nums">Score: 0 / ${PRACTICE_QUESTIONS.length}</span>
-            <button id="reset-quiz-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">
-              Reset Quiz
-            </button>
-          </div>
-        </div>
-        <p class="prose-measure text-[var(--muted-foreground)]">
-          Test your architectural judgment across all 6 domains and the 4 official case studies. Each option reveals why the winning choice satisfies the prompt's constraints and why the distractors fail.
-        </p>
-      </header>
-
-      <div id="practice-cheat-sheet"></div>
-      <div id="quiz-container" class="space-y-5"></div>
-    </article>
-  `;
-
-  let practiceAnswers = new Array(PRACTICE_QUESTIONS.length).fill(null);
-  practiceView.querySelector("#practice-cheat-sheet").appendChild(renderCheatSheet("practice"));
-  const quizContainer = practiceView.querySelector("#quiz-container");
-  const quizScore = practiceView.querySelector("#quiz-score");
-  const resetQuizBtn = practiceView.querySelector("#reset-quiz-btn");
-
-  const renderPractice = () => {
-    renderQuizList({
-      container: quizContainer,
-      scoreEl: quizScore,
-      questions: PRACTICE_QUESTIONS,
-      answersState: practiceAnswers
-    });
-  };
-
-  resetQuizBtn.addEventListener("click", () => {
-    practiceAnswers = new Array(PRACTICE_QUESTIONS.length).fill(null);
-    renderPractice();
-  });
-  renderPractice();
 }
 
 bootstrap();

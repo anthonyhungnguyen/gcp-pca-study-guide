@@ -110,5 +110,33 @@ export const CONTRAST_FLASHCARDS = [
     front: "Cloud Trace vs. Cloud Profiler",
     answer: "Cloud Trace follows distributed request waterfalls across microservices to find which RPC/service causes p99 latency. Cloud Profiler continuously samples CPU and heap allocations inside a process (<0.5% overhead).",
     trigger: "Slow microservice hop (Trace) vs. hot CPU function or memory leak (Profiler)"
+  },
+  {
+    id: "fc-iam-roles",
+    category: "IAM & Governance",
+    front: "Basic vs. Predefined vs. Custom IAM Roles",
+    answer: "Basic roles (Owner/Editor/Viewer) are too broad for production. Predefined roles are Google-maintained per-service roles (default choice). Custom roles give exact permission control when predefined is too broad, at the cost of self-maintenance.",
+    trigger: "Never in prod (Basic) vs. default least-privilege (Predefined) vs. strict audit fit (Custom)"
+  },
+  {
+    id: "fc-audit-logs",
+    category: "Compliance & Auditing",
+    front: "Admin Activity vs. Data Access vs. Access Transparency",
+    answer: "Admin Activity logs (free, 400d, always ON) track config/IAM changes. Data Access logs (paid, 30d, OFF by default except BigQuery) track data reads/writes. Access Transparency logs Google support personnel access to your content.",
+    trigger: "IAM/config audit (Admin Activity) vs. PHI/GCS reads (Data Access) vs. Google staff access (Access Transparency)"
+  },
+  {
+    id: "fc-tf-inframan",
+    category: "IaC & Implementation",
+    front: "Self-Managed Terraform vs. Infrastructure Manager",
+    answer: "Self-managed Terraform runs in your CI (store state in a versioned Cloud Storage bucket with WIF auth). Infrastructure Manager executes Terraform natively inside GCP, managing Cloud Build execution and state automatically.",
+    trigger: "Existing CI/multi-cloud runner (Terraform + GCS state) vs. GCP-managed Terraform (Infra Manager)"
+  },
+  {
+    id: "fc-testing-types",
+    category: "Production Readiness",
+    front: "Load Testing vs. Chaos Engineering vs. Penetration Testing",
+    answer: "Load testing checks throughput/autoscaling under peak traffic. Chaos engineering injects controlled faults to prove failover and alerting. Penetration testing probes security flaws (allowed on your own GCP projects without prior Google notice under AUP).",
+    trigger: "Peak traffic capacity (Load) vs. resilience/failover (Chaos) vs. security exploits (Pen test)"
   }
 ];

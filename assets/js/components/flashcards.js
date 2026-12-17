@@ -18,13 +18,13 @@ export function mountFlashcards(container) {
       <section class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter flashcards">
-            <button type="button" data-fc-filter="all" aria-pressed="true" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer">All (16)</button>
+            <button type="button" data-fc-filter="all" aria-pressed="true" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer">All (${CONTRAST_FLASHCARDS.length})</button>
             <button type="button" data-fc-filter="review" aria-pressed="false" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer">Needs Review</button>
             <button type="button" data-fc-filter="mastered" aria-pressed="false" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer">Mastered</button>
           </div>
 
           <div class="flex items-center gap-2.5">
-            <span id="fc-mastery-label" class="text-xs font-semibold tabular-nums text-[var(--muted-foreground)]">0 / 16 Mastered</span>
+            <span id="fc-mastery-label" class="text-xs font-semibold tabular-nums text-[var(--muted-foreground)]">0 / ${CONTRAST_FLASHCARDS.length} Mastered</span>
             <button id="fc-shuffle-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">
               Shuffle
             </button>

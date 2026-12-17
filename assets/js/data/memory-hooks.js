@@ -73,5 +73,29 @@ export const MEMORY_HOOKS = [
       "Tune the model",
       "Train your own model"
     ]
+  },
+  {
+    id: "audit-logs",
+    sheet: "governance",
+    title: "The four Cloud Audit Log streams and defaults",
+    hook: "ASPD: Always Save Policy, Data costs extra",
+    items: [
+      "Admin Activity: always ON, free, 400 days",
+      "System Event: always ON, free, 400 days",
+      "Policy Denied: ON by default, 30 days",
+      "Data Access: OFF by default (except BigQuery), paid, 30 days"
+    ]
+  },
+  {
+    id: "support-tiers",
+    sheet: "operations",
+    title: "Google Cloud Customer Care tiers, lowest to highest",
+    hook: "B-S-E-P: Billing, Standard 4h, Enhanced 1h, Premium 15m + TAM",
+    items: [
+      "Basic: billing and account cases only",
+      "Standard: P2 within 4 hours during business hours",
+      "Enhanced: P1 within 1 hour, 24/7 coverage",
+      "Premium: P1 within 15 minutes, dedicated TAM and Event Management"
+    ]
   }
 ];

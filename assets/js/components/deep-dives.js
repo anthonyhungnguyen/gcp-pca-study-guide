@@ -11,6 +11,10 @@ import { renderRequirementsDeepDive } from "./deep-dives/requirements.js";
 import { renderStorageDeepDive } from "./deep-dives/storage.js";
 import { renderCloudNetDeepDive } from "./deep-dives/cloudnet.js";
 import { renderAiDeepDive } from "./deep-dives/ai.js";
+import { renderProvisioningDeepDive } from "./deep-dives/provisioning.js";
+import { renderMlopsDeepDive } from "./deep-dives/mlops.js";
+import { renderGovernanceDeepDive } from "./deep-dives/governance.js";
+import { renderOperationsDeepDive } from "./deep-dives/operations.js";
 
 const RENDERERS = {
   requirements: renderRequirementsDeepDive,
@@ -22,9 +26,13 @@ const RENDERERS = {
   resilience: renderResilienceDeepDive,
   compute: renderComputeDeepDive,
   networking: renderNetworkingDeepDive,
+  provisioning: renderProvisioningDeepDive,
+  mlops: renderMlopsDeepDive,
+  governance: renderGovernanceDeepDive,
   security: renderSecurityDeepDive,
   delivery: renderDeliveryDeepDive,
-  sre: renderSreDeepDive
+  sre: renderSreDeepDive,
+  operations: renderOperationsDeepDive
 };
 
 // Puts "what you'll learn" under the lab header and moves the lab's quiz up to just

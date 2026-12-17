@@ -96,12 +96,14 @@ export const EXAM_SECTIONS = [
           {
             id: "s2-storage",
             title: "2.2 Storage systems",
-            detail: "Storage allocation, security and access management, data transfer and latency, retention and lifecycle (Object Lifecycle Management, Autoclass), data growth planning, backup and recovery; Storage Transfer Service and Transfer Appliance."
+            detail: "Storage allocation, security and access management, data transfer and latency, retention and lifecycle (Object Lifecycle Management, Autoclass), data growth planning, backup and recovery; Storage Transfer Service and Transfer Appliance.",
+            deepDiveId: "provisioning"
           },
           {
             id: "s2-iac",
             title: "2.3 Compute systems",
-            detail: "Compute provisioning (MIGs, autoscaling, quotas), Spot vs. standard VMs, networking for Compute Engine, GKE, serverless and Google Cloud VMware Engine, infrastructure orchestration and patch management (Terraform, Infrastructure Manager), container orchestration, serverless computing."
+            detail: "Compute provisioning (MIGs, autoscaling, quotas), Spot vs. standard VMs, networking for Compute Engine, GKE, serverless and Google Cloud VMware Engine, infrastructure orchestration and patch management (Terraform, Infrastructure Manager), container orchestration, serverless computing.",
+            deepDiveId: "provisioning"
           }
         ]
       },
@@ -111,12 +113,14 @@ export const EXAM_SECTIONS = [
           {
             id: "s2-mlops",
             title: "2.4 End-to-end ML workflows on Agent Platform",
-            detail: "Agent Platform Pipelines to automate and orchestrate the ML lifecycle, data integration, AI Hypercomputer (GPUs and TPUs for training and serving, consumption models, large-scale training), Cloud Run functions for ML/AI workloads."
+            detail: "Agent Platform Pipelines to automate and orchestrate the ML lifecycle, data integration, AI Hypercomputer (GPUs and TPUs for training and serving, consumption models, large-scale training), Cloud Run functions for ML/AI workloads.",
+            deepDiveId: "mlops"
           },
           {
             id: "s2-aiapis",
             title: "2.5 Prebuilt AI solutions & APIs",
-            detail: "Choosing among Google AI APIs (Search, Conversation, Vision, Image, Video, Audio), Gemini Enterprise features (AI agents, NotebookLM), integrating Model Garden models into solutions."
+            detail: "Choosing among Google AI APIs (Search, Conversation, Vision, Image, Video, Audio), Gemini Enterprise features (AI agents, NotebookLM), integrating Model Garden models into solutions.",
+            deepDiveId: "mlops"
           }
         ]
       }
@@ -137,7 +141,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s3-iam",
             title: "3.1 Resource hierarchy, IAM & separation of duties",
-            detail: "Org → Folders → Projects, IAM least privilege, predefined vs. custom roles, IAM Conditions, separation of duties, Organization Policies."
+            detail: "Org → Folders → Projects, IAM least privilege, predefined vs. custom roles, IAM Conditions, separation of duties, Organization Policies.",
+            deepDiveId: "governance"
           },
           {
             id: "s3-dataprotect",
@@ -148,12 +153,14 @@ export const EXAM_SECTIONS = [
           {
             id: "s3-supplychain",
             title: "3.1 Software supply chain & AI security",
-            detail: "Binary Authorization, Artifact Registry vulnerability scanning, Sensitive Data Protection (Cloud DLP) redaction/tokenization, Model Armor (prompt injection & safety guardrails), secure model deployment."
+            detail: "Binary Authorization, Artifact Registry vulnerability scanning, Sensitive Data Protection (Cloud DLP) redaction/tokenization, Model Armor (prompt injection & safety guardrails), secure model deployment.",
+            deepDiveId: "security"
           },
           {
             id: "s3-compliance",
             title: "3.2 Compliance & auditing",
-            detail: "Health-record privacy (HIPAA), children's privacy, data privacy, ownership and sovereignty (GDPR, Assured Workloads), credit card and PII handling (PCI-DSS), industry certifications (SOC 2); audits with Cloud Audit Logs (Admin Activity, Data Access, System Event) and Access Transparency."
+            detail: "Health-record privacy (HIPAA), children's privacy, data privacy, ownership and sovereignty (GDPR, Assured Workloads), credit card and PII handling (PCI-DSS), industry certifications (SOC 2); audits with Cloud Audit Logs (Admin Activity, Data Access, System Event) and Access Transparency.",
+            deepDiveId: "governance"
           }
         ]
       }
@@ -180,7 +187,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s4-business",
             title: "4.2 Business processes",
-            detail: "Stakeholder management (influencing, facilitation), change management, team assessment and skills readiness, decision-making processes, customer success management, cost and resource optimization (CapEx/OpEx), business continuity."
+            detail: "Stakeholder management (influencing, facilitation), change management, team assessment and skills readiness, decision-making processes, customer success management, cost and resource optimization (CapEx/OpEx), business continuity.",
+            deepDiveId: "operations"
           }
         ]
       }
@@ -207,7 +215,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s5-tooling",
             title: "5.2 Interacting with Google Cloud programmatically",
-            detail: "Cloud Shell Editor and Terminal, Cloud Code, Google Cloud SDK (gcloud, gsutil, bq), emulators (Bigtable, Spanner, Pub/Sub, Firestore), Infrastructure as Code (Terraform), Google API access best practices and client libraries."
+            detail: "Cloud Shell Editor and Terminal, Cloud Code, Google Cloud SDK (gcloud, gsutil, bq), emulators (Bigtable, Spanner, Pub/Sub, Firestore), Infrastructure as Code (Terraform), Google API access best practices and client libraries.",
+            deepDiveId: "provisioning"
           }
         ]
       }
@@ -228,7 +237,8 @@ export const EXAM_SECTIONS = [
           {
             id: "s6-waf",
             title: "6.1 Well-Architected Framework (Operational Excellence)",
-            detail: "Principles and recommendations of the operational excellence pillar: operational readiness, incident management, resource optimization, automation, continuous improvement."
+            detail: "Principles and recommendations of the operational excellence pillar: operational readiness, incident management, resource optimization, automation, continuous improvement.",
+            deepDiveId: "sre"
           },
           {
             id: "s6-sre",
@@ -245,17 +255,20 @@ export const EXAM_SECTIONS = [
           {
             id: "s6-scale",
             title: "6.4 Supporting deployed solutions",
-            detail: "Adopting managed services to minimize toil, capacity planning, autoscaling tuning, automated alerting and remediation, blameless postmortems, working with Google Cloud Customer Care."
+            detail: "Adopting managed services to minimize toil, capacity planning, autoscaling tuning, automated alerting and remediation, blameless postmortems, working with Google Cloud Customer Care.",
+            deepDiveId: "operations"
           },
           {
             id: "s6-quality",
             title: "6.5 Evaluating quality control measures",
-            detail: "Quality gates in CI/CD, test coverage and validation, SLO compliance reviews, post-release verification."
+            detail: "Quality gates in CI/CD, test coverage and validation, SLO compliance reviews, post-release verification.",
+            deepDiveId: "operations"
           },
           {
             id: "s6-reliability",
             title: "6.6 Reliability in production",
-            detail: "Chaos engineering, penetration testing, load testing."
+            detail: "Chaos engineering, penetration testing, load testing.",
+            deepDiveId: "operations"
           }
         ]
       }

@@ -2,6 +2,10 @@ import { REQUIREMENTS_GOALS } from "./labs/requirements.js";
 import { STORAGE_GOALS } from "./labs/storage.js";
 import { CLOUDNET_GOALS } from "./labs/cloudnet.js";
 import { AI_GOALS } from "./labs/ai.js";
+import { PROVISIONING_GOALS } from "./labs/provisioning.js";
+import { MLOPS_GOALS } from "./labs/mlops.js";
+import { GOVERNANCE_GOALS } from "./labs/governance.js";
+import { OPERATIONS_GOALS } from "./labs/operations.js";
 
 export const DEEP_DIVES = [
   {
@@ -97,6 +101,30 @@ export const DEEP_DIVES = [
     ]
   },
   {
+    id: "provisioning",
+    title: "Storage, Compute Provisioning & Programmatic Tooling",
+    sectionRef: "Sections 2.2, 2.3 & 5.2",
+    status: "active",
+    summary: "Bucket Lock, UBLA, Turbo Replication, MIGs, VMware Engine, Infrastructure Manager, Terraform state, and gcloud local emulators.",
+    goals: PROVISIONING_GOALS
+  },
+  {
+    id: "mlops",
+    title: "MLOps Pipelines, AI Hypercomputer & Prebuilt AI",
+    sectionRef: "Sections 2.4 & 2.5",
+    status: "active",
+    summary: "Agent Platform Pipelines, Feature Store, Model Monitoring, GPU/TPU consumption (DWS Flex-start, Spot, Reservations), Document AI, and Gemini Enterprise.",
+    goals: MLOPS_GOALS
+  },
+  {
+    id: "governance",
+    title: "IAM, Resource Hierarchy & Compliance",
+    sectionRef: "Sections 3.1 & 3.2",
+    status: "active",
+    summary: "Org/Folder/Project hierarchy, Predefined vs. Custom roles, IAM Deny & Conditions, Org Policies, HIPAA/PCI/GDPR, Assured Workloads, and Cloud Audit Logs.",
+    goals: GOVERNANCE_GOALS
+  },
+  {
     id: "security",
     title: "Security Perimeters & KMS",
     sectionRef: "Section 3.1",
@@ -131,5 +159,13 @@ export const DEEP_DIVES = [
       "Apply the error-budget policy when the budget runs out",
       "Choose Cloud Monitoring, Logging, Trace, Profiler or Error Reporting for a symptom"
     ]
+  },
+  {
+    id: "operations",
+    title: "Business Processes, Quality & Production Readiness",
+    sectionRef: "Sections 4.2 & 6.4–6.6",
+    status: "active",
+    summary: "Stakeholder KPIs, change management, CCoE, CapEx-to-OpEx, Customer Care support tiers, quality gates, and load/chaos/pen testing.",
+    goals: OPERATIONS_GOALS
   }
 ];

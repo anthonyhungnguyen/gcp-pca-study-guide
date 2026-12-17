@@ -3,6 +3,7 @@ import { SRE_QUESTIONS } from "../../data/quiz.js";
 import { renderResponsiveTable } from "../wizards.js";
 import { renderQuizList } from "../quiz.js";
 import { renderCheatSheet } from "../cheat-sheet.js";
+import { mapFigure, flow } from "../concept-maps.js";
 
 export function renderSreDeepDive(target) {
   target.innerHTML = `
@@ -42,7 +43,16 @@ export function renderSreDeepDive(target) {
 
       <div id="sre-cheat-sheet"></div>
 
-      <!-- 2. Interactive SLO & Error Budget Calculator -->
+      <!-- 2. Well-Architected Operational Excellence (Section 6.1) -->
+      <section class="pt-8 border-t border-[var(--card-border)] space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-lg font-bold">Well-Architected Operational Excellence Pillar (Section 6.1)</h2>
+          <p class="prose-measure text-sm text-[var(--muted-foreground)]">Standardize readiness, automation, incident response, and continuous learning before adding headcount.</p>
+        </div>
+        <div id="sre-waf-ops-mount"></div>
+      </section>
+
+      <!-- 3. Interactive SLO & Error Budget Calculator -->
       <section class="bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-4 sm:p-6 space-y-4">
         <div class="space-y-1">
           <h2 class="text-lg font-bold">Interactive SLO &amp; Error Budget Burn Calculator</h2>
@@ -113,6 +123,21 @@ export function renderSreDeepDive(target) {
   `;
 
   target.querySelector("#sre-cheat-sheet").appendChild(renderCheatSheet("sre"));
+  target.querySelector("#sre-waf-ops-mount").appendChild(
+    mapFigure({
+      title: "Operational excellence pillar: five continuous practices",
+      body: flow(
+        [
+          { title: "Operational readiness", detail: "Runbooks, SLOs, quotas, and launch checklists", tone: "blue" },
+          { title: "Automation", detail: "IaC, Cloud Deploy, and managed services cut toil", tone: "teal" },
+          { title: "Incident management", detail: "Burn-rate paging and fast rollback paths", tone: "amber" },
+          { title: "Resource optimization", detail: "Drop noisy logs and rightsize capacity", tone: "violet" },
+          { title: "Continuous improvement", detail: "Blameless postmortems feed backlog fixes", tone: "green" }
+        ],
+        { label: "Well-Architected operational excellence practices" }
+      )
+    })
+  );
   target.querySelector("#sre-ops-table-mount").appendChild(renderResponsiveTable(CLOUD_OPS_TABLE));
 
   const sloSel = target.querySelector("#sre-slo-select");
