@@ -111,7 +111,7 @@ function mountMlopsMaps(target) {
         options: [
           { when: "Invoices, receipts, contracts needing structured JSON", title: "Document AI", detail: "Specialized parsers + human-in-the-loop review.", tone: "blue" },
           { when: "Generic image tags, logos, explicit check or raw OCR", title: "Cloud Vision API", detail: "Zero training data needed.", tone: "teal" },
-          { when: "Audio transcription, voicebots or video shot analysis", title: "Speech / Video Intelligence", detail: "Multi-language audio and frame-level video metadata.", tone: "amber" },
+          { when: "Audio transcription, voicebots or video shot analysis", title: "Speech-to-Text / Gemini", detail: "Speech-to-Text for multi-language audio; Gemini models for video (Video Intelligence API is deprecated).", tone: "amber" },
           { when: "Employee intranet search & grounded doc synthesis", title: "Gemini Enterprise & NotebookLM", detail: "Cited answers across Workspace and enterprise connectors.", tone: "pink" },
           { when: "Open or partner weights (Llama, Mistral, Anthropic)", title: "Model Garden", detail: "Deploy to managed endpoints or GKE GPUs/TPUs.", tone: "violet" }
         ]

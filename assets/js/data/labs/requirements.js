@@ -15,9 +15,9 @@ export const REQUIREMENTS_QUESTIONS = [
     prompt: "A product owner gives you the backlog for a new invoicing app: users can export invoices as PDF; exports finish in under 5 seconds for 95% of requests; invoice data must stay in the EU; users can filter invoices by date. Which items are non-functional requirements that should shape the architecture first?",
     options: [
       "PDF export and date filtering, because they define what users can do",
-      "The 5-second export target and EU data residency, because they limit region, capacity and service choices",
-      "All four equally, because every backlog item is a requirement",
-      "Only EU data residency, because performance targets belong in the SLA rather than the requirements"
+      "The 5-second target and EU residency, because they constrain the design",
+      "All four equally, because every item in the backlog is a requirement",
+      "Only EU data residency, because performance targets belong in the SLA"
     ],
     answer: 1,
     rationale: "A latency target and a residency rule describe how well and where the system must run, so they are non-functional and they constrain region, scaling and product choices. PDF export and filtering are functional. The closest distractor (residency only) is wrong because a measurable performance target is a non-functional requirement too; an SLA is only the external promise built on top of it."
@@ -38,10 +38,10 @@ export const REQUIREMENTS_QUESTIONS = [
     domain: "Disposition Check",
     prompt: "During a migration assessment you find an on-premises reporting app used by 12 people. A BI tool the company already pays for produces the same reports, and the app runs on an operating system that is out of vendor support. What is the best disposition?",
     options: [
-      "Deprecate it: move users to the existing BI tool, archive the data under the retention policy, then decommission",
-      "Lift and shift it to Compute Engine first, then decide after the data center exit",
-      "Refactor it into Cloud Run services so it becomes cloud-native",
-      "Leave it on premises indefinitely because it has few users"
+      "Deprecate it: move users to the BI tool, archive the data, then decommission",
+      "Lift and shift it to Compute Engine first, then decide later",
+      "Refactor it into Cloud Run services so that it becomes cloud-native and patched",
+      "Leave it on premises for now, because it has few users and still works as expected"
     ],
     answer: 0,
     rationale: "The function is already covered by a tool the company pays for, usage is small and the platform is unsupported, so retiring it gives the best return. Lift-and-shift (closest distractor) spends migration effort and carries the unsupported OS into the cloud for an app with no future. Refactoring costs even more, and leaving it on premises keeps the support risk."

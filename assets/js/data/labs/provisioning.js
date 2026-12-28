@@ -13,10 +13,10 @@ export const PROVISIONING_QUESTIONS = [
     domain: "Section 2.2 • Storage Provisioning",
     prompt: "A broker-dealer must keep trade confirmations in Cloud Storage for 7 years. Regulators require that no user—not even a Project Owner—can delete or shorten the retention period once configured, and permissions must be managed strictly through IAM rather than legacy object ACLs. What should you configure?",
     options: [
-      "Object Lifecycle Management rules deleting objects after 7 years with fine-grained ACLs",
-      "A 7-year bucket retention policy with Bucket Lock enabled, plus Uniform bucket-level access",
-      "Autoclass enabled on a regional bucket with signed URLs",
-      "Standard Storage with Cloud KMS CMEK and Object Versioning only"
+      "A lifecycle rule that deletes objects after 7 years, with fine-grained object ACLs",
+      "A locked 7-year retention policy, with uniform bucket-level access",
+      "Object Versioning with CMEK, and the Storage Admin role removed from all users",
+      "An unlocked 7-year retention policy, with uniform bucket-level access"
     ],
     answer: 1,
     rationale: "Locking a bucket retention policy (Bucket Lock) makes the minimum retention period irreversible—even for Project Owners—satisfying WORM compliance. Uniform bucket-level access disables legacy object ACLs so IAM governs every object consistently. Lifecycle rules and Object Versioning alone can still be altered or deleted by privileged admins."
@@ -26,10 +26,10 @@ export const PROVISIONING_QUESTIONS = [
     domain: "Section 2.3 • Compute & IaC",
     prompt: "An enterprise must exit a colocation data center in 60 days. It runs 120 VMware vSphere VMs with custom NSX micro-segmentation and legacy licensing, and has zero time to re-architect or convert guest images. Which Google Cloud path fits best?",
     options: [
-      "Google Cloud VMware Engine (GCVE) provisioned via a private cloud",
-      "Rewrite the 120 VMs as containers on GKE Autopilot",
-      "Deploy each VM manually from scratch on Cloud Run",
-      "Convert all VMs into Cloud Run functions"
+      "Google Cloud VMware Engine, in a private cloud",
+      "Migrate to Virtual Machines, onto Compute Engine",
+      "GKE Autopilot, after containerizing each VM",
+      "Sole-tenant nodes, with imported guest images"
     ],
     answer: 0,
     rationale: "Google Cloud VMware Engine runs a native, Google-managed VMware vSphere/vSAN/NSX stack on dedicated bare-metal nodes so you can migrate vSphere VMs via HCX without modifying guest VMs or network policies. Rewriting to GKE or serverless violates the 60-day zero-rearchitecture constraint."
@@ -39,10 +39,10 @@ export const PROVISIONING_QUESTIONS = [
     domain: "Section 5.2 • Programmatic Tooling",
     prompt: "Developers need to run automated integration tests against Spanner, Pub/Sub and Firestore in CI pull requests without incurring cloud charges or hitting production quotas, and your platform team wants Terraform state managed natively on Google Cloud with locking and auditability. Which setup should you recommend?",
     options: [
-      "Create one shared production GCP project for CI tests and store terraform.tfstate in Git",
-      "Run the Google Cloud CLI local emulators in CI for Spanner, Pub/Sub and Firestore, and store Terraform state in a versioned Cloud Storage bucket (or use Infrastructure Manager)",
-      "Run bq mk against production datasets for every PR and email tfstate files after apply",
-      "Use Cloud Shell manually for every developer merge and disable state locking"
+      "A shared test project for CI, and Terraform state in Git",
+      "Google Cloud CLI emulators in CI, and Terraform state in a Cloud Storage bucket",
+      "Mocks written by each team for CI, and Terraform state on the CI runner's local disk",
+      "A new project with real services for each pull request, and state in Secret Manager"
     ],
     answer: 1,
     rationale: "The Google Cloud SDK includes local emulators for Spanner, Pub/Sub, Firestore and Bigtable so CI pipelines test offline at zero cost. Remote Terraform state belongs in a Cloud Storage bucket with Object Versioning and IAM (which provides built-in GCS state locking), or managed directly via Infrastructure Manager—never committed to Git."

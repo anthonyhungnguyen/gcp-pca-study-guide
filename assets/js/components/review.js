@@ -1,4 +1,5 @@
 import { getReviewDeck } from "../data/review-deck.js";
+import { chosenIndexes, correctIndexes, formatLetters, isAnswered, isCorrect, isMulti, toggleOption } from "../question.js";
 import { SIGNALS, SIGNAL_CATEGORIES } from "../data/signals.js";
 import {
   NEW_PER_DAY_OPTIONS,
@@ -141,7 +142,7 @@ export function mountReview(container) {
   function updateStats() {
     const due = countDue(state, deck);
     const learned = countLearned(state, deck);
-    statsEl.textContent = `Due: ${due} · New today: ${newIntroducedToday(state)} of ${state.newPerDay} · Learned: ${learned} of ${deck.length}`;
+    statsEl.textContent = `Due: ${due} · New today: ${newIntroducedToday(state)} of ${state.newPerDay} · Learned: ${learned} of ${deck.filter((c) => !c.onlyWhenMissed || state.cards[c.id]).length}`;
   }
 
   function startSession() {
@@ -337,24 +338,38 @@ export function mountReview(container) {
       options.appendChild(b);
       return b;
     });
+    let given = null;
     function pick(i) {
       if (current.phase !== "front") return;
+      given = toggleOption(q, given, i);
+      const chosen = chosenIndexes(given);
+      if (isMulti(q)) {
+        buttons.forEach((b, j) => {
+          const on = chosen.includes(j);
+          b.setAttribute("aria-pressed", String(on));
+          b.style.borderColor = on ? "var(--primary)" : "";
+          b.style.borderWidth = on ? "2px" : "";
+        });
+      }
+      // Multiple-select questions are graded once the last required option is picked.
+      if (!isAnswered(q, given)) return;
       current.phase = "answered";
-      const correct = i === q.answer;
+      const correct = isCorrect(q, given);
+      const right = correctIndexes(q);
       buttons.forEach((b, j) => {
         b.setAttribute("aria-disabled", "true");
         b.classList.remove("cursor-pointer");
-        if (j === q.answer) {
+        if (right.includes(j)) {
           b.style.borderColor = "var(--success)";
           b.style.borderWidth = "2px";
           b.appendChild(el("span", "font-bold", "✓"));
-        } else if (j === i) {
+        } else if (chosen.includes(j)) {
           b.style.borderColor = "var(--error)";
           b.style.borderWidth = "2px";
           b.appendChild(el("span", "font-bold", "✗"));
         }
       });
-      feedback.appendChild(gradedFeedback(correct, `The answer is ${String.fromCharCode(65 + q.answer)}.`, q.rationale));
+      feedback.appendChild(gradedFeedback(correct, `The answer is ${formatLetters(right)}.`, q.rationale));
       addNext(actions, correct ? "good" : "again");
     }
     stage.append(options, feedback, actions);
