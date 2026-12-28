@@ -93,7 +93,7 @@ export function buildSession(state, deck) {
   const allowance = Math.max(0, state.newPerDay - newIntroducedToday(state));
   // New cards come in a stable pseudo-random order so each day mixes topics.
   const fresh = deck
-    .filter((c) => !state.cards[c.id])
+    .filter((c) => !state.cards[c.id] && !c.onlyWhenMissed)
     .sort((a, b) => orderKey(a.id) - orderKey(b.id))
     .slice(0, allowance);
   return shuffle([...due, ...shuffle(fresh)]);

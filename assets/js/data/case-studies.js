@@ -31,7 +31,7 @@ export const CASE_STUDIES = [
     likelyTested: [
       "Summaries, chat, metadata → Gemini on Vertex AI, Agent Builder",
       "Harmful content → Model Armor + safety settings",
-      "Hybrid Kubernetes + central CI/CD → GKE Enterprise, Cloud Deploy",
+      "Hybrid Kubernetes + central CI/CD → GKE fleets, Cloud Deploy",
       "Storage cost → Cloud Storage Autoclass / lifecycle rules"
     ],
     traps: [
@@ -69,8 +69,8 @@ export const CASE_STUDIES = [
     ],
     likelyTested: [
       "Attributes and descriptions → Gemini on Vertex AI",
-      "Image variations → Imagen",
-      "Conversational discovery → Vertex AI Search for commerce",
+      "Image variations → Gemini image models (formerly Imagen)",
+      "Conversational discovery → AI Commerce Search (formerly Vertex AI Search for commerce)",
       "Call-center cost → Contact Center AI; data-center exit → DMS"
     ],
     traps: [
@@ -109,7 +109,7 @@ export const CASE_STUDIES = [
     ],
     likelyTested: [
       "On-prem link → Dedicated/Partner Interconnect (+ HA VPN backup)",
-      "Multiple container environments → GKE Enterprise fleets",
+      "Multiple container environments → GKE fleets",
       "Active Directory → Cloud Identity + Directory Sync",
       "Ignored alerts → Cloud Monitoring alerting policies, SLO alerts"
     ],
@@ -152,7 +152,7 @@ export const CASE_STUDIES = [
       "Data monetization → BigQuery + sharing (Analytics Hub) + de-identification",
       "Autonomous-driving training → Vertex AI + AI Hypercomputer (GPU/TPU)",
       "EU data protection → EU regions + residency controls",
-      "Plants and hybrid → Interconnect / NCC, GKE Enterprise"
+      "Plants and hybrid → Interconnect / NCC, GKE fleets"
     ],
     traps: [
       "Not just telemetry: EU privacy, dealers and legacy modernization are tested too.",

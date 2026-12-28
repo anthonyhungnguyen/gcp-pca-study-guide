@@ -2,21 +2,14 @@ import { PRACTICE_QUESTIONS } from "../data/quiz.js";
 import { CASE_STUDY_QUESTIONS } from "../data/case-study-quiz.js";
 import { CASE_STUDIES } from "../data/case-studies.js";
 import { EXAM_SECTIONS } from "../data/sections.js";
-import { getAllQuestions } from "../data/review-deck.js";
-import { recordQuizMisses, shuffle } from "../review-store.js";
+import { buildMockExam, getMockPool, CASES_PER_EXAM, MOCK_LENGTH, MULTI_PER_EXAM, QUESTIONS_PER_CASE } from "../mock-builder.js";
+import { chosenIndexes, correctIndexes, isAnswered, isCorrect, isMulti, optionLetter, toggleOption } from "../question.js";
+import { quizCardId, recordQuizMisses } from "../review-store.js";
+import { loadMockServed, saveMockServed } from "../state.js";
 import { renderQuizList } from "./quiz.js";
 import { renderCheatSheet } from "./cheat-sheet.js";
 
 const MOCK_EXAM_SECONDS = 120 * 60;
-const SECTION_TARGETS = {
-  "section-1": 13,
-  "section-2": 9,
-  "section-3": 9,
-  "section-4": 7,
-  "section-5": 6,
-  "section-6": 6
-};
-
 const SECTION_RECOMMENDED_LAB = {
   "section-1": "deep-dives/requirements",
   "section-2": "deep-dives/networking",
@@ -30,62 +23,11 @@ const FILTER_BTN_BASE = "px-2.5 py-1 rounded-md text-xs font-semibold border cur
 const FILTER_BTN_ON = `${FILTER_BTN_BASE} bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]`;
 const FILTER_BTN_OFF = `${FILTER_BTN_BASE} bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--sidebar)]`;
 
-const letter = (idx) => String.fromCharCode(65 + idx);
-
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined && text !== null) node.textContent = text;
   return node;
-}
-
-export function getFullQuestionPool() {
-  return getAllQuestions();
-}
-
-export function buildMockExam() {
-  const pool = getAllQuestions();
-  const chosen = [];
-  const chosenPrompts = new Set();
-  const secCounts = Object.fromEntries(Object.keys(SECTION_TARGETS).map((k) => [k, 0]));
-
-  // Draw 3 questions per official case study (12 total, ~24% of the 50-question exam).
-  for (const cs of CASE_STUDIES) {
-    const csQs = shuffle(pool.filter((q) => q.caseStudy === cs.title));
-    let added = 0;
-    for (const q of csQs) {
-      if (added >= 3) break;
-      if (secCounts[q.section] < SECTION_TARGETS[q.section]) {
-        chosen.push(q);
-        chosenPrompts.add(q.prompt);
-        secCounts[q.section]++;
-        added++;
-      }
-    }
-  }
-
-  // Fill remaining blueprint quotas per section, preferring non-case-study questions first
-  // so draws stay close to 12 case-study items while allowing fallback if a section needs it.
-  for (const [secId, target] of Object.entries(SECTION_TARGETS)) {
-    const nonCase = shuffle(pool.filter((q) => q.section === secId && !q.caseStudy && !chosenPrompts.has(q.prompt)));
-    const extraCase = shuffle(pool.filter((q) => q.section === secId && q.caseStudy && !chosenPrompts.has(q.prompt)));
-    for (const q of [...nonCase, ...extraCase]) {
-      if (secCounts[secId] >= target) break;
-      chosen.push(q);
-      chosenPrompts.add(q.prompt);
-      secCounts[secId]++;
-    }
-  }
-
-  if (chosen.length < 50) {
-    for (const q of shuffle(pool.filter((item) => !chosenPrompts.has(item.prompt)))) {
-      if (chosen.length >= 50) break;
-      chosen.push(q);
-      chosenPrompts.add(q.prompt);
-    }
-  }
-
-  return shuffle(chosen);
 }
 
 function renderCaseReferenceDetails(caseTitle) {
@@ -365,7 +307,7 @@ export function mountPractice(practiceView) {
         mockState.mode !== "active" ||
         mockState.paused ||
         practiceView.hidden ||
-        panels["practice-panel-mock"].hidden
+        panels["practice-tab-mock"].hidden
       ) {
         return;
       }
@@ -384,12 +326,25 @@ export function mountPractice(practiceView) {
     }, 1000);
   }
 
+  const countAnswered = () => mockState.questions.filter((q, i) => isAnswered(q, mockState.answers[i])).length;
+
+  // Remember which questions were shown so the next mock exam picks different ones.
+  function recordServed() {
+    const served = loadMockServed();
+    for (const q of mockState.questions) {
+      const id = quizCardId(q.prompt);
+      served[id] = (served[id] || 0) + 1;
+    }
+    saveMockServed(served);
+  }
+
   function submitMockExam() {
     stopTimer();
+    recordServed();
     // Only queue questions that the user actually answered incorrectly (skipping unanswered
     // blanks so early submissions don't reset mastered Daily Review cards to Box 0).
     const missedPrompts = mockState.questions
-      .filter((q, i) => mockState.answers[i] !== null && mockState.answers[i] !== q.answer)
+      .filter((q, i) => isAnswered(q, mockState.answers[i]) && !isCorrect(q, mockState.answers[i]))
       .map((q) => q.prompt);
     recordQuizMisses(missedPrompts);
     mockState.mode = "results";
@@ -398,18 +353,19 @@ export function mountPractice(practiceView) {
   }
 
   function exitMockExam() {
-    const answered = mockState.answers.filter((a) => a !== null).length;
-    if (answered > 0 && !window.confirm("Discard this mock exam attempt and return to the start screen?")) {
+    const started = mockState.answers.some((a) => a !== null);
+    if (started && !window.confirm("Discard this mock exam attempt and return to the start screen?")) {
       return;
     }
     stopTimer();
+    if (started) recordServed();
     mockState.mode = "intro";
     mockState.paused = false;
     renderMockStage();
   }
 
   function startMockExam(untimed) {
-    const questions = buildMockExam();
+    const questions = buildMockExam(loadMockServed());
     mockState = {
       mode: "active",
       untimed,
@@ -427,22 +383,22 @@ export function mountPractice(practiceView) {
   }
 
   function renderMockIntro() {
-    const pool = getAllQuestions();
+    const pool = getMockPool();
     const card = el("div", "bg-[var(--sidebar)] border border-[var(--card-border)] rounded-xl p-5 sm:p-7 space-y-5");
     card.append(
       el("h2", "text-xl font-bold text-[var(--foreground)]", "Full-Length PCA Mock Exam (50 Questions)"),
       el(
         "p",
         "prose-measure text-sm text-[var(--muted-foreground)]",
-        `Simulates the real Professional Cloud Architect exam structure: 50 unique questions drawn from this guide's ${pool.length}-question bank, weighted to the official blueprint across Sections 1–6 and including at least 12 case-study questions (3+ per v6.1 case study). Answers stay hidden until you submit.`
+        `Simulates the real Professional Cloud Architect exam structure: ${MOCK_LENGTH} questions from a bank of ${pool.length}, weighted to the official blueprint across Sections 1–6, with ${CASES_PER_EXAM} of the 4 case studies and at least ${MULTI_PER_EXAM} multiple-select questions. Each attempt starts with questions you haven't had in an earlier mock. Answers stay hidden until you submit.`
       )
     );
 
     const specs = el("dl", "grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-[var(--card-border)]");
     const specItems = [
-      ["Questions", "50 MCQs", "Weighted across 6 domains"],
+      ["Questions", `${MOCK_LENGTH}`, "Multiple choice and multiple select"],
       ["Time Limit", "120 min", "Matches exam pacing"],
-      ["Case Studies", "12+ Q (~24%)", "3+ per official v6.1 case"],
+      ["Case Studies", `${CASES_PER_EXAM} of 4`, `${CASES_PER_EXAM * QUESTIONS_PER_CASE} questions (24%)`],
       ["Benchmark", "70% (35/50)", "Unofficial readiness target"]
     ];
     for (const [dt, dd, sub] of specItems) {
@@ -514,8 +470,7 @@ export function mountPractice(practiceView) {
     const submitBtn = el("button", "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--primary)] cursor-pointer hover:opacity-90", "Submit Exam");
     submitBtn.type = "button";
     submitBtn.addEventListener("click", () => {
-      const answeredCount = mockState.answers.filter((a) => a !== null).length;
-      const missing = questions.length - answeredCount;
+      const missing = questions.length - countAnswered();
       if (missing > 0 && !window.confirm(`You still have ${missing} unanswered question${missing === 1 ? "" : "s"}. Submit exam anyway?`)) {
         return;
       }
@@ -557,7 +512,10 @@ export function mountPractice(practiceView) {
     nextBtn.type = "button";
     navRow.append(prevBtn, nextBtn);
 
-    qCard.append(qHead, refMount, promptEl, optsWrap, navRow);
+    const multiHint = el("p", "text-xs font-semibold text-[var(--muted-foreground)]");
+    multiHint.setAttribute("aria-live", "polite");
+
+    qCard.append(qHead, refMount, promptEl, multiHint, optsWrap, navRow);
     mockStage.append(qCard);
 
     // Question Navigator Grid (1..50)
@@ -582,7 +540,7 @@ export function mountPractice(practiceView) {
     let optionRows = [];
 
     function syncTopCounts() {
-      const answeredCount = answers.filter((a) => a !== null).length;
+      const answeredCount = countAnswered();
       const flaggedCount = flagged.filter(Boolean).length;
       qPosEl.textContent = `Question ${mockState.currentIdx + 1} / ${questions.length}`;
       answeredEl.textContent = `Answered: ${answeredCount}/${questions.length}`;
@@ -592,7 +550,7 @@ export function mountPractice(practiceView) {
     function syncGridCell(idx) {
       const cell = gridCells[idx];
       const isCurrent = idx === mockState.currentIdx;
-      const isAns = answers[idx] !== null;
+      const isAns = isAnswered(questions[idx], answers[idx]);
       const isFlag = flagged[idx];
       cell.className = `px-2 py-1.5 rounded-md text-xs font-semibold tabular-nums border cursor-pointer transition-colors ${
         isCurrent
@@ -619,9 +577,15 @@ export function mountPractice(practiceView) {
     }
 
     function syncOptionButtons() {
-      const chosen = answers[mockState.currentIdx];
+      const q = questions[mockState.currentIdx];
+      const chosen = chosenIndexes(answers[mockState.currentIdx]);
+      multiHint.hidden = !isMulti(q);
+      if (isMulti(q)) {
+        const need = q.answer.length;
+        multiHint.textContent = `${chosen.length} of ${need} selected.${chosen.length === need ? " Unselect one to change your answer." : ""}`;
+      }
       optionRows.forEach(({ btn, letterSpan }, optIdx) => {
-        const selected = chosen === optIdx;
+        const selected = chosen.includes(optIdx);
         btn.className = `w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition-colors cursor-pointer flex items-start gap-2.5 ${
           selected
             ? "bg-[var(--sidebar)] border-[var(--primary)] border-2"
@@ -654,11 +618,11 @@ export function mountPractice(practiceView) {
       optionRows = q.options.map((optText, optIdx) => {
         const btn = el("button", "");
         btn.type = "button";
-        const letterSpan = el("span", "", `${letter(optIdx)}.`);
+        const letterSpan = el("span", "", `${optionLetter(optIdx)}.`);
         const textSpan = el("span", "flex-1 min-w-0 break-words text-[var(--foreground)]", optText);
         btn.append(letterSpan, textSpan);
         btn.addEventListener("click", () => {
-          mockState.answers[mockState.currentIdx] = optIdx;
+          mockState.answers[mockState.currentIdx] = toggleOption(q, mockState.answers[mockState.currentIdx], optIdx);
           syncOptionButtons();
           syncTopCounts();
           syncGridCell(mockState.currentIdx);
@@ -721,7 +685,7 @@ export function mountPractice(practiceView) {
   function renderMockResults() {
     const { questions, answers, flagged, elapsedSeconds, untimed } = mockState;
     const total = questions.length;
-    const correct = questions.reduce((n, q, i) => n + (answers[i] === q.answer ? 1 : 0), 0);
+    const correct = questions.reduce((n, q, i) => n + (isCorrect(q, answers[i]) ? 1 : 0), 0);
     const pct = Math.round((correct / total) * 100);
     const passed = pct >= 70;
 
@@ -767,7 +731,7 @@ export function mountPractice(practiceView) {
     breakdownWrap.append(el("h3", "text-sm font-bold text-[var(--foreground)]", "Score Breakdown by Section"));
     for (const row of breakdownRows) {
       const rTotal = row.items.length;
-      const rCorrect = row.items.reduce((n, { q, i }) => n + (answers[i] === q.answer ? 1 : 0), 0);
+      const rCorrect = row.items.reduce((n, { q, i }) => n + (isCorrect(q, answers[i]) ? 1 : 0), 0);
       const rPct = rTotal ? Math.round((rCorrect / rTotal) * 100) : 0;
       const weak = rPct < 70;
 
@@ -793,7 +757,7 @@ export function mountPractice(practiceView) {
     const filterGroup = el("div", "flex flex-wrap items-center gap-1.5");
     filterGroup.setAttribute("role", "group");
     filterGroup.setAttribute("aria-label", "Filter reviewed questions");
-    const missedCount = questions.filter((q, i) => answers[i] !== q.answer).length;
+    const missedCount = questions.filter((q, i) => !isCorrect(q, answers[i])).length;
     const flaggedCount = flagged.filter(Boolean).length;
     reviewHeader.append(filterGroup);
     mockStage.append(reviewHeader);
@@ -801,12 +765,14 @@ export function mountPractice(practiceView) {
     const reviewListMount = el("div", "");
     mockStage.append(reviewListMount);
 
+    const describe = (q, idxs) => idxs.map((i) => `${optionLetter(i)}. ${q.options[i]}`).join(" · ");
+
     function renderReviewList(filterId) {
       reviewListMount.innerHTML = "";
       const visibleItems = questions
         .map((q, i) => ({ q, i }))
         .filter(({ q, i }) => {
-          if (filterId === "missed") return answers[i] !== q.answer;
+          if (filterId === "missed") return !isCorrect(q, answers[i]);
           if (filterId === "flagged") return flagged[i];
           return true;
         });
@@ -818,13 +784,14 @@ export function mountPractice(practiceView) {
 
       const list = el("div", "divide-y divide-[var(--card-border)] border-t border-[var(--card-border)]");
       for (const { q, i } of visibleItems) {
-        const chosen = answers[i];
-        const ok = chosen === q.answer;
+        const picked = chosenIndexes(answers[i]);
+        const answered = isAnswered(q, answers[i]);
+        const ok = isCorrect(q, answers[i]);
         const item = el("article", "py-5 space-y-2.5");
         const meta = el("div", "flex flex-wrap items-center justify-between gap-2 text-xs");
         meta.append(
           el("span", "font-semibold text-[var(--primary)]", `Q${i + 1} · ${q.domain}`),
-          el("span", "font-semibold", ok ? "✓ Correct" : chosen === null ? "✗ Unanswered" : "✗ Incorrect")
+          el("span", "font-semibold", ok ? "✓ Correct" : !answered ? "✗ Unanswered" : "✗ Incorrect")
         );
         meta.lastElementChild.style.color = ok ? "var(--success)" : "var(--error)";
 
@@ -832,11 +799,11 @@ export function mountPractice(practiceView) {
 
         const answerInfo = el("div", "text-xs sm:text-sm space-y-1 p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] max-w-[70ch]");
         if (!ok) {
-          const yours = chosen === null ? "No answer selected" : `${letter(chosen)}. ${q.options[chosen]}`;
+          const yours = picked.length ? describe(q, picked) + (answered ? "" : " (incomplete)") : "No answer selected";
           answerInfo.append(el("div", "text-[var(--error)] font-medium", `Your answer: ${yours}`));
         }
         answerInfo.append(
-          el("div", "text-[var(--success)] font-semibold", `Correct answer: ${letter(q.answer)}. ${q.options[q.answer]}`),
+          el("div", "text-[var(--success)] font-semibold", `Correct answer: ${describe(q, correctIndexes(q))}`),
           el("p", "text-[var(--foreground)] pt-1", q.rationale)
         );
         item.append(answerInfo);

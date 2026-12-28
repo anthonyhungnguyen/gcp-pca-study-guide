@@ -12,13 +12,13 @@ export const AI_QUESTIONS = [
     domain: "Section 1.3 • AI Decision Ladder",
     prompt: "An insurer wants a Gemini-powered assistant that answers staff questions from 40,000 internal policy documents. Policies change every week, and every answer must point to the document it came from. The team has no ML engineers. What should the architect recommend?",
     options: [
-      "Fine-tune a Gemini model on the policy documents every week with supervised fine-tuning.",
-      "Train a custom language model on GPUs provisioned through AI Hypercomputer.",
-      "Ground a Gemini model on the documents with RAG, using Agent Search (formerly Vertex AI Search) or RAG Engine.",
-      "Run the documents through the Cloud Vision API and return keyword matches."
+      "Fine-tune a Gemini model on the policy documents each week, using supervised tuning.",
+      "Put all 40,000 documents in the prompt of a long-context Gemini model on each request.",
+      "Ground a Gemini model on the documents with RAG, using Agent Search.",
+      "Train a custom language model on the documents, using AI Hypercomputer."
     ],
     answer: 2,
-    rationale: "Grounding connects the model to your documents, anchors answers to those sources and reduces hallucinations; when policies change you update the indexed documents, not the model. Fine-tuning (the closest distractor) retrains model weights on labeled examples, so weekly changes would mean weekly retraining, and it does not by itself tie an answer to a source document. Custom training is the most expensive rung, and the Vision API analyzes images, it does not answer questions."
+    rationale: "Grounding connects the model to your documents, anchors answers to those sources and reduces hallucinations; when policies change you update the indexed documents, not the model. Fine-tuning (the closest distractor) retrains model weights on labeled examples, so weekly changes would mean weekly retraining, and it does not by itself tie an answer to a source document. Custom training is the most expensive rung and needs ML engineers, and putting 40,000 documents in every prompt is slow, costly and exceeds context limits."
   },
   {
     domain: "Section 1.3 • Prebuilt AI APIs",

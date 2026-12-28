@@ -13,10 +13,10 @@ export const GOVERNANCE_QUESTIONS = [
     domain: "Section 3.1 • IAM Hierarchy & Policies",
     prompt: "A security architect granted Storage Object Viewer at a Folder level so auditors can inspect reports, then granted Storage Object Admin on one specific Project to a data team. Later, security must guarantee that NO principal—not even a Project Owner—can ever create external VM IPs or download service account JSON keys anywhere in the Org. What happens, and what enforces the hard block?",
     options: [
-      "Folder IAM permissions can be removed at the Project level, and Project Owners can override Organization Policies",
-      "IAM Allow policies are strictly additive downward (cannot be revoked at child levels), while Organization Policies and IAM Deny policies enforce hard guardrails that Project Owners cannot override",
-      "Granting the Basic Editor role at the Organization level prevents Project Owners from creating keys",
-      "VPC Firewall rules automatically block service account key creation in IAM"
+      "Folder grants can be revoked at project level; IAM Conditions on the Owner role give the hard block",
+      "Allow policies only add access going down; Organization Policies give the hard block",
+      "Project grants replace folder grants; removing the Editor role gives the hard block",
+      "Allow policies only add access going down; VPC firewall rules give the hard block"
     ],
     answer: 1,
     rationale: "IAM Allow policies inherit strictly downward and cannot be subtracted by child Projects—so never grant broad roles at the Org or Folder level. To block actions regardless of Allow grants, use Organization Policies (constraints like iam.disableServiceAccountKeyCreation and compute.vmExternalIpAccess) or IAM Deny policies, neither of which Project Owners can override."
@@ -26,10 +26,10 @@ export const GOVERNANCE_QUESTIONS = [
     domain: "Section 3.1 • Separation of Duties & Conditions",
     prompt: "Your compliance team mandates strict separation of duties: Cloud KMS administrators must manage key rotation and IAM on keys, yet they must NOT be able to decrypt or read sensitive BigQuery/Cloud Storage data—and on-call engineers should only get elevated production access during an active 2-hour incident window. Which design meets both rules?",
     options: [
-      "Put Cloud KMS keys in a dedicated Security/KMS project separate from data projects, and attach time-bound IAM Conditions (request.time) or Privileged Access Manager for on-call elevation",
-      "Give all KMS admins and on-call engineers the Owner role on the data project",
-      "Use Customer-Supplied Encryption Keys (CSEK) without IAM roles",
-      "Grant all developers Cloud KMS CryptoKey Encrypter/Decrypter permanently at the Organization node"
+      "Keep keys in a separate KMS project, and give on-call engineers time-bound access",
+      "Keep keys in the data project, and give on-call engineers Editor with a monthly review",
+      "Use CSEK held by the KMS administrators, and share an emergency Owner account",
+      "Keep keys in a separate KMS project, and give on-call engineers permanent Viewer access"
     ],
     answer: 0,
     rationale: "Separating Cloud KMS keys into a dedicated governance project ensures KMS Admins (roles/cloudkms.admin) cannot read data in workload projects unless also granted data access and decrypt permissions. Time-bound IAM Conditions or Privileged Access Manager grants temporary just-in-time access instead of standing privileges."
@@ -37,12 +37,12 @@ export const GOVERNANCE_QUESTIONS = [
   {
     section: "section-3",
     domain: "Section 3.2 • Compliance & Audit Logs",
-    prompt: "A European healthcare company stores patient PHI in Cloud Storage and BigQuery under GDPR and HIPAA. Auditors need a record of every object read in Cloud Storage, cryptographic proof that data stays in EU regions, and visibility whenever Google support personnel access customer data. What must you enable?",
+    prompt: "A European healthcare company stores patient PHI in Cloud Storage and BigQuery under GDPR and HIPAA. Auditors need a record of every object read in Cloud Storage, enforced controls that keep data in EU regions, and visibility whenever Google support personnel access customer data. What must you enable?",
     options: [
-      "Rely on default Cloud Audit Logs alone, since Data Access logs for Cloud Storage are enabled automatically",
-      "Enable Data Access Audit Logs for Cloud Storage (off by default), enforce EU residency with Assured Workloads / gcp.resourceLocations, and enable Access Transparency (plus Access Approval)",
-      "Disable Admin Activity logs to reduce Cloud Logging spend and use VPC Flow Logs instead",
-      "Assign external IPs to Cloud Storage buckets and log requests in Apache"
+      "The default audit logs, CMEK with keys in the EU, and VPC Flow Logs on every subnet",
+      "Data Access logs, Assured Workloads for the EU, and Access Transparency",
+      "Admin Activity logs, a dual-region EU bucket, and Security Command Center findings",
+      "Data Access logs, VPC Service Controls around the project, and Cloud Asset Inventory"
     ],
     answer: 1,
     rationale: "Data Access Audit Logs are disabled by default for every service except BigQuery, so you must explicitly turn them on for Cloud Storage buckets holding PHI. Assured Workloads + gcp.resourceLocations enforce EU residency and support-personnel rules, while Access Transparency logs any Google support access in near real time."

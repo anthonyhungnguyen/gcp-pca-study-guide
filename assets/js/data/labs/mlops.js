@@ -13,23 +13,23 @@ export const MLOPS_QUESTIONS = [
     domain: "Section 2.4 • End-to-End MLOps",
     prompt: "An e-commerce ML team currently trains demand-forecasting models in ad-hoc notebooks. Models silently degrade in production when holiday shopping behavior shifts, and engineers cannot reproduce last month's winning run. What should you implement on Gemini Enterprise Agent Platform (Vertex AI)?",
     options: [
-      "Automate ingest, validation, training, evaluation and registration in Agent Platform Pipelines, store features in Feature Store, and enable Model Monitoring for skew and drift",
-      "Run notebooks manually every Monday on a single Compute Engine VM with Local SSD",
-      "Replace the forecasting model with the Cloud Vision API",
-      "Store raw training CSVs in Memorystore and disable model versioning"
+      "Agent Platform Pipelines for each run, Feature Store, and Model Monitoring for drift",
+      "A scheduled notebook each Monday, with the results saved to a shared spreadsheet",
+      "A larger model with more parameters, retrained once a year on all of the sales data",
+      "A second endpoint with last month's model, and manual switching if errors are reported"
     ],
     answer: 0,
-    rationale: "Agent Platform Pipelines (Kubeflow/TFX) gives reproducible, auditable, automated ML workflows with lineage tracking in Model Registry, while Model Monitoring detects training-serving skew and prediction drift before accuracy collapses."
+    rationale: "Agent Platform Pipelines (Kubeflow/TFX) gives reproducible, auditable, automated ML workflows with lineage in ML Metadata and versions in Model Registry, while Model Monitoring detects training-serving skew and prediction drift before accuracy collapses."
   },
   {
     section: "section-2",
     domain: "Section 2.4 • AI Hypercomputer Capacity",
     prompt: "A genomics team needs a contiguous block of 64 NVIDIA H100 GPUs for a 12-hour simulation job starting sometime today. Spot VMs fail too often mid-run, yet buying a 3-year reservation for occasional 12-hour bursts wastes budget. Which AI Hypercomputer consumption option fits best?",
     options: [
-      "3-year Resource-based CUD with permanent reservations",
-      "Dynamic Workload Scheduler in Flex-start mode (queued, calendar-free, non-preemptible blocks up to 7 days)",
-      "Migrate the GPU job to Cloud Run functions",
-      "Run on E2 shared-core VMs to earn Sustained Use Discounts"
+      "A 3-year reservation, shared with other teams when idle",
+      "Dynamic Workload Scheduler in Flex-start mode",
+      "Spot VMs with a checkpoint saved every 10 minutes",
+      "On-demand VMs created in a loop until all 64 start"
     ],
     answer: 1,
     rationale: "Dynamic Workload Scheduler (Flex-start) queues your job and provisions the full requested GPU/TPU block together at a discount without preemption for short-to-medium runs (up to 7 days)—ideal when Spot interruptions hurt and 1–3 year reservations are overkill."
@@ -58,7 +58,7 @@ export const MLOPS_CHEAT_SHEET = {
     ["Model drift & shared features", "Feature Store serves consistent online/offline features (prevents training-serving skew); Model Monitoring alerts on drift."],
     ["AI Hypercomputer: steady 24/7 GPUs/TPUs", "Future Reservations + Resource-based CUDs (or Flexible CUDs for G2 L4) guarantee capacity and deep discounts."],
     ["AI Hypercomputer: bursty multi-node jobs", "Dynamic Workload Scheduler (Flex-start) provisions non-preemptible GPU/TPU blocks when available; Spot VMs for checkpointed single/array jobs."],
-    ["Prebuilt specialized AI APIs", "Document AI (structured forms/invoices), Vision (labels/OCR), Speech-to-Text, Translation, Video Intelligence, Natural Language."],
+    ["Prebuilt specialized AI APIs", "Document AI (structured forms/invoices), Vision (labels/OCR), Speech-to-Text, Translation, Natural Language. For video, use Gemini models: the Video Intelligence API is deprecated and shuts down in September 2027."],
     ["Employee knowledge & open models", "Gemini Enterprise (AI Agents + NotebookLM Enterprise for grounded docs); Model Garden to deploy Llama/Mistral/partner models."]
   ],
   traps: [
@@ -90,7 +90,7 @@ export const MLOPS_PREBUILT_APIS_TABLE = {
     ["Invoices, receipts, tax forms to JSON", "Document AI", "Pre-trained specialized parsers + human-in-the-loop (HITL) validation"],
     ["Generic image labels, logos, raw OCR", "Cloud Vision API", "Zero training data for standard image classification and text detection"],
     ["Audio transcription / voice synthesis", "Speech-to-Text / Text-to-Speech", "Real-time streaming and batch multi-language audio with speaker diarization"],
-    ["Video shot detection, object tracking", "Video Intelligence API", "Frame/shot-level labels, explicit content detection, speech transcription"],
+    ["Video shot detection, object tracking", "Gemini models with video input", "Timestamped scenes, on-screen text and content checks from a prompt; replaces the Video Intelligence API (shuts down September 2027)"],
     ["Multilingual text / sentiment / entities", "Cloud Translation / Natural Language", "Auto-detect language, custom glossaries, entity and sentiment extraction"],
     ["Internal doc Q&A & employee agents", "Gemini Enterprise & NotebookLM Enterprise", "Grounded answers across Workspace/enterprise connectors with source citations"],
     ["Specific open or partner model (e.g. Llama)", "Model Garden", "One-click deploy to managed Agent Platform endpoints or GKE"]

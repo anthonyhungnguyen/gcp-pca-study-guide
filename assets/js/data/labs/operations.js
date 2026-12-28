@@ -13,10 +13,10 @@ export const OPERATIONS_QUESTIONS = [
     domain: "Section 4.2 • Business Processes",
     prompt: "A legacy manufacturer is shifting from on-premises CapEx hardware cycles to Google Cloud OpEx, but engineering teams lack Kubernetes expertise and finance fears runaway cloud bills. What business-process plan best drives adoption without stalling delivery?",
     options: [
-      "Force every team to write custom Kubernetes operators on day one without training",
-      "Establish a Cloud Center of Excellence (CCoE), assess skills readiness, favor managed services (Cloud Run/Autopilot) paired with targeted training, and set up FinOps showback budgets",
-      "Pre-buy 5 years of physical servers on-premises to avoid OpEx accounting",
-      "Disable all developer access to Google Cloud until every engineer earns three certifications"
+      "Standardize on self-managed Kubernetes, and hire contractors to run the platform for each team",
+      "Set up a Cloud Center of Excellence, favor managed services, and add FinOps budgets",
+      "Move every workload at once, and train the teams after the data center has closed",
+      "Let each team choose its own tools, and review the total cloud bill once a year"
     ],
     answer: 1,
     rationale: "Effective cloud change management pairs a Cloud Center of Excellence (shared guardrails and reusable templates) with skills-gap training, managed services that reduce operational toil, and FinOps visibility (labels + billing budgets) to manage the CapEx-to-OpEx transition."
@@ -26,10 +26,10 @@ export const OPERATIONS_QUESTIONS = [
     domain: "Section 6.4 • Launch & Customer Care",
     prompt: "A retailer expects 20x normal checkout traffic during a 48-hour flash sale. You need 15-minute P1 incident response, a dedicated Technical Account Manager (TAM) reviewing architecture readiness, and coordinated Google engineering coverage during the event. Which steps are required?",
     options: [
-      "Basic Support tier and requesting GPU/vCPU quota increases during the sale once errors start",
-      "Subscribe to Premium Support (includes TAM + Event Management Service) and submit capacity/quota increase requests plus load tests weeks before the launch",
-      "Standard Support tier with manual email alerts to the CEO",
-      "Disable autoscaling during the sale to keep CPU flat"
+      "Enhanced Support, and quota requests filed as soon as errors start to appear",
+      "Premium Support with event management, plus early quota requests and load tests",
+      "Standard Support, plus a larger committed use discount to reserve the capacity",
+      "Premium Support, plus autoscaling with no maximum so quotas are not needed"
     ],
     answer: 1,
     rationale: "Only Premium Support provides a 15-minute P1 SLA, a dedicated Technical Account Manager, and Event Management Service for peak events like flash sales or Black Friday. Always load-test and request quota increases weeks ahead—never during an active traffic spike."
@@ -39,10 +39,10 @@ export const OPERATIONS_QUESTIONS = [
     domain: "Section 6.5 & 6.6 • Quality & Production Testing",
     prompt: "Before launching a banking API on GKE, your security team wants to run an automated penetration test against your own Cloud Load Balancer and backend services, while SRE wants to verify the system survives a simulated zone outage. What is Google Cloud's rule on penetration testing, and how should SRE validate resilience?",
     options: [
-      "You must file a written permit with Google Cloud 30 days before pen-testing your own project; SRE should wait for a real outage instead of testing",
-      "No advance Google approval is required to pen-test your own GCP projects (provided you follow the Acceptable Use Policy and avoid shared infrastructure DoS); SRE should run Chaos Engineering / GameDays in staging or bounded prod with an abort trigger",
-      "Penetration testing is permanently prohibited on all Google Cloud projects",
-      "Run an unannounced DDoS stress test against Google's shared DNS infrastructure"
+      "File a request with Google 30 days ahead; SRE should wait for a real zone outage and then write a postmortem",
+      "No approval is needed within the Acceptable Use Policy; SRE should run a controlled zone-failure test",
+      "Penetration tests are not allowed on managed services; SRE should review the architecture diagram instead",
+      "No approval is needed within the Acceptable Use Policy; SRE should rely on the GKE regional SLA"
     ],
     answer: 1,
     rationale: "Google Cloud does not require advance notification to penetration-test your own resources, as long as you test only your own projects and obey the Acceptable Use Policy (no DoS against shared Google infra). SRE validates resilience proactively using Chaos Engineering (controlled fault injection with a defined steady-state hypothesis and blast-radius abort limit)."

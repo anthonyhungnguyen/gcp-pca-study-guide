@@ -1,6 +1,7 @@
 const PROGRESS_KEY = "pca_study_guide_progress_v1";
 const THEME_KEY = "pca_study_guide_theme_v1";
 const FLASHCARDS_KEY = "pca_study_guide_flashcards_v1";
+const MOCK_SERVED_KEY = "pca_study_guide_mock_served_v1";
 
 function isPlainObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -64,4 +65,13 @@ export function saveFlashcards(state) {
 
 export function clearFlashcards() {
   saveFlashcards({});
+}
+
+// How often each question has appeared in a mock exam: { [quizCardId]: count }
+export function loadMockServed() {
+  return loadObject(MOCK_SERVED_KEY);
+}
+
+export function saveMockServed(served) {
+  saveObject(MOCK_SERVED_KEY, served);
 }

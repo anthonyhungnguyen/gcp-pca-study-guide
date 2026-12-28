@@ -29,6 +29,8 @@ Reading a lab once is not enough to recall it on exam day. **Daily Review** (top
 - cheat sheet rules, case study "most likely tested" pairs, flashcards and memory hooks, which you rate Again / Hard / Good;
 - traps as true-or-false statements, and every lab and practice question as multiple choice, graded automatically.
 
+Mock-only questions stay out of Daily Review until you miss one in a mock exam, so reviewing never spoils a mock.
+
 A card you know comes back after 1, 3, 7, 14, 30, then 60 days; a card you miss comes back in the same session. Twenty new cards a day by default. Quick-check questions you get wrong in a lab are added to today's review automatically.
 
 The **Signal drill** tab is a timed round of 10 exam phrases ("must survive a full region outage", "existing Spark jobs") where you pick the service each one points to. Missed phrases go into today's review.
@@ -113,7 +115,9 @@ Section weights, a topic search filter, Expand/Collapse All, and saved progress 
 - **Wizards & Matrices (`#wizards`):** branching pickers for databases and storage, compute, and hybrid networking and security. They show the decision path as you go and include 4 case-study presets and comparison tables.
 - **Official Case Studies (`#cases`):** Altostrat Media, Cymbal Retail, EHR Healthcare and KnightMotives Automotive. Each shows today's environment and its business and technical needs as bullets, paraphrased from Google's v6.1 case study PDFs (linked). "Most likely tested" and "Watch out" study notes follow.
 - **Contrast Flashcards (`#flashcards`):** 20 `A vs. B` cards with flip-to-reveal and saved `Needs Review / Mastered` tracking.
-- **Practice & Mock Exam (`#practice`):** 22 standalone practice scenarios filterable by exam section, 16 official case-study questions with collapsible case reference cards, and a 50-question, 120-minute Timed Mock Exam weighted to the official blueprint with a per-section score breakdown.
+- **Practice & Mock Exam (`#practice`):** 22 standalone practice scenarios filterable by exam section, 16 official case-study questions with collapsible case reference cards, and a 50-question, 120-minute Timed Mock Exam with a per-section score breakdown.
+
+The mock exam follows the real format: official section weights, 2 of the 4 case studies per attempt, and at least 5 multiple-select questions (no partial credit). It draws on a bank of 221 questions, 135 of which appear nowhere else on the site. Your first two mocks share no questions, and later ones start with whatever you have seen least. Options are shuffled each time.
 
 Every view and lab has a Quick Cheat Sheet with **Recall Mode (Blur)**, **Copy Markdown** and **Print**.
 
@@ -129,6 +133,8 @@ assets/
   js/
     main.js                 # Hash router, study steps, theme toggle, readiness bar
     state.js                # localStorage helpers with safe fallback
+    question.js             # Answer rules shared by single-choice and multiple-select questions
+    mock-builder.js         # Picks the 50 mock exam questions
     review-store.js         # Daily Review schedule (Leitner boxes) and session building
     data/
       sections.js           # 6 exam sections, weights and 27 topic checklists
@@ -137,6 +143,7 @@ assets/
                             #   requirements, storage, cloudnet, ai, provisioning, mlops,
                             #   governance and operations labs
       quiz.js               # Practice scenarios (22) and quick-check questions for the other 8 labs
+      mock-questions.js     # 135 questions used only by the mock exam, including multiple-select
       case-study-quiz.js    # 16 official v6.1 case-study MCQs (4 per case study)
       cheat-sheets.js       # Quick cheat sheets for every view and lab
       wizards.js            # Decision wizard trees and case-study presets
@@ -195,6 +202,16 @@ Tailwind classes are compiled into the committed `assets/css/tailwind.css`, so t
 npm install
 npm run build:css
 ```
+
+## Checking Questions
+
+After editing any question, run:
+
+```sh
+npm test
+```
+
+It checks that every question is well formed, that correct answers can't be guessed from their length, and that generated mock exams match the blueprint. Keep wrong answers plausible and about as long as the right one.
 
 ## Adding a Lab
 

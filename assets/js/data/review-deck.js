@@ -5,6 +5,7 @@ import { SIGNALS, SIGNAL_CATEGORIES } from "./signals.js";
 import { CONTRAST_FLASHCARDS } from "./flashcards.js";
 import * as QUIZ from "./quiz.js";
 import { CASE_STUDY_QUESTIONS } from "./case-study-quiz.js";
+import { MOCK_QUESTIONS } from "./mock-questions.js";
 import { REQUIREMENTS_QUESTIONS } from "./labs/requirements.js";
 import { STORAGE_QUESTIONS } from "./labs/storage.js";
 import { CLOUDNET_QUESTIONS } from "./labs/cloudnet.js";
@@ -105,12 +106,18 @@ export function getAllQuestions() {
 }
 
 function quizCards() {
-  return getAllQuestions().map((q) => ({
+  const toCard = (q) => ({
     id: quizCardId(q.prompt),
     kind: "choice",
     source: `Question · ${q.domain}`,
     question: q
-  }));
+  });
+  return [
+    ...getAllQuestions().map(toCard),
+    // Mock-only questions are never introduced as new cards, so Daily Review can't spoil the
+    // mock exam. They join the review once missed in a mock.
+    ...MOCK_QUESTIONS.map((q) => ({ ...toCard(q), onlyWhenMissed: true }))
+  ];
 }
 
 function caseCards() {

@@ -3,7 +3,8 @@
   "private": true,
   "description": "Static PCA study guide. Run `npm run build:css` after changing Tailwind classes; the generated CSS is committed so the site needs no build to serve.",
   "scripts": {
-    "build:css": "tailwindcss -c tailwind.config.js -i assets/css/tailwind.input.css -o assets/css/tailwind.css --minify"
+    "build:css": "tailwindcss -c tailwind.config.js -i assets/css/tailwind.input.css -o assets/css/tailwind.css --minify",
+    "test": "node --no-warnings scripts/check-questions.mjs"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"
